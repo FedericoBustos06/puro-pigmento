@@ -108,7 +108,14 @@ src/
 
 All design values live in `src/styles/tokens.css`. **Components must use tokens, never hard-coded colors, font sizes, spacing, radii or durations.** If a value is missing, add a token there first (in the same PR).
 
-- **Colors**: use the semantic tokens (`--color-background`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-primary`, `--color-accent`, `--color-overlay`, `--color-border`…). The raw palette (`--color-burgundy`, `--color-pink`…) is only for defining semantic tokens.
+- **Colors (dark theme)**: most text sits on top of dark photos and videos, so light pinks are for text, mid pinks for buttons, dark pinks and black for backgrounds. The raw palette (`--color-pink-50` … `--color-pink-950`, `--color-black`) is only for defining semantic tokens; components use the semantic ones:
+  - Backgrounds: `--color-background` (black), `--color-surface`, `--color-surface-raised`
+  - Text: `--color-text`, `--color-text-muted`, `--color-text-subtle`
+  - Brand: `--color-primary` (+ `-hover`, `-active`) with `--color-on-primary` for its text, `--color-accent`, `--color-accent-strong`
+  - Over images: `--color-overlay`, `--color-overlay-brand`, `--gradient-overlay` (always add one when text sits on a photo/video)
+  - Light blocks: `--color-inverse-background`, `--color-inverse-text`, `--color-inverse-accent`
+  - Details: `--color-border`, `--color-selection`, `--color-focus`
+  - Every text/background pair in tokens.css meets WCAG AA (4.5:1). Keep it that way when adding colors; `--color-accent` is not readable on `--color-surface-raised`, use `--color-accent-strong` there.
 - **Fonts**: `--font-body` (Quicksand), `--font-heading` (Playfair Display, applied to h1–h6 by default), `--font-brand` (Charlotte, decorative titles only).
 - **Font sizes**: `--font-size-xs` … `--font-size-4xl` and `--font-size-display`. From `lg` up they are fluid (`clamp()`), so they usually don't need media queries.
 - **Spacing**: `--space-3xs` (4px) … `--space-3xl` (96px). Page side padding: `--page-gutter`; vertical gap between sections: `--section-spacing` (both grow on larger screens automatically).
