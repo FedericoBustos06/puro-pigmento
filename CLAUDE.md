@@ -63,7 +63,10 @@ Run `npm run build` and `npm run lint` before every commit.
 ## Mobile first (non-negotiable)
 
 - Base styles target phones (~360px wide). Larger screens are added with `@media (min-width: …)` only. **Never use `max-width` media queries.**
-- Breakpoints are defined once and reused everywhere; don't invent new values per component.
+- Use only these breakpoints (CSS variables don't work inside media queries, so write the values as-is):
+  - `@media (min-width: 48rem)`: tablet (768px)
+  - `@media (min-width: 64rem)`: desktop (1024px)
+  - `@media (min-width: 80rem)`: wide desktop (1280px)
 - Prefer Flexbox/Grid, `rem`, `%`, `clamp()`, `min()`/`max()` over fixed pixel widths.
 - Touch targets at least 44×44px. Hover effects go inside `@media (hover: hover) and (pointer: fine)`.
 - Check layouts at phone width in the browser preview, not just in code.
@@ -95,15 +98,34 @@ src/
 ├── pages/        one per route, lazy-loaded in App.jsx
 ├── hooks/
 ├── services/     external APIs (EmailJS)
+├── styles/       global CSS only: fonts.css, tokens.css, base.css
 ├── App.jsx       routes
 ├── main.jsx      entry point
-└── index.css     reset, @font-face, design tokens
+└── index.css     imports styles/ in order (fonts → tokens → base)
 ```
 
-## Design reference (from the previous version)
+## Design system
 
-- Dark theme. Colors: background `#000000` / `#030303`, text `#e5e4e4`, burgundy `#330f1b` (lighter `#3a1521`, hover `#4a1a27`), pink accent `#ff83b5`.
-- Fonts (self-hosted `.woff2` in `src/assets/fonts`, `font-display: swap`): Quicksand 300–700 (body), Playfair Display 400–700 + italics (headings), Charlotte (brand/script).
+All design values live in `src/styles/tokens.css`. **Components must use tokens, never hard-coded colors, font sizes, spacing, radii or durations.** If a value is missing, add a token there first (in the same PR).
+
+- **Colors (dark theme)**: most text sits on top of dark photos and videos, so light pinks are for text, mid pinks for buttons, dark pinks and black for backgrounds. The raw palette (`--color-pink-50` … `--color-pink-950`, `--color-black`) is only for defining semantic tokens; components use the semantic ones:
+  - Backgrounds: `--color-background` (black), `--color-surface`, `--color-surface-raised`
+  - Text: `--color-text`, `--color-text-muted`, `--color-text-subtle`
+  - Brand: `--color-primary` (+ `-hover`, `-active`) with `--color-on-primary` for its text, `--color-accent`, `--color-accent-strong`
+  - Over images: `--color-overlay`, `--color-overlay-brand`, `--gradient-overlay` (always add one when text sits on a photo/video)
+  - Light blocks: `--color-inverse-background`, `--color-inverse-text`, `--color-inverse-accent`
+  - Details: `--color-border`, `--color-selection`, `--color-focus`
+  - Every text/background pair in tokens.css meets WCAG AA (4.5:1). Keep it that way when adding colors; `--color-accent` is not readable on `--color-surface-raised`, use `--color-accent-strong` there.
+- **Fonts**: `--font-body` (Quicksand), `--font-heading` (Playfair Display, applied to h1–h6 by default), `--font-brand` (Charlotte, decorative titles only).
+- **Font sizes**: `--font-size-xs` … `--font-size-4xl` and `--font-size-display`. From `lg` up they are fluid (`clamp()`), so they usually don't need media queries.
+- **Spacing**: `--space-3xs` (4px) … `--space-3xl` (96px). Page side padding: `--page-gutter`; vertical gap between sections: `--section-spacing` (both grow on larger screens automatically).
+- **Layout**: `--container-max`, `--container-narrow`, `--header-height`, `--touch-target`.
+- **Other**: `--radius-*`, `--shadow-md`, `--duration-*`, `--ease-out`, `--z-header` / `--z-overlay` / `--z-modal`.
+- Global helper class: `.visually-hidden` (hidden on screen, read by screen readers).
+- `base.css` already handles: reset, responsive media, form font inheritance, `:focus-visible` outline and `prefers-reduced-motion`.
+
+## Content reference (from the previous version)
+
 - Pages: Home, Services, Classes, About, Portfolio, Portfolio gallery by category (`editorials`, `hairstyles`, `social-glam`), Contact, 404.
 - Images are `.webp`. Use `loading="lazy"` below the fold and always set `alt` (in Spanish).
 

@@ -41,9 +41,10 @@ src/
 ├── assets/       → fuentes, imágenes y videos
 ├── components/   → piezas reutilizables (Header, Footer, botones…)
 ├── pages/        → una por ruta (Inicio, Servicios, Contacto…)
+├── styles/       → fuentes, variables de diseño (tokens) y estilos base
 ├── App.jsx       → define las rutas
 ├── main.jsx      → punto de entrada
-└── index.css     → estilos globales
+└── index.css     → importa los estilos globales
 ```
 
 ## Convenciones
