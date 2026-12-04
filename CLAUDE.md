@@ -87,22 +87,31 @@ Run `npm run build` and `npm run lint` before every commit.
 
 File name casing must match imports exactly: the deploy runs on Linux, where `Checkbox.module.css` ≠ `CheckBox.module.css`.
 
-Use named exports for components (`export function Header()`); `App.jsx` keeps its default export.
+Use named exports for components (`export function Header()`). Exceptions with a default export: `App.jsx` and every file in `pages/` (`React.lazy` needs it).
 
 ## Structure
 
 ```
 src/
 ├── assets/       fonts/, img/<section>/, video/
-├── components/   layout/ (Header, Footer), sections/, ui/ (reusable pieces)
+├── components/   layout/ (RootLayout, Header, Footer), sections/, ui/ (reusable pieces)
+├── constants/    routes.js (ROUTES), portfolio.js (PORTFOLIO_CATEGORIES), site.js (SITE_NAME, getPageTitle)
 ├── pages/        one per route, lazy-loaded in App.jsx
-├── hooks/
+├── hooks/        useScrollToTop…
 ├── services/     external APIs (EmailJS)
 ├── styles/       global CSS only: fonts.css, tokens.css, base.css
 ├── App.jsx       routes
 ├── main.jsx      entry point
 └── index.css     imports styles/ in order (fonts → tokens → base)
 ```
+
+## Routing
+
+- Routes are declared in `App.jsx` inside a layout route (`RootLayout`), which renders `<main id="main-content">`, the `Suspense` fallback and scroll-to-top. Header and Footer go in `RootLayout`.
+- Never hard-code paths: use `ROUTES` and `getPortfolioCategoryPath(slug)` from `constants/routes.js`. Navigate with `Link`/`NavLink` from `react-router`, never `<a href>` for internal pages.
+- Portfolio categories come from `PORTFOLIO_CATEGORIES`; unknown slugs render `NotFoundPage`.
+- Each page sets its tab title with React 19's `<title>{getPageTitle('Servicios')}</title>` (hoisted to `<head>` automatically).
+- `PagePlaceholder` is temporary: remove it from a page when its real content is built.
 
 ## Design system
 
