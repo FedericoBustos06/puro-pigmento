@@ -70,6 +70,8 @@ Run `npm run build` and `npm run lint` before every commit.
 - Prefer Flexbox/Grid, `rem`, `%`, `clamp()`, `min()`/`max()` over fixed pixel widths.
 - Touch targets at least 44×44px. Hover effects go inside `@media (hover: hover) and (pointer: fine)`.
 - Check layouts at phone width in the browser preview, not just in code.
+- When testing in the browser pane: if it's hidden, the page doesn't render frames, so CSS transitions, `scroll` and media-query `change` events don't fire. Show the pane (or take a screenshot) before trusting those results.
+- Dev server: start it with `run_in_background`. Stopping that task may leave the `node …vite.js` process alive (Vite then refuses to start again on 5173); find it by command line and stop it when done.
 
 ## Naming
 
@@ -95,9 +97,9 @@ Use named exports for components (`export function Header()`). Exceptions with a
 src/
 ├── assets/       fonts/, img/<section>/, video/
 ├── components/   layout/ (RootLayout, Header, Footer), sections/, ui/ (reusable pieces)
-├── constants/    routes.js (ROUTES), portfolio.js (PORTFOLIO_CATEGORIES), site.js (SITE_NAME, getPageTitle)
+├── constants/    routes.js (ROUTES), navigation.js (NAV_LINKS, CONTACT_LINK), portfolio.js (PORTFOLIO_CATEGORIES), site.js (SITE_NAME, getPageTitle)
 ├── pages/        one per route, lazy-loaded in App.jsx
-├── hooks/        useScrollToTop…
+├── hooks/        useScrollToTop, useIsScrolled, useMediaQuery
 ├── services/     external APIs (EmailJS)
 ├── styles/       global CSS only: fonts.css, tokens.css, base.css
 ├── App.jsx       routes
@@ -108,6 +110,8 @@ src/
 ## Routing
 
 - Routes are declared in `App.jsx` inside a layout route (`RootLayout`), which renders `<main id="main-content">`, the `Suspense` fallback and scroll-to-top. Header and Footer go in `RootLayout`.
+- The `Header` is `position: fixed` and `--header-height` tall: pages must leave that space at the top (or, on the home page, place the hero under it, since the header is transparent there until the user scrolls).
+- Navigation links come from `NAV_LINKS` and `CONTACT_LINK` (`constants/navigation.js`); reuse them in the Footer.
 - Never hard-code paths: use `ROUTES` and `getPortfolioCategoryPath(slug)` from `constants/routes.js`. Navigate with `Link`/`NavLink` from `react-router`, never `<a href>` for internal pages.
 - Portfolio categories come from `PORTFOLIO_CATEGORIES`; unknown slugs render `NotFoundPage`.
 - Each page sets its tab title with React 19's `<title>{getPageTitle('Servicios')}</title>` (hoisted to `<head>` automatically).
