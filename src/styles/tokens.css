@@ -13,31 +13,68 @@
  */
 
 :root {
-  /* ---------- Color palette (raw values) ---------- */
-  --color-black: #000000;
-  --color-black-soft: #030303;
-  --color-white: #ffffff;
-  --color-gray-light: #e5e4e4;
-  --color-taupe: #7b7263;
-  --color-burgundy: #330f1b;
-  --color-burgundy-light: #3a1521;
-  --color-burgundy-dark: #4a1a27;
-  --color-pink: #ff83b5;
+  /* ---------- Color palette (raw values) ----------
+   * Pink scale from lightest (50) to darkest (950), plus near-black.
+   * Dark theme: most text sits on dark photos and videos, so light pinks
+   * are for text and details, mid pinks for buttons, dark ones for backgrounds.
+   */
+  --color-pink-50: #fbf4f8;
+  --color-pink-100: #f8ebf1;
+  --color-pink-200: #f3d7e5;
+  --color-pink-300: #ebb6d0;
+  --color-pink-400: #dd89b0;
+  --color-pink-500: #cf6592;
+  --color-pink-600: #bc4672;
+  --color-pink-700: #a1355b;
+  --color-pink-800: #862e4c;
+  --color-pink-900: #702b43;
+  --color-pink-950: #330f1b;
+  --color-black: #030303;
 
-  /* ---------- Semantic colors (use these in components) ---------- */
+  /* ---------- Semantic colors (use these in components) ----------
+   * Contrast ratios (WCAG AA needs 4.5 for normal text, 3 for large text)
+   * are measured against --color-background / --color-surface.
+   */
+
+  /* Backgrounds */
   --color-background: var(--color-black);
-  --color-surface: var(--color-black-soft);
-  --color-text: var(--color-gray-light);
-  --color-text-muted: rgb(229 228 228 / 0.8);
-  --color-text-subtle: var(--color-taupe);
-  --color-primary: var(--color-burgundy);
-  --color-primary-hover: var(--color-burgundy-dark);
-  --color-primary-soft: rgb(51 15 27 / 0.5);
-  --color-accent: var(--color-pink);
-  --color-overlay: rgb(51 15 27 / 0.85);
-  --color-border: rgb(229 228 228 / 0.15);
-  --color-selection: rgb(51 15 27 / 0.6);
-  --color-focus: var(--color-pink);
+  --color-surface: var(--color-pink-950);        /* cards, alternate sections */
+  --color-surface-raised: var(--color-pink-900); /* elements on top of a surface */
+
+  /* Text */
+  --color-text: var(--color-pink-50);         /* 19.1 / 15.8 */
+  --color-text-muted: var(--color-pink-200);  /* 15.4 / 12.8 */
+  --color-text-subtle: var(--color-pink-300); /* 11.9 / 9.9 */
+
+  /* Brand */
+  --color-primary: var(--color-pink-700);       /* button background, text on it: --color-on-primary (6.1) */
+  --color-primary-hover: var(--color-pink-600);
+  --color-primary-active: var(--color-pink-800);
+  --color-on-primary: var(--color-pink-50);
+  --color-accent: var(--color-pink-400);        /* links, highlights: 8.1 / 6.8 (avoid on surface-raised) */
+  --color-accent-strong: var(--color-pink-300); /* decorative titles, accent on surface-raised */
+
+  /* Over photos and videos */
+  --color-overlay: rgb(3 3 3 / 0.55);                /* flat dim so text reads on any image */
+  --color-overlay-brand: rgb(51 15 27 / 0.85);       /* pink-950, e.g. header on scroll */
+  --gradient-overlay: linear-gradient(
+    to top,
+    rgb(3 3 3 / 0.85) 0%,
+    rgb(51 15 27 / 0.45) 50%,
+    rgb(3 3 3 / 0) 100%
+  );                                                  /* text at the bottom of a photo */
+
+  /* Light sections (inverse), for an occasional bright block */
+  --color-inverse-background: var(--color-pink-50);
+  --color-inverse-text: var(--color-pink-950);   /* 15.8 */
+  --color-inverse-accent: var(--color-pink-700); /* 6.1 */
+
+  /* Details */
+  --color-border: rgb(251 244 248 / 0.15);
+  --color-selection: var(--color-pink-700);
+  --color-focus: var(--color-pink-300);
+  --color-scrollbar-thumb: var(--color-pink-900);
+  --color-scrollbar-track: var(--color-black);
 
   /* ---------- Typography ---------- */
   --font-body: 'Quicksand', system-ui, sans-serif;
@@ -92,7 +129,7 @@
   --radius-lg: 1.5rem;
   --radius-pill: 999px;
 
-  --shadow-md: 0 0.5rem 1.5rem rgb(29 27 27 / 0.6);
+  --shadow-md: 0 0.5rem 1.5rem rgb(3 3 3 / 0.6);
 
   /* ---------- Motion ---------- */
   --duration-fast: 150ms;
