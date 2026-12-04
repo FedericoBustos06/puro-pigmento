@@ -1,0 +1,122 @@
+/*
+ * Design tokens.
+ * Components must use these variables instead of hard-coded values.
+ *
+ * Breakpoints (mobile first, always `min-width`).
+ * CSS variables can't be used inside media queries, so use these exact values:
+ *
+ *   @media (min-width: 48rem)  ->  768px   tablet
+ *   @media (min-width: 64rem)  ->  1024px  desktop
+ *   @media (min-width: 80rem)  ->  1280px  wide desktop
+ *
+ * Styles without a media query are the phone styles.
+ */
+
+:root {
+  /* ---------- Color palette (raw values) ---------- */
+  --color-black: #000000;
+  --color-black-soft: #030303;
+  --color-white: #ffffff;
+  --color-gray-light: #e5e4e4;
+  --color-taupe: #7b7263;
+  --color-burgundy: #330f1b;
+  --color-burgundy-light: #3a1521;
+  --color-burgundy-dark: #4a1a27;
+  --color-pink: #ff83b5;
+
+  /* ---------- Semantic colors (use these in components) ---------- */
+  --color-background: var(--color-black);
+  --color-surface: var(--color-black-soft);
+  --color-text: var(--color-gray-light);
+  --color-text-muted: rgb(229 228 228 / 0.8);
+  --color-text-subtle: var(--color-taupe);
+  --color-primary: var(--color-burgundy);
+  --color-primary-hover: var(--color-burgundy-dark);
+  --color-primary-soft: rgb(51 15 27 / 0.5);
+  --color-accent: var(--color-pink);
+  --color-overlay: rgb(51 15 27 / 0.85);
+  --color-border: rgb(229 228 228 / 0.15);
+  --color-selection: rgb(51 15 27 / 0.6);
+  --color-focus: var(--color-pink);
+
+  /* ---------- Typography ---------- */
+  --font-body: 'Quicksand', system-ui, sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-brand: 'Charlotte', 'Playfair Display', cursive;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Fluid sizes: they grow smoothly from phone (360px) to desktop (1280px) */
+  --font-size-xs: 0.75rem;                                   /* 12px */
+  --font-size-sm: 0.875rem;                                  /* 14px */
+  --font-size-base: 1rem;                                    /* 16px */
+  --font-size-lg: clamp(1.125rem, 1.08rem + 0.22vw, 1.25rem);  /* 18-20px */
+  --font-size-xl: clamp(1.25rem, 1.15rem + 0.43vw, 1.5rem);    /* 20-24px */
+  --font-size-2xl: clamp(1.5rem, 1.3rem + 0.87vw, 2rem);       /* 24-32px */
+  --font-size-3xl: clamp(1.875rem, 1.43rem + 1.96vw, 3rem);    /* 30-48px */
+  --font-size-4xl: clamp(2.25rem, 1.37rem + 3.91vw, 4.5rem);   /* 36-72px */
+  --font-size-display: clamp(3rem, 1.04rem + 8.7vw, 8rem);     /* 48-128px, brand titles */
+
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.6;
+
+  --letter-spacing-wide: 0.08em;
+
+  /* ---------- Spacing ---------- */
+  --space-3xs: 0.25rem; /* 4px */
+  --space-2xs: 0.5rem;  /* 8px */
+  --space-xs: 0.75rem;  /* 12px */
+  --space-sm: 1rem;     /* 16px */
+  --space-md: 1.5rem;   /* 24px */
+  --space-lg: 2rem;     /* 32px */
+  --space-xl: 3rem;     /* 48px */
+  --space-2xl: 4rem;    /* 64px */
+  --space-3xl: 6rem;    /* 96px */
+
+  /* ---------- Layout ---------- */
+  --container-max: 75rem;  /* 1200px */
+  --container-narrow: 45rem; /* 720px, for long text */
+  --page-gutter: var(--space-sm);
+  --section-spacing: var(--space-2xl);
+  --header-height: 3.75rem; /* 60px */
+  --touch-target: 2.75rem;  /* 44px, minimum size for tappable elements */
+
+  /* ---------- Borders and shadows ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  --shadow-md: 0 0.5rem 1.5rem rgb(29 27 27 / 0.6);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---------- Stacking ---------- */
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+}
+
+/* Tablet: more breathing room */
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: var(--space-lg);
+    --section-spacing: var(--space-3xl);
+  }
+}
+
+/* Desktop */
+@media (min-width: 64rem) {
+  :root {
+    --page-gutter: var(--space-xl);
+  }
+}

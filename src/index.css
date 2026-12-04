@@ -1,7 +1,4 @@
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Global styles entry point. Order matters: fonts, then tokens, then base. */
+@import './styles/fonts.css';
+@import './styles/tokens.css';
+@import './styles/base.css';
