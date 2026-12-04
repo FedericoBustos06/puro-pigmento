@@ -1,0 +1,9 @@
+# Normalize line endings across Windows, macOS and Linux
+* text=auto eol=lf
+
+# Binary files: leave untouched
+*.woff2 binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.mp4 binary
