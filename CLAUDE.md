@@ -33,14 +33,32 @@ Run `npm run build` and `npm run lint` before every commit.
 
 ## Git
 
-- `git` is **not on PATH**. Use the binary bundled with GitHub Desktop:
-  `C:\Users\Administrator\AppData\Local\GitHubDesktop\app-3.6.10\resources\app\git\cmd\git.exe`
-  (the `app-x.y.z` folder changes when GitHub Desktop updates). No `gh` CLI.
-- Remote: `https://github.com/FedericoBustos06/puro-pigmento`
-- `main` must always build. Every change goes on its own branch and reaches `main` through a Pull Request.
-- Branches, kebab-case: `feature/…`, `fix/…`, `chore/…`, `docs/…`, `style/…`, `refactor/…` (e.g. `feature/mobile-menu`).
-- Commits: [Conventional Commits](https://www.conventionalcommits.org/), English, imperative, lowercase after the type: `feat: add mobile navigation menu`. Small, focused commits.
-- Never commit `.env`. Ask before pushing or force-pushing.
+### Tooling
+
+- Git for Windows and GitHub CLI (`gh`, authenticated) are installed. Use `gh` for Issues, PRs, tags and Releases.
+- If `git` or `gh` is "not recognized", the shell's PATH is stale. Refresh it first:
+  `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`
+- Remote: `https://github.com/FedericoBustos06/puro-pigmento` (public)
+
+### Repository settings (already configured on GitHub)
+
+- `main` is protected by the `protect-main` ruleset (no bypass): no direct pushes, no force pushes, no deletion. Every change needs a Pull Request (0 approvals required).
+- Only **squash merging** is allowed. The squash commit uses the **PR title** and **PR body**. Merged branches are deleted automatically.
+- No Milestones, no Wiki, no Projects. Versions are tracked with tags and GitHub Releases.
+
+### Workflow
+
+1. Create an Issue (English title and body) describing the change.
+2. Create a branch from an up-to-date `main`. Kebab-case with a type prefix: `feature/…`, `fix/…`, `chore/…`, `docs/…`, `style/…`, `refactor/…`, `perf/…` (e.g. `feature/mobile-menu`).
+3. Make small commits using [Conventional Commits](https://www.conventionalcommits.org/): English, imperative, lowercase after the type (`feat: add mobile navigation menu`).
+4. Run `npm run build` and `npm run lint`, push the branch, open a PR.
+   - **PR title must be a Conventional Commit** (`feat: add mobile header`): it becomes the commit on `main`.
+   - PR body in English, ending with `Closes #<issue>`.
+5. The user reviews and merges (squash). Don't merge without their OK.
+6. After merging: `git switch main`, `git pull`.
+7. When a version is done, tag `main` (`v0.1.0`, SemVer) and create a GitHub Release.
+
+- Never commit `.env`. Ask before pushing to a shared branch or force-pushing.
 
 ## Mobile first (non-negotiable)
 
