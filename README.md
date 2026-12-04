@@ -40,6 +40,8 @@ Copiá `.env.example` como `.env` y completá los valores. El archivo `.env` no 
 src/
 ├── assets/       → fuentes, imágenes y videos
 ├── components/   → piezas reutilizables (Header, Footer, botones…)
+├── constants/    → rutas, categorías del portfolio y datos del sitio
+├── hooks/        → lógica reutilizable de React
 ├── pages/        → una por ruta (Inicio, Servicios, Contacto…)
 ├── styles/       → fuentes, variables de diseño (tokens) y estilos base
 ├── App.jsx       → define las rutas

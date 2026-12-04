@@ -1,0 +1,23 @@
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  margin-top: var(--space-sm);
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--font-weight-semibold);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.homeLink:active {
+  background-color: var(--color-primary-active);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .homeLink:hover {
+    background-color: var(--color-primary-hover);
+  }
+}
