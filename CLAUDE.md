@@ -97,7 +97,7 @@ Use named exports for components (`export function Header()`). Exceptions with a
 src/
 ├── assets/       fonts/, img/<section>/, video/
 ├── components/   layout/ (RootLayout, Header, Footer), sections/, ui/ (reusable pieces)
-├── constants/    routes.js (ROUTES), navigation.js (NAV_LINKS, CONTACT_LINK), portfolio.js (PORTFOLIO_CATEGORIES), site.js (SITE_NAME, getPageTitle)
+├── constants/    routes.js (ROUTES), navigation.js (NAV_LINKS, CONTACT_LINK), portfolio.js (PORTFOLIO_CATEGORIES), site.js (SITE_NAME, getPageTitle), social.js (SOCIAL_LINKS)
 ├── pages/        one per route, lazy-loaded in App.jsx
 ├── hooks/        useScrollToTop, useIsScrolled, useMediaQuery
 ├── services/     external APIs (EmailJS)
