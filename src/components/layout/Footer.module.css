@@ -1,27 +1,32 @@
-/* ---------- Frame ---------- */
+/*
+ * Same look as the previous version of the site: black, everything centered,
+ * large brand name, small light links and plain icons.
+ */
 
 .footer {
-  border-top: 1px solid var(--color-border);
-  background-color: var(--color-surface);
+  background-color: var(--color-background);
   color: var(--color-text);
 }
 
 .inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
   max-width: var(--container-max);
   margin-inline: auto;
-  padding: var(--space-xl) var(--page-gutter) calc(var(--space-md) + env(safe-area-inset-bottom));
+  padding: var(--space-2xl) var(--page-gutter) calc(var(--space-md) + env(safe-area-inset-bottom));
+  text-align: center;
 }
 
-/* Phone: everything stacked and centered */
 .top {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-lg);
-  text-align: center;
+  gap: var(--space-2xs);
 }
 
-/* ---------- Logo ---------- */
+/* ---------- Brand name ---------- */
 
 .logoLink {
   display: flex;
@@ -31,7 +36,7 @@
 }
 
 .logo {
-  width: clamp(11rem, 9.5rem + 6vw, 13rem);
+  width: clamp(14rem, 10.5rem + 14vw, 21rem);
 }
 
 /* ---------- Navigation ---------- */
@@ -48,20 +53,18 @@
   align-items: center;
   min-height: var(--touch-target);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
+  font-weight: var(--font-weight-regular);
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   transition: color var(--duration-hover) var(--ease-in-out);
 }
 
-/* ---------- Social media ---------- */
+/* ---------- Social media: plain icons ---------- */
 
 .socialList {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-2xs);
 }
 
 .socialLink {
@@ -69,22 +72,20 @@
   place-items: center;
   width: var(--touch-target);
   height: var(--touch-target);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  transition:
-    background-color var(--duration-hover) var(--ease-in-out),
-    border-color var(--duration-hover) var(--ease-in-out);
+  border-radius: var(--radius-sm);
+}
+
+.socialLink img {
+  width: 1.375rem; /* 22px */
+  height: auto;
+  transition: opacity var(--duration-hover) var(--ease-in-out);
 }
 
 /* ---------- Copyright ---------- */
 
 .copyright {
-  margin-top: var(--space-xl);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--color-border);
-  text-align: center;
   font-size: var(--font-size-xs);
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
 }
 
 /* Gentle fades only, for devices with a mouse */
@@ -93,26 +94,15 @@
     color: var(--color-accent);
   }
 
-  .socialLink:hover {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary);
+  .socialLink:hover img {
+    opacity: 0.6;
   }
 }
 
-/* ---------- Desktop: logo, links and social media in one row ---------- */
+/* ---------- Tablet and up: more space between links ---------- */
 
-@media (min-width: 64rem) {
-  .top {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-  }
-
+@media (min-width: 48rem) {
   .navList {
     column-gap: var(--space-lg);
-  }
-
-  .copyright {
-    text-align: left;
   }
 }
