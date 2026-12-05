@@ -133,9 +133,11 @@ All design values live in `src/styles/tokens.css`. **Components must use tokens,
 - **Font sizes**: `--font-size-xs` … `--font-size-4xl` and `--font-size-display`. From `lg` up they are fluid (`clamp()`), so they usually don't need media queries.
 - **Spacing**: `--space-3xs` (4px) … `--space-3xl` (96px). Page side padding: `--page-gutter`; vertical gap between sections: `--section-spacing` (both grow on larger screens automatically).
 - **Layout**: `--container-max`, `--container-narrow`, `--header-height`, `--touch-target`.
-- **Other**: `--radius-*`, `--shadow-md`, `--duration-*`, `--ease-out`, `--z-header` / `--z-overlay` / `--z-modal`.
+- **Other**: `--radius-*`, `--shadow-md`, `--shadow-glow` (primary button hover), `--duration-*`, `--ease-out`, `--ease-in-out`, `--z-header` / `--z-overlay` / `--z-modal`.
+- **Hover style (user preference)**: gentle fades only, using `--duration-hover` + `--ease-in-out` on `color`, `background-color`, `box-shadow` or `opacity`. No underlines, no lifting, sliding or scaling on hover. Wrap hover rules in `@media (hover: hover) and (pointer: fine)`.
 - Global helper class: `.visually-hidden` (hidden on screen, read by screen readers).
-- `base.css` already handles: reset, responsive media, form font inheritance, `:focus-visible` outline and `prefers-reduced-motion`.
+- `base.css` already handles: reset, responsive media, form font inheritance and `:focus-visible` outline.
+- **Reduced motion**: `base.css` disables keyframe animations and smooth scroll, but keeps transitions (fades are fine). Each component removes its own movement (`transform`, position changes) inside `@media (prefers-reduced-motion: reduce)`. The user's Windows has animations turned off, so the browser preview reports reduced motion: test fades there, and don't rely on movement being visible.
 
 ## Content reference (from the previous version)
 
