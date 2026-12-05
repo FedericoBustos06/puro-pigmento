@@ -232,6 +232,12 @@
 /* ---------- Desktop: inline navigation ---------- */
 
 @media (min-width: 64rem) {
+  /* The bar spans the full screen width, with a fixed side margin */
+  .bar {
+    max-width: none;
+    padding-inline: var(--space-lg);
+  }
+
   .menuButton {
     display: none;
   }
