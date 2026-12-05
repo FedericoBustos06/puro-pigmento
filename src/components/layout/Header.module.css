@@ -213,9 +213,7 @@
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
-  transition:
-    background-color var(--duration-hover) var(--ease-in-out),
-    box-shadow var(--duration-hover) var(--ease-in-out);
+  transition: background-color var(--duration-hover) var(--ease-in-out);
 }
 
 .contactLink:active {
@@ -233,10 +231,9 @@
     color: var(--color-accent);
   }
 
-  /* Contact button: lighter background and a soft glow */
+  /* Contact button: only the background color changes */
   .contactLink:hover {
     background-color: var(--color-primary-hover);
-    box-shadow: var(--shadow-glow);
   }
 }
 
