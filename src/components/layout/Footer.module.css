@@ -20,6 +20,20 @@
   text-align: center;
 }
 
+/*
+ * The logo and the icons are SVG files used as a mask: the shape comes from the
+ * file and the color from `background-color: currentColor`. That way they can
+ * fade to pink on hover, like the text links (an <img> can't change color).
+ * Each element gets its file through the --mask-image custom property.
+ */
+.logo,
+.socialIcon {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--mask-image) center / contain no-repeat;
+  mask: var(--mask-image) center / contain no-repeat;
+}
+
 /* ---------- Brand name ---------- */
 
 .logoLink {
@@ -27,10 +41,13 @@
   align-items: center;
   min-height: var(--touch-target);
   border-radius: var(--radius-sm);
+  color: var(--color-text);
+  transition: color var(--duration-hover) var(--ease-in-out);
 }
 
 .logo {
   width: clamp(14rem, 10.5rem + 14vw, 21rem);
+  aspect-ratio: 211 / 18;
 }
 
 /* ---------- Links ---------- */
@@ -67,12 +84,13 @@
   width: var(--touch-target);
   height: var(--touch-target);
   border-radius: var(--radius-sm);
+  color: var(--color-text);
+  transition: color var(--duration-hover) var(--ease-in-out);
 }
 
-.socialLink img {
+.socialIcon {
   width: 1.375rem; /* 22px */
-  height: auto;
-  transition: opacity var(--duration-hover) var(--ease-in-out);
+  aspect-ratio: 1;
 }
 
 /* ---------- Copyright ---------- */
@@ -85,14 +103,12 @@
   opacity: 0.7;
 }
 
-/* Gentle fades only, for devices with a mouse */
+/* Gentle fades to pink, only for devices with a mouse */
 @media (hover: hover) and (pointer: fine) {
-  .link:hover {
+  .logoLink:hover,
+  .link:hover,
+  .socialLink:hover {
     color: var(--color-accent);
-  }
-
-  .socialLink:hover img {
-    opacity: 0.6;
   }
 }
 

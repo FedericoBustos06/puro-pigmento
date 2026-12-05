@@ -20,13 +20,9 @@ export function Footer() {
        */}
       <div className={styles.inner}>
         <Link to={ROUTES.HOME} className={styles.logoLink}>
-          <img
-            src={logo}
-            alt={`${SITE_NAME}, ir al inicio`}
-            width="211"
-            height="18"
-            className={styles.logo}
-          />
+          {/* The logo is drawn with a CSS mask (see Footer.module.css); the hidden text names the link */}
+          <span className={styles.logo} style={{ '--mask-image': `url("${logo}")` }} aria-hidden="true" />
+          <span className="visually-hidden">{SITE_NAME}, ir al inicio</span>
         </Link>
 
         <nav aria-label="Pie de página" className={styles.nav}>
@@ -45,8 +41,8 @@ export function Footer() {
           {SOCIAL_LINKS.map(({ name, href, icon }) => (
             <li key={name}>
               <a href={href} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
-                {/* Decorative icon: the accessible name comes from the hidden text */}
-                <img src={icon} alt="" width="20" height="20" />
+                {/* Decorative icon drawn with a CSS mask: the accessible name comes from the hidden text */}
+                <span className={styles.socialIcon} style={{ '--mask-image': `url("${icon}")` }} aria-hidden="true" />
                 <span className="visually-hidden">{name} (se abre en una pestaña nueva)</span>
               </a>
             </li>
