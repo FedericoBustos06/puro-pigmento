@@ -97,7 +97,7 @@ Use named exports for components (`export function Header()`). Exceptions with a
 src/
 ├── assets/       fonts/, img/<section>/, video/
 ├── components/   layout/ (RootLayout, Header, Footer), sections/, ui/ (reusable pieces)
-├── constants/    routes.js (ROUTES), navigation.js (NAV_LINKS, CONTACT_LINK), portfolio.js (PORTFOLIO_CATEGORIES), site.js (SITE_NAME, getPageTitle)
+├── constants/    routes.js (ROUTES), navigation.js (NAV_LINKS, CONTACT_LINK), portfolio.js (PORTFOLIO_CATEGORIES), site.js (SITE_NAME, getPageTitle), social.js (SOCIAL_LINKS)
 ├── pages/        one per route, lazy-loaded in App.jsx
 ├── hooks/        useScrollToTop, useIsScrolled, useMediaQuery
 ├── services/     external APIs (EmailJS)
@@ -135,6 +135,7 @@ All design values live in `src/styles/tokens.css`. **Components must use tokens,
 - **Layout**: `--container-max`, `--container-narrow`, `--header-height`, `--touch-target`.
 - **Other**: `--radius-*`, `--shadow-md`, `--shadow-glow` (primary button hover), `--duration-*`, `--ease-out`, `--ease-in-out`, `--z-header` / `--z-overlay` / `--z-modal`.
 - **Hover style (user preference)**: gentle fades only, using `--duration-hover` + `--ease-in-out` on `color`, `background-color`, `box-shadow` or `opacity`. No underlines, no lifting, sliding or scaling on hover. Wrap hover rules in `@media (hover: hover) and (pointer: fine)`.
+- **Recoloring single-color SVGs** (icons, logo) on hover: an `<img>` can't change color, so draw the SVG as a CSS mask filled with `background-color: currentColor` and pass the file as `style={{ '--mask-image': `url("${icon}")` }}` (always quote it: Vite inlines small SVGs as `data:` URLs). See `Footer.module.css`.
 - Global helper class: `.visually-hidden` (hidden on screen, read by screen readers).
 - `base.css` already handles: reset, responsive media, form font inheritance and `:focus-visible` outline.
 - **Reduced motion**: `base.css` disables keyframe animations and smooth scroll, but keeps transitions (fades are fine). Each component removes its own movement (`transform`, position changes) inside `@media (prefers-reduced-motion: reduce)`. The user's Windows has animations turned off, so the browser preview reports reduced motion: test fades there, and don't rely on movement being visible.

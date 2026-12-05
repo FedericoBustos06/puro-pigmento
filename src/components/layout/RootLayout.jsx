@@ -1,10 +1,11 @@
 import { Suspense } from 'react'
 import { Outlet } from 'react-router'
 import { useScrollToTop } from '../../hooks/useScrollToTop.js'
+import { Footer } from './Footer.jsx'
 import { Header } from './Header.jsx'
 import styles from './RootLayout.module.css'
 
-// Shared frame for every page. The Footer will be added here.
+// Shared frame for every page: header, page content and footer
 export function RootLayout() {
   useScrollToTop()
 
@@ -23,6 +24,7 @@ export function RootLayout() {
           <Outlet />
         </Suspense>
       </main>
+      <Footer />
     </>
   )
 }
