@@ -74,8 +74,9 @@
   border-radius: var(--radius-sm);
 }
 
+/* The brand is the largest element of the header, also with the menu open */
 .logo {
-  width: clamp(9rem, 7.5rem + 6vw, 13rem);
+  width: clamp(11rem, 9.5rem + 6vw, 13rem);
 }
 
 /* ---------- Menu button (hamburger, phone and tablet only) ---------- */
@@ -178,8 +179,10 @@
   align-items: center;
   min-height: calc(var(--touch-target) + var(--space-xs));
   border-bottom: 1px solid var(--color-border);
-  font-family: var(--font-heading);
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
   color: var(--color-text);
   transition: color var(--duration-fast) var(--ease-out);
 }
@@ -248,11 +251,7 @@
     padding-inline: var(--space-xs);
     border-bottom: none;
     border-radius: var(--radius-pill);
-    font-family: var(--font-body);
     font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--letter-spacing-wide);
-    text-transform: uppercase;
   }
 
   .contactLink {
