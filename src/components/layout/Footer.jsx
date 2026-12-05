@@ -39,7 +39,7 @@ export function Footer() {
     <footer className={styles.footer}>
       {/*
        * Phone: one centered column (logo, sections, social media, copyright).
-       * Desktop: three columns (brand and social media | sections | portfolio).
+       * Desktop: brand on top, then three centered columns (sections | portfolio | social media).
        */}
       <div className={styles.inner}>
         <Link to={ROUTES.HOME} className={styles.logoLink}>
@@ -55,17 +55,20 @@ export function Footer() {
         <FooterLinkList title="Secciones" links={SECTION_LINKS} className={styles.sections} />
         <FooterLinkList title="Portfolio" links={PORTFOLIO_LINKS} className={styles.portfolio} />
 
-        <ul role="list" className={styles.socialList} aria-label="Redes sociales">
-          {SOCIAL_LINKS.map(({ name, href, icon }) => (
-            <li key={name}>
-              <a href={href} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
-                {/* Decorative icon: the accessible name comes from the hidden text */}
-                <img src={icon} alt="" width="20" height="20" />
-                <span className="visually-hidden">{name} (se abre en una pestaña nueva)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className={`${styles.column} ${styles.social}`}>
+          <h2 className={styles.columnTitle}>Seguinos</h2>
+          <ul role="list" className={styles.socialList} aria-label="Redes sociales">
+            {SOCIAL_LINKS.map(({ name, href, icon }) => (
+              <li key={name}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+                  {/* Decorative icon: the accessible name comes from the hidden text */}
+                  <img src={icon} alt="" width="20" height="20" />
+                  <span className="visually-hidden">{name} (se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <p className={styles.copyright}>
           <small>

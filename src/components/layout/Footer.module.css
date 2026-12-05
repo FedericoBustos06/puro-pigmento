@@ -1,7 +1,7 @@
 /*
  * Phone and tablet: same look as the previous version of the site
  * (black, centered, large brand name, small light links and plain icons).
- * Desktop: three columns.
+ * Desktop: brand on top, three centered columns below.
  */
 
 .footer {
@@ -108,21 +108,21 @@
   }
 }
 
-/* ---------- Desktop: three columns ---------- */
+/* ---------- Desktop: brand on top, three centered columns below ---------- */
 
 @media (min-width: 64rem) {
   .inner {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 14rem));
     grid-template-areas:
-      'logo     sections portfolio'
-      'social   sections portfolio'
+      'logo      logo      logo'
+      'sections  portfolio social'
       'copyright copyright copyright';
-    grid-template-rows: auto 1fr auto;
+    justify-content: center;
+    justify-items: center;
     align-items: start;
-    column-gap: var(--space-xl);
-    row-gap: var(--space-sm);
-    text-align: left;
+    column-gap: var(--space-2xl);
+    row-gap: var(--space-xl);
   }
 
   .logoLink {
@@ -136,6 +136,10 @@
   .portfolio {
     display: block;
     grid-area: portfolio;
+  }
+
+  .social {
+    grid-area: social;
   }
 
   /* Small pink titles above each column */
@@ -153,24 +157,25 @@
   /* Links stacked one under the other; mouse users don't need 44px rows */
   .linkList {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
   }
 
   .link {
     min-height: 2rem;
   }
 
-  /* Icons line up with the left edge of the logo */
+  /* Six icons in two rows of three, so the column stays narrow */
   .socialList {
-    grid-area: social;
-    justify-content: flex-start;
-    margin-left: calc((var(--touch-target) - 1.375rem) / -2);
+    display: grid;
+    grid-template-columns: repeat(3, var(--touch-target));
+    justify-content: center;
   }
 
-  /* Thin line above the copyright */
+  /* Thin line above the copyright, across the three columns */
   .copyright {
     grid-area: copyright;
-    margin-top: var(--space-lg);
+    justify-self: stretch;
+    margin-top: 0;
     padding-top: var(--space-md);
     border-top: 1px solid var(--color-border);
   }
