@@ -184,7 +184,9 @@
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
   color: var(--color-text);
-  transition: color var(--duration-fast) var(--ease-out);
+  transition:
+    color var(--duration-base) var(--ease-out),
+    padding-left var(--duration-base) var(--ease-out);
 }
 
 .navLink.isActive {
@@ -203,20 +205,30 @@
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
 }
 
 .contactLink:active {
   background-color: var(--color-primary-active);
+  transform: translateY(0);
 }
 
+/* Hover effects only for devices with a mouse (no sticky hover on touch screens) */
 @media (hover: hover) and (pointer: fine) {
+  /* Menu panel: the link turns pink and slides slightly to the right */
   .navLink:hover {
     color: var(--color-accent);
+    padding-left: var(--space-2xs);
   }
 
+  /* Contact button: lighter background, small lift and a soft glow */
   .contactLink:hover {
     background-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
   }
 }
 
@@ -247,6 +259,7 @@
   }
 
   .navLink {
+    position: relative;
     min-height: var(--touch-target);
     padding-inline: var(--space-xs);
     border-bottom: none;
@@ -254,9 +267,40 @@
     font-size: var(--font-size-sm);
   }
 
+  /* Underline that grows from the center */
+  .navLink::after {
+    content: '';
+    position: absolute;
+    right: var(--space-xs);
+    bottom: 0.625rem;
+    left: var(--space-xs);
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  /* The current page and keyboard focus keep the underline visible */
+  .navLink.isActive::after,
+  .navLink:focus-visible::after {
+    transform: scaleX(1);
+  }
+
   .contactLink {
     min-height: var(--touch-target);
     padding-inline: var(--space-md);
     font-size: var(--font-size-sm);
+  }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  /* Inline links don't slide like in the menu panel, they get the underline instead */
+  .navLink:hover {
+    padding-left: var(--space-xs);
+  }
+
+  .navLink:hover::after {
+    transform: scaleX(1);
   }
 }
