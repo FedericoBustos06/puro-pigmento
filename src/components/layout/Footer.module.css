@@ -64,7 +64,7 @@
   align-items: center;
   min-height: var(--touch-target);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
   color: var(--color-text);
   transition: color var(--duration-hover) var(--ease-in-out);
