@@ -16,7 +16,14 @@ This repo is a from-scratch rebuild. The previous version lives at `C:\Users\Adm
 - React Router 8 with `BrowserRouter` (import from `react-router`, not `react-router-dom`)
 - CSS Modules, one `.module.css` per component; global styles only in `src/index.css`
 - oxlint for linting
-- Planned: EmailJS (`@emailjs/browser`) for the contact form, deployed on Vercel or Netlify (not GitHub Pages: `BrowserRouter` needs SPA fallback)
+- Planned: EmailJS (`@emailjs/browser`) for the contact form
+
+## Deployment
+
+- Hosted on **Vercel**, connected to the GitHub repo: every push to `main` deploys production, and every PR gets a preview deployment (Vercel comments its URL on the PR).
+- `vercel.json` rewrites every path to `/index.html` (SPA fallback), because `BrowserRouter` handles routes in the browser. Static files in `dist/` are served first, so assets are not affected. Don't remove it: deep links and reloads would return 404.
+- Not GitHub Pages: it has no rewrites, so `BrowserRouter` routes would break.
+- Environment variables (`VITE_*`) must also be added in the Vercel project settings; `.env` is never deployed.
 
 Only add a dependency when it clearly earns its place; ask the user first.
 
