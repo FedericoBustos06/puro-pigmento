@@ -80,13 +80,9 @@ export function Header() {
 
       <div className={styles.bar}>
         <Link to={ROUTES.HOME} className={styles.logoLink} onClick={closeMenu}>
-          <img
-            src={logo}
-            alt="Puro Pigmento, ir al inicio"
-            width="211"
-            height="18"
-            className={styles.logo}
-          />
+          {/* The logo is drawn with a CSS mask so it can fade to pink; the hidden text names the link */}
+          <span className={styles.logo} style={{ '--mask-image': `url("${logo}")` }} aria-hidden="true" />
+          <span className="visually-hidden">Puro Pigmento, ir al inicio</span>
         </Link>
 
         <button

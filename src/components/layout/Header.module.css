@@ -72,11 +72,21 @@
   align-items: center;
   min-height: var(--touch-target);
   border-radius: var(--radius-sm);
+  color: var(--color-text);
+  transition: color var(--duration-hover) var(--ease-in-out);
 }
 
-/* The brand is the largest element of the header, also with the menu open */
+/*
+ * The brand is the largest element of the header, also with the menu open.
+ * Drawn as a mask filled with the link's color (see "Recoloring single-color SVGs" in CLAUDE.md).
+ */
 .logo {
+  display: block;
   width: clamp(11rem, 9.5rem + 6vw, 13rem);
+  aspect-ratio: 211 / 18;
+  background-color: currentColor;
+  -webkit-mask: var(--mask-image) center / contain no-repeat;
+  mask: var(--mask-image) center / contain no-repeat;
 }
 
 /* ---------- Menu button (hamburger, phone and tablet only) ---------- */
@@ -203,9 +213,7 @@
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
-  transition:
-    background-color var(--duration-hover) var(--ease-in-out),
-    box-shadow var(--duration-hover) var(--ease-in-out);
+  transition: background-color var(--duration-hover) var(--ease-in-out);
 }
 
 .contactLink:active {
@@ -217,15 +225,15 @@
  * Gentle fades only: nothing moves.
  */
 @media (hover: hover) and (pointer: fine) {
-  /* Links fade to pink */
+  /* Logo and links fade to pink */
+  .logoLink:hover,
   .navLink:hover {
     color: var(--color-accent);
   }
 
-  /* Contact button: lighter background and a soft glow */
+  /* Contact button: only the background color changes */
   .contactLink:hover {
     background-color: var(--color-primary-hover);
-    box-shadow: var(--shadow-glow);
   }
 }
 
