@@ -63,6 +63,11 @@
     rgb(51 15 27 / 0.45) 50%,
     rgb(3 3 3 / 0) 100%
   );                                                  /* text at the bottom of a photo */
+  --gradient-overlay-top: linear-gradient(
+    to bottom,
+    rgb(3 3 3 / 0.7) 0%,
+    rgb(3 3 3 / 0) 30%
+  );                                                  /* under the transparent header */
 
   /* Light sections (inverse), for an occasional bright block */
   --color-inverse-background: var(--color-pink-50);
@@ -97,6 +102,11 @@
   --font-size-3xl: clamp(1.875rem, 1.43rem + 1.96vw, 3rem);    /* 30-48px */
   --font-size-4xl: clamp(2.25rem, 1.37rem + 3.91vw, 4.5rem);   /* 36-72px */
   --font-size-display: clamp(3rem, 1.04rem + 8.7vw, 8rem);     /* 48-128px, brand titles */
+
+  /* Home hero title: three lines mixing Charlotte, Quicksand and Playfair Display */
+  --font-size-hero-script: clamp(3.25rem, 0.61rem + 11.74vw, 10rem);  /* 52-160px */
+  --font-size-hero-caps: clamp(0.9375rem, 0.45rem + 2.17vw, 2.1875rem); /* 15-35px */
+  --font-size-hero-serif: clamp(1.625rem, 0.57rem + 4.67vw, 4.3125rem); /* 26-69px */
 
   --line-height-tight: 1.1;
   --line-height-snug: 1.3;

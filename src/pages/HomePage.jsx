@@ -1,11 +1,11 @@
-import { PagePlaceholder } from '../components/ui/PagePlaceholder.jsx'
+import { HeroSection } from '../components/sections/HeroSection.jsx'
+import { getPageTitle } from '../constants/site.js'
 
 export default function HomePage() {
   return (
-    <PagePlaceholder
-      title="Puro Pigmento"
-      pageTitle={null}
-      description="Maquillaje y peinado profesional."
-    />
+    <>
+      <title>{getPageTitle()}</title>
+      <HeroSection />
+    </>
   )
 }
