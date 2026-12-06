@@ -4,7 +4,7 @@ import { ROUTES } from './routes.js'
 export const NAV_LINKS = [
   { to: ROUTES.SERVICES, label: 'Servicios' },
   { to: ROUTES.CLASSES, label: 'Clases' },
-  { to: ROUTES.ABOUT, label: 'Sobre mí' },
+  { to: ROUTES.ABOUT, label: 'Sobre mi' },
   { to: ROUTES.PORTFOLIO, label: 'Portfolio' },
 ]
 
