@@ -47,7 +47,7 @@
 
 .logo {
   width: clamp(14rem, 10.5rem + 14vw, 21rem);
-  aspect-ratio: 211 / 18;
+  aspect-ratio: 159 / 13; /* same as logo.svg */
 }
 
 /* ---------- Links ---------- */

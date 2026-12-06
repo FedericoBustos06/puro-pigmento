@@ -83,7 +83,7 @@
 .logo {
   display: block;
   width: clamp(11rem, 9.5rem + 6vw, 13rem);
-  aspect-ratio: 211 / 18;
+  aspect-ratio: 159 / 13; /* same as logo.svg */
   background-color: currentColor;
   -webkit-mask: var(--mask-image) center / contain no-repeat;
   mask: var(--mask-image) center / contain no-repeat;
