@@ -25,6 +25,14 @@ Después abrí la dirección que muestra la terminal (normalmente `http://localh
 
 Copiá `.env.example` como `.env` y completá los valores. El archivo `.env` no se sube a GitHub.
 
+## Publicación
+
+El sitio está publicado en [Vercel](https://vercel.com/), conectado a este repositorio:
+
+- Cada vez que se suma algo a `main`, Vercel publica la nueva versión automáticamente.
+- Cada Pull Request recibe su propia dirección de prueba (preview), para ver los cambios antes de mergearlos.
+- `vercel.json` hace que cualquier dirección (por ejemplo `/about`) cargue la página, aunque se abra directo o se recargue el navegador. Sin eso, React Router no podría mostrarla y Vercel devolvería un error 404.
+
 ## Scripts
 
 | Comando           | Qué hace                                  |
