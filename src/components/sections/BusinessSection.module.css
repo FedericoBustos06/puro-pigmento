@@ -1,96 +1,239 @@
-/* Phone: one block under the other. Desktop: side by side */
+/*
+ * Typographic section on a plain brand surface: the word "pigmento", huge and
+ * outlined, sits behind the Classes and Services blocks.
+ * Phone: blocks stacked. Desktop: side by side, each centered in its half of
+ * the screen, with a thin pink line between them.
+ * On scroll the blocks fade in and the giant word drifts sideways (only where
+ * the browser supports scroll-driven animations and motion isn't reduced).
+ */
 
 .business {
+  position: relative;
+  overflow: hidden; /* the giant word is wider than the screen */
+  isolation: isolate;
+  background-color: var(--color-surface);
+  /* The word is ~4em wide: 22vw keeps it inside the screen at every width */
+  --watermark-size: clamp(5rem, 22vw, 30rem);
+}
+
+/* ---------- Giant outlined word (decorative) ---------- */
+
+.watermark {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-size: var(--watermark-size);
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent-strong) 35%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Blocks ---------- */
+
+.inner {
+  display: grid;
+  gap: var(--space-2xl);
+  padding: var(--section-spacing) var(--page-gutter);
 }
 
 .block {
   position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: 85svh;
-  overflow: hidden;
-  padding: var(--section-spacing) var(--page-gutter);
-  text-align: center;
-}
-
-/* Photo covers the block, with a dim layer on top so the text reads */
-.image,
-.block::after {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-}
-
-.image {
-  object-fit: cover;
-}
-
-.block::after {
-  content: '';
-  background-color: var(--color-overlay);
-}
-
-.content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-md);
-  max-width: 32rem;
+  gap: var(--space-sm);
+  text-align: center;
 }
 
-/* ---------- Title: small caps line + large italic word ---------- */
+/* Short pink line between the blocks: horizontal on phones */
+.block + .block::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-2xl) / -2);
+  left: 50%;
+  width: 4rem;
+  height: 1px;
+  translate: -50% 0;
+  background-color: var(--color-accent-strong);
+  opacity: 0.6;
+}
+
+.title,
+.link {
+  transition: opacity var(--duration-slow) ease;
+}
 
 .title {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: var(--space-2xs);
   line-height: var(--line-height-tight);
 }
 
 .kicker {
   font-family: var(--font-body);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-light);
-  letter-spacing: var(--letter-spacing-wide);
+  letter-spacing: 0.3em;
+  margin-right: -0.3em; /* cancel the trailing letter-spacing so it centers */
   text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: color var(--duration-slow) ease;
 }
 
 .titleMain {
   font-family: var(--font-heading);
-  font-size: var(--font-size-4xl);
+  font-size: clamp(3.5rem, 1.5rem + 8vw, 6rem);
   font-style: italic;
   font-weight: var(--font-weight-regular);
+  color: var(--color-accent-strong);
 }
 
-.text {
+/* ---------- Text link with a fixed underline and an arrow ---------- */
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text);
+  transition:
+    color var(--duration-hover) ease,
+    opacity var(--duration-slow) ease;
 }
 
-/* ---------- Tablet ---------- */
+/* Stretch the link over its whole block, so the block is the click target */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
 
-@media (min-width: 48rem) {
+/* The underline is part of the design, not a hover effect */
+.linkText {
+  position: relative;
+  margin-right: -0.1em; /* cancel the trailing letter-spacing */
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid var(--color-accent-strong);
+}
+
+/* The arrow hangs outside so only the words are centered */
+.arrow {
+  position: absolute;
+  left: 100%;
+  margin-left: var(--space-2xs);
+}
+
+/*
+ * Hover: the block under the pointer lights up (link turns pink, small line
+ * brightens) and the other block fades back. Fades only, no movement.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .block:hover .link {
+    color: var(--color-accent-strong);
+  }
+
+  .block:hover .kicker {
+    color: var(--color-text);
+  }
+
+  .inner:has(.block:hover) .block:not(:hover) :is(.title, .link) {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Desktop: each block centered in its half of the screen ---------- */
+
+@media (min-width: 64rem) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 0; /* blocks fill their half, so the whole half reacts to hover */
+    min-height: max(34rem, var(--watermark-size) * 1.5); /* room for the whole giant word */
+    padding-block: var(--space-3xl);
+  }
+
+  .block {
+    justify-content: center;
+    padding-inline: var(--space-lg);
+  }
+
+  /* The line turns vertical, right at the middle of the screen */
+  .block + .block::before {
+    top: 15%;
+    left: 0;
+    width: 1px;
+    height: 70%;
+    translate: none;
+  }
+
+  .titleMain {
+    font-size: clamp(4rem, 0.5rem + 5.5vw, 7rem);
+  }
+}
+
+/* ---------- Large screens: scale the small texts up with the titles ---------- */
+
+@media (min-width: 100rem) {
   .kicker {
     font-size: var(--font-size-lg);
   }
 
-  .text {
+  .link {
     font-size: var(--font-size-base);
+  }
+
+  .titleMain {
+    font-size: clamp(7rem, 5.5vw, 9rem);
   }
 }
 
-/* ---------- Desktop: two columns, one screen tall ---------- */
+/* ---------- Scroll animation ---------- */
 
-@media (min-width: 64rem) {
-  .business {
-    grid-template-columns: 1fr 1fr;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .block {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+
+    .block + .block {
+      animation-range: entry 25% cover 45%;
+    }
+
+    .watermark {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 3% 0;
   }
 
-  .block {
-    min-height: calc(100svh - var(--header-height));
+  to {
+    translate: -3% 0;
   }
 }
