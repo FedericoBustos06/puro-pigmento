@@ -63,11 +63,14 @@ export function Header() {
   // Otherwise the bar floats below the top edge, with the navigation in a dark pill.
   // The open menu needs a solid full-width bar, so it never floats.
   const isFloating = !isTransparent && !isMenuOpen
+  // Once the user scrolls, the logo fades out and only the navigation stays
+  const isLogoHidden = isScrolled && !isMenuOpen
 
   const headerClassName = [
     styles.header,
     isTransparent && styles.isTransparent,
     isFloating && styles.isFloating,
+    isLogoHidden && styles.isLogoHidden,
     isMenuOpen && styles.isMenuOpen,
   ]
     .filter(Boolean)

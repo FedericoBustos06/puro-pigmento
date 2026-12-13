@@ -89,12 +89,25 @@
   color: var(--color-text);
   transition:
     color var(--duration-hover) var(--ease-in-out),
-    background-color var(--duration-base) var(--ease-out);
+    background-color var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out),
+    visibility 0s;
 }
 
-/* Floating: the logo sits on a see-through dark pill (no blur), so it reads over any photo */
+/* Floating at the top of an inner page: the logo sits on a see-through dark pill */
 .isFloating .logoLink {
   background-color: var(--color-overlay);
+}
+
+/* Scrolled: the logo fades out (`visibility` also takes it out of the tab order) */
+.isLogoHidden .logoLink {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    color var(--duration-hover) var(--ease-in-out),
+    background-color var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out),
+    visibility 0s linear var(--duration-base);
 }
 
 /*
