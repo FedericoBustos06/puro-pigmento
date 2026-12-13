@@ -1,0 +1,175 @@
+/*
+ * "About me" on the home page, between the hero and Classes/Services.
+ * Phones: one column (photo, then text), centered.
+ * Desktop: text on the left aligned to the right, photo on the right.
+ */
+
+.about {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--section-spacing);
+  overflow: hidden;
+  color: var(--color-text);
+  /* Black base with a soft wine glow behind the photo */
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      color-mix(in srgb, var(--color-surface-raised) 45%, transparent) 0%,
+      transparent 60%
+    ),
+    var(--color-background);
+}
+
+.inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xl);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ---------- Photo: arch frame with a thin offset outline ---------- */
+
+.photo {
+  position: relative;
+  width: min(100%, 20rem);
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%; /* keep the face in the frame */
+  border-radius: var(--radius-pill) var(--radius-pill) var(--radius-md) var(--radius-md);
+}
+
+/* Decorative outline, shifted down and to the side like a second frame */
+.photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  translate: var(--space-sm) var(--space-sm);
+  border: 1px solid var(--color-accent-strong);
+  border-radius: var(--radius-pill) var(--radius-pill) var(--radius-md) var(--radius-md);
+}
+
+/* ---------- Text ---------- */
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: var(--container-narrow);
+  text-align: center;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+}
+
+.kicker {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.titleMain {
+  font-family: var(--font-brand);
+  font-size: var(--font-size-about-script);
+  color: var(--color-accent-strong);
+}
+
+.intro {
+  max-width: 32rem;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-muted);
+}
+
+/* Four big words: filled and outlined, alternating */
+.keywords {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  font-style: italic;
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.keywords li:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent-strong);
+}
+
+.cta {
+  margin-top: var(--space-xs);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 48rem) {
+  .photo {
+    width: 24rem;
+  }
+
+  .photo::before {
+    translate: var(--space-md) var(--space-md);
+  }
+
+  .keywords {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+/* ---------- Desktop: two columns, text left, photo right ---------- */
+
+@media (min-width: 64rem) {
+  .about {
+    background:
+      radial-gradient(
+        circle at 75% 50%,
+        color-mix(in srgb, var(--color-surface-raised) 45%, transparent) 0%,
+        transparent 45%
+      ),
+      var(--color-background);
+  }
+
+  .inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-3xl);
+  }
+
+  .photo {
+    order: 2;
+    justify-self: start;
+    width: min(100%, 28rem);
+  }
+
+  .text {
+    align-items: flex-end;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .title {
+    align-items: flex-end;
+  }
+
+  .kicker {
+    margin-right: -0.3em; /* cancel the trailing letter-spacing at the edge */
+  }
+}

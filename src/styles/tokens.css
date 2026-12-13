@@ -108,6 +108,9 @@
   --font-size-hero-caps: clamp(0.9375rem, 0.45rem + 2.17vw, 2.1875rem); /* 15-35px */
   --font-size-hero-serif: clamp(1.625rem, 0.57rem + 4.67vw, 4.3125rem); /* 26-69px */
 
+  /* Home "About me" title in Charlotte */
+  --font-size-about-script: clamp(3.75rem, 2.77rem + 4.35vw, 6.25rem); /* 60-100px */
+
   --line-height-tight: 1.1;
   --line-height-snug: 1.3;
   --line-height-normal: 1.6;
