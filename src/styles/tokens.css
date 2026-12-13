@@ -64,10 +64,15 @@
     rgb(51 15 27 / 0.45) 50%,
     rgb(3 3 3 / 0) 100%
   );                                                  /* text at the bottom of a photo */
+  --gradient-overlay-soft: linear-gradient(
+    to top,
+    rgb(3 3 3 / 0.75) 0%,
+    rgb(3 3 3 / 0) 40%
+  );                                                  /* lighter version: only the bottom strip, e.g. home hero */
   --gradient-overlay-top: linear-gradient(
     to bottom,
-    rgb(3 3 3 / 0.7) 0%,
-    rgb(3 3 3 / 0) 30%
+    rgb(3 3 3 / 0.45) 0%,
+    rgb(3 3 3 / 0) 20%
   );                                                  /* under the transparent header */
 
   /* Light sections (inverse), for an occasional bright block */

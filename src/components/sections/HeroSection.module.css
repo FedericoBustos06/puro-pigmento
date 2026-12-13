@@ -27,7 +27,7 @@
 
 /* Dark only at the top (header) and at the bottom (tagline): the video stays bright in the middle */
 .overlay {
-  background: var(--gradient-overlay-top), var(--gradient-overlay);
+  background: var(--gradient-overlay-top), var(--gradient-overlay-soft);
 }
 
 /* ---------- Text ---------- */
