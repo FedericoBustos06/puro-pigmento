@@ -65,8 +65,7 @@ export function AboutSection() {
 
         <div className={styles.text}>
           <h2 id="about-title" className={styles.title}>
-            <span className={styles.kicker}>Sobre mí</span>
-            <span className={styles.titleMain}>¡Soy Carolina!</span>
+            ¡Soy Carolina!
           </h2>
 
           <ul ref={keywordsRef} className={styles.keywords}>
