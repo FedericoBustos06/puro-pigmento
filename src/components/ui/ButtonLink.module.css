@@ -1,0 +1,27 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--touch-target) + var(--space-2xs));
+  padding-inline: var(--space-lg);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  text-align: center;
+  transition: background-color var(--duration-hover) var(--ease-in-out);
+}
+
+.button:active {
+  background-color: var(--color-primary-active);
+}
+
+/* Only the background color fades: no shadow, no movement */
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background-color: var(--color-primary-hover);
+  }
+}
