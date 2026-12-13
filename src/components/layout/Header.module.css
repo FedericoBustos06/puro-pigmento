@@ -3,8 +3,19 @@
 .header {
   position: fixed;
   inset: 0 0 auto;
+  top: 0;
   z-index: var(--z-header);
   color: var(--color-text);
+  transition: top var(--duration-base) var(--ease-out);
+}
+
+/*
+ * Floating (scrolled, or any page but home): the bar is see-through and drops a little
+ * below the top edge; the logo, menu button and navigation carry their own backgrounds.
+ * `top` is used instead of `transform`, which would trap the fixed menu panel.
+ */
+.isFloating {
+  top: var(--space-xs);
 }
 
 /*
@@ -24,7 +35,8 @@
     backdrop-filter var(--duration-base) var(--ease-out);
 }
 
-.isTransparent::before {
+.isTransparent::before,
+.isFloating::before {
   background-color: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -73,7 +85,18 @@
   min-height: var(--touch-target);
   border-radius: var(--radius-sm);
   color: var(--color-text);
-  transition: color var(--duration-hover) var(--ease-in-out);
+  transition:
+    color var(--duration-hover) var(--ease-in-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+/* Floating: the logo sits on a blurred pill so it reads over any photo */
+.isFloating .logoLink {
+  padding-inline: var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-overlay-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /*
@@ -99,6 +122,13 @@
   margin-right: calc(var(--space-xs) * -1);
   border-radius: var(--radius-pill);
   color: var(--color-text);
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+/* Floating: a dark circle, like the navigation pill on desktop */
+.isFloating .menuButton {
+  margin-right: 0;
+  background-color: var(--color-background);
 }
 
 /* Three lines: the span is the middle one, ::before and ::after the others */
@@ -276,11 +306,43 @@
     padding-inline: var(--space-md);
     font-size: var(--font-size-sm);
   }
+
+  /* Floating: links in a dark pill, contact as a dark pink pill inside it */
+  .nav {
+    align-self: stretch;
+    border-radius: var(--radius-pill);
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      padding var(--duration-base) var(--ease-out);
+  }
+
+  .isFloating .nav {
+    padding-inline: var(--space-xs);
+    background-color: var(--color-background);
+  }
+
+  .isFloating .contactLink {
+    background-color: var(--color-surface);
+  }
+
+  .isFloating .contactLink:active {
+    background-color: var(--color-surface-raised);
+  }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .isFloating .contactLink:hover {
+    background-color: var(--color-surface-raised);
+  }
 }
 
 /* ---------- Less motion: keep the fades, remove the movement ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+
   .nav,
   .isMenuOpen .nav {
     transform: none;
