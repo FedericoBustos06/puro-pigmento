@@ -73,6 +73,7 @@
   --color-inverse-background: var(--color-pink-50);
   --color-inverse-text: var(--color-pink-950);   /* 15.8 */
   --color-inverse-accent: var(--color-pink-700); /* 6.1 */
+  --color-inverse-glow: var(--color-pink-200);   /* soft tint on a light block, text stays AA */
 
   /* Details */
   --color-border: rgb(251 244 248 / 0.15);
@@ -109,8 +110,8 @@
   --font-size-hero-serif: clamp(1.625rem, 0.57rem + 4.67vw, 4.3125rem); /* 26-69px */
 
   /* Home "About me": title in Charlotte and the four big keywords */
-  --font-size-about-script: clamp(3.75rem, 2.77rem + 4.35vw, 6.25rem); /* 60-100px */
-  --font-size-about-keyword: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);     /* 44-88px */
+  --font-size-about-script: clamp(4rem, 1.5rem + 6.25vw, 6.5rem);  /* 64-104px, always bigger than the keywords */
+  --font-size-about-keyword: clamp(2.25rem, 1.6rem + 2.9vw, 4rem); /* 36-64px */
 
   --line-height-tight: 1.1;
   --line-height-snug: 1.3;
