@@ -92,9 +92,9 @@
     background-color var(--duration-base) var(--ease-out);
 }
 
-/* Floating: the logo sits on a dark pill, like the navigation and the menu button */
+/* Floating: the logo sits on a see-through dark pill (no blur), so it reads over any photo */
 .isFloating .logoLink {
-  background-color: var(--color-background);
+  background-color: var(--color-overlay);
 }
 
 /*
