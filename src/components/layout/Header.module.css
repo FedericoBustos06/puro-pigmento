@@ -305,7 +305,7 @@
     font-size: var(--font-size-sm);
   }
 
-  /* Floating: links in a dark pill, contact as a dark pink pill inside it */
+  /* Floating: links in a dark pill; the contact button keeps its color */
   /* Always padded, so the links stay in place when the pill appears on scroll */
   .nav {
     align-self: stretch;
@@ -316,20 +316,6 @@
 
   .isFloating .nav {
     background-color: var(--color-background);
-  }
-
-  .isFloating .contactLink {
-    background-color: var(--color-surface);
-  }
-
-  .isFloating .contactLink:active {
-    background-color: var(--color-surface-raised);
-  }
-}
-
-@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
-  .isFloating .contactLink:hover {
-    background-color: var(--color-surface-raised);
   }
 }
 
