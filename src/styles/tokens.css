@@ -40,6 +40,7 @@
   --color-background: var(--color-black);
   --color-surface: var(--color-pink-950);        /* cards, alternate sections */
   --color-surface-raised: var(--color-pink-900); /* elements on top of a surface */
+  --color-surface-glow: var(--color-pink-800);   /* soft light on a raised surface; text and accent-strong stay AA */
 
   /* Text */
   --color-text: var(--color-pink-50);         /* 19.1 / 15.8 */
@@ -73,7 +74,6 @@
   --color-inverse-background: var(--color-pink-50);
   --color-inverse-text: var(--color-pink-950);   /* 15.8 */
   --color-inverse-accent: var(--color-pink-700); /* 6.1 */
-  --color-inverse-glow: var(--color-pink-200);   /* soft tint on a light block, text stays AA */
 
   /* Details */
   --color-border: rgb(251 244 248 / 0.15);
@@ -110,8 +110,8 @@
   --font-size-hero-serif: clamp(1.625rem, 0.57rem + 4.67vw, 4.3125rem); /* 26-69px */
 
   /* Home "About me": title in Charlotte and the four big keywords */
-  --font-size-about-script: clamp(4rem, 1.5rem + 6.25vw, 6.5rem);  /* 64-104px, always bigger than the keywords */
-  --font-size-about-keyword: clamp(2.25rem, 1.6rem + 2.9vw, 4rem); /* 36-64px */
+  --font-size-about-script: clamp(4rem, 1.5rem + 6.25vw, 8rem);    /* 64-128px, always bigger than the keywords */
+  --font-size-about-keyword: clamp(2.25rem, 1.6rem + 2.9vw, 5rem); /* 36-80px */
 
   --line-height-tight: 1.1;
   --line-height-snug: 1.3;
@@ -132,6 +132,7 @@
 
   /* ---------- Layout ---------- */
   --container-max: 75rem;  /* 1200px */
+  --container-wide: 90rem; /* 1440px, for full-screen sections */
   --container-narrow: 45rem; /* 720px, for long text */
   --page-gutter: var(--space-sm);
   --section-spacing: var(--space-2xl);

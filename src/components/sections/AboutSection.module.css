@@ -1,7 +1,8 @@
 /*
  * "About me" on the home page, between the hero and Classes/Services.
- * A light (inverse) block, so it stands out between the dark hero video and
- * the dark Classes/Services rows. Full screen height, like the hero.
+ * A wine-colored block, so it stands apart from the black bottom of the hero
+ * without breaking the dark theme. Full screen height, like the hero: the
+ * photo and the text grow with the screen so the space is filled.
  * Phones: one column (photo, then text), centered.
  * Desktop: text on the left aligned to the right, photo on the right.
  */
@@ -14,26 +15,21 @@
   min-height: 100vh;
   min-height: 100svh; /* phones: ignore the browser bars that appear and hide */
   /* Top padding leaves room for the fixed header */
-  padding-block: calc(var(--header-height) + var(--space-md)) var(--space-lg);
+  padding-block: calc(var(--header-height) + var(--space-md)) var(--space-md);
   overflow: hidden;
-  color: var(--color-inverse-text);
-  /* Light base with a soft pink glow behind the photo */
+  color: var(--color-text);
+  /* Wine base with a soft lighter glow behind the photo */
   background:
-    radial-gradient(circle at 50% 30%, var(--color-inverse-glow) 0%, transparent 60%),
-    var(--color-inverse-background);
-}
-
-/* The global focus ring is light pink: use a dark one on this light block */
-.about :focus-visible {
-  outline-color: var(--color-inverse-accent);
+    radial-gradient(circle at 50% 30%, var(--color-surface-glow) 0%, transparent 60%),
+    var(--color-surface-raised);
 }
 
 .inner {
   display: grid;
   justify-items: center;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   width: 100%;
-  max-width: var(--container-max);
+  max-width: var(--container-wide);
   margin-inline: auto;
   padding-inline: var(--page-gutter);
 }
@@ -43,7 +39,7 @@
 .photo {
   position: relative;
   /* Also limited by the screen height, so everything fits in one screen */
-  width: min(100%, 20rem, 30svh);
+  width: min(100%, 22rem, 32svh);
 }
 
 .photo img {
@@ -61,7 +57,7 @@
   inset: 0;
   z-index: -1;
   translate: var(--space-sm) var(--space-sm);
-  border: 1px solid var(--color-inverse-accent);
+  border: 1px solid var(--color-accent-strong);
   border-radius: var(--radius-pill) var(--radius-pill) var(--radius-md) var(--radius-md);
 }
 
@@ -72,7 +68,6 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-md);
-  max-width: var(--container-narrow);
   text-align: center;
 }
 
@@ -82,7 +77,7 @@
   font-weight: var(--font-weight-regular);
   line-height: 1;
   white-space: nowrap; /* always one line: its size is tuned to fit the column */
-  color: var(--color-inverse-accent);
+  color: var(--color-accent-strong);
 }
 
 /*
@@ -105,7 +100,7 @@
 
 .keywords li {
   --paint: 0;
-  --ink: var(--color-inverse-text);
+  --ink: var(--color-text);
 
   /* Small side padding so the slanted letters stay inside the painted box */
   padding-inline: 0.1em;
@@ -120,9 +115,9 @@
   background-clip: text;
 }
 
-/* Alternate the ink: deep wine and brand pink */
+/* Alternate the ink: light pink and accent pink */
 .keywords li:nth-child(even) {
-  --ink: var(--color-inverse-accent);
+  --ink: var(--color-accent-strong);
 }
 
 .cta {
@@ -137,7 +132,7 @@
   }
 
   .photo {
-    width: min(24rem, 34svh);
+    width: min(26rem, 36svh);
   }
 
   .photo::before {
@@ -150,8 +145,8 @@
 @media (min-width: 64rem) {
   .about {
     background:
-      radial-gradient(circle at 75% 50%, var(--color-inverse-glow) 0%, transparent 45%),
-      var(--color-inverse-background);
+      radial-gradient(circle at 70% 50%, var(--color-surface-glow) 0%, transparent 50%),
+      var(--color-surface-raised);
   }
 
   .inner {
@@ -163,12 +158,13 @@
   .photo {
     order: 2;
     justify-self: start;
-    width: min(100%, 28rem, 55svh);
+    width: min(100%, 40rem, 62svh);
   }
 
   .text {
     align-items: flex-end;
     justify-self: end;
+    gap: var(--space-lg);
     text-align: right;
   }
 
