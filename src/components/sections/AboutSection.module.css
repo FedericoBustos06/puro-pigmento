@@ -89,29 +89,44 @@
   color: var(--color-accent-strong);
 }
 
-.intro {
-  max-width: 32rem;
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-normal);
-  color: var(--color-text-muted);
-}
-
-/* Four big words: filled and outlined, alternating */
+/*
+ * Four big words that start as an outline and get painted from left to right
+ * while scrolling. AboutSection.jsx sets --paint on each word: 0 = empty,
+ * 1 = filled. The fill is a gradient clipped to the letters, with a soft edge
+ * like a brush stroke.
+ */
 .keywords {
   display: flex;
   flex-direction: column;
+  align-items: center;
   padding: 0;
   list-style: none;
   font-family: var(--font-heading);
   font-size: var(--font-size-3xl);
   font-style: italic;
   line-height: var(--line-height-tight);
-  color: var(--color-text);
 }
 
-.keywords li:nth-child(even) {
+.keywords li {
+  --paint: 0;
+  --ink: var(--color-text);
+
+  /* Small side padding so the slanted letters stay inside the painted box */
+  padding-inline: 0.1em;
   color: transparent;
-  -webkit-text-stroke: 1px var(--color-accent-strong);
+  -webkit-text-stroke: 1px var(--ink);
+  background-image: linear-gradient(
+    to right,
+    var(--ink) calc(var(--paint) * 120% - 20%),
+    transparent calc(var(--paint) * 120%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Alternate the ink: light pink and accent pink */
+.keywords li:nth-child(even) {
+  --ink: var(--color-accent-strong);
 }
 
 .cta {
@@ -165,7 +180,8 @@
     text-align: right;
   }
 
-  .title {
+  .title,
+  .keywords {
     align-items: flex-end;
   }
 
