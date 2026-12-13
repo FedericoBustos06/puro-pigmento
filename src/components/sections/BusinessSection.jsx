@@ -3,36 +3,38 @@ import { ROUTES } from '../../constants/routes.js'
 import styles from './BusinessSection.module.css'
 
 const BLOCKS = [
-  { id: 'classes', kicker: 'Sumate a mis', title: 'clases', to: ROUTES.CLASSES, cta: '¡Quiero saber más!' },
-  { id: 'services', kicker: 'Conocé mis', title: 'servicios', to: ROUTES.SERVICES, cta: 'Agendar mi fecha' },
+  { id: 'classes', kicker: 'Sumate a mis', title: 'CLASES', to: ROUTES.CLASSES, cta: '¡Quiero saber más!', arrow: '→' },
+  { id: 'services', kicker: 'Conocé mis', title: 'SERVICIOS', to: ROUTES.SERVICES, cta: 'Agendar mi fecha', arrow: '←' },
 ]
 
-// Home page: Classes and Services over a giant outlined brand word
+// Home page: Classes and Services as giant full-width rows that unfold on hover
 export function BusinessSection() {
   return (
     <section className={styles.business} aria-label="Clases y servicios">
-      <span className={styles.watermark} aria-hidden="true">
-        pigmento
-      </span>
-
-      <div className={styles.inner}>
-        {BLOCKS.map(({ id, kicker, title, to, cta }) => (
-          <article key={id} className={styles.block} aria-labelledby={`business-${id}`}>
+      {BLOCKS.map(({ id, kicker, title, to, cta, arrow }) => (
+        <article key={id} className={styles.row} aria-labelledby={`business-${id}`}>
+          <div className={styles.inner}>
             <h2 id={`business-${id}`} className={styles.title}>
               <span className={styles.kicker}>{kicker}</span>
               <span className={styles.titleMain}>{title}</span>
             </h2>
-            <Link to={to} className={styles.link}>
-              <span className={styles.linkText}>
-                {cta}
-                <span className={styles.arrow} aria-hidden="true">
-                  →
-                </span>
-              </span>
-            </Link>
-          </article>
-        ))}
-      </div>
+
+            {/* Unfolds on hover (always open on touch screens) */}
+            <div className={styles.reveal}>
+              <div className={styles.revealContent}>
+                <Link to={to} className={styles.link}>
+                  <span className={styles.linkText}>
+                    {cta}
+                    <span className={styles.arrow} aria-hidden="true">
+                      {arrow}
+                    </span>
+                  </span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
     </section>
   )
 }

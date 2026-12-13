@@ -1,80 +1,104 @@
 /*
- * Typographic section on a plain brand surface: the word "pigmento", huge and
- * outlined, sits behind the Classes and Services blocks.
- * Phone: blocks stacked. Desktop: side by side, each centered in its half of
- * the screen, with a thin pink line between them.
- * On scroll the blocks fade in and the giant word drifts sideways (only where
- * the browser supports scroll-driven animations and motion isn't reduced).
+ * Classes and Services as two giant full-width rows on the brand surface.
+ * With a mouse, each row shows only its title and, on hover, fills with pink,
+ * the title empties to an outline and the row unfolds to reveal its link. On touch screens the rows are
+ * always open, since there is no hover.
  */
 
+/* The two rows share 56% of the screen height */
 .business {
   position: relative;
-  overflow: hidden; /* the giant word is wider than the screen */
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  min-height: 56svh;
   isolation: isolate;
-  background-color: var(--color-surface);
-  /* The word is ~4em wide: 22vw keeps it inside the screen at every width */
-  --watermark-size: clamp(5rem, 22vw, 30rem);
+  /* Diagonal base: deep plum to a richer wine tone */
+  background: linear-gradient(120deg, var(--color-surface) 20%, var(--color-pink-900) 100%);
 }
 
-/* ---------- Giant outlined word (decorative) ---------- */
+/*
+ * Eyeshadow palette, behind the rows: round pans in pink and wine tones, like
+ * a makeup palette, clustered in two corners and faded. Pure CSS gradients:
+ * static, no image to download, no cost while scrolling.
+ */
+.business::before {
+  --pan: clamp(2rem, 1.2rem + 3.5vw, 4.5rem); /* radius of each pan */
+  --pan-gap: calc(var(--pan) * 2.3); /* center to center */
 
-.watermark {
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-heading);
-  font-size: var(--watermark-size);
-  font-style: italic;
-  line-height: 1;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent-strong) 35%, transparent);
-  pointer-events: none;
-  user-select: none;
+  opacity: 0.7;
+  background:
+    radial-gradient(circle var(--pan) at calc(100% - var(--pan) * 0.2) calc(var(--pan) * 1.1), rgb(134 46 76 / 0.5) calc(100% - 1.5px), rgb(235 182 208 / 0.35) calc(100% - 1.5px) 100%, transparent 100%),
+    radial-gradient(circle var(--pan) at calc(100% - var(--pan) * 0.2 - var(--pan-gap)) calc(var(--pan) * 1.1), rgb(207 101 146 / 0.35) calc(100% - 1.5px), rgb(235 182 208 / 0.35) calc(100% - 1.5px) 100%, transparent 100%),
+    radial-gradient(circle var(--pan) at calc(100% - var(--pan) * 0.2 - var(--pan-gap) * 2) calc(var(--pan) * 1.1), rgb(161 53 91 / 0.45) calc(100% - 1.5px), rgb(235 182 208 / 0.35) calc(100% - 1.5px) 100%, transparent 100%),
+    radial-gradient(circle var(--pan) at calc(100% - var(--pan) * 0.2 - var(--pan-gap) * 0.5) calc(var(--pan) * 1.1 + var(--pan-gap)), rgb(188 70 114 / 0.4) calc(100% - 1.5px), rgb(235 182 208 / 0.35) calc(100% - 1.5px) 100%, transparent 100%),
+    radial-gradient(circle var(--pan) at calc(100% - var(--pan) * 0.2 - var(--pan-gap) * 1.5) calc(var(--pan) * 1.1 + var(--pan-gap)), rgb(221 137 176 / 0.25) calc(100% - 1.5px), rgb(235 182 208 / 0.35) calc(100% - 1.5px) 100%, transparent 100%),
+    radial-gradient(circle var(--pan) at calc(var(--pan) * 0.3) calc(100% - var(--pan) * 0.9), rgb(188 70 114 / 0.35) calc(100% - 1.5px), rgb(235 182 208 / 0.35) calc(100% - 1.5px) 100%, transparent 100%),
+    radial-gradient(circle var(--pan) at calc(var(--pan) * 0.3 + var(--pan-gap)) calc(100% - var(--pan) * 0.3), rgb(161 53 91 / 0.4) calc(100% - 1.5px), rgb(235 182 208 / 0.35) calc(100% - 1.5px) 100%, transparent 100%);
 }
 
-/* ---------- Blocks ---------- */
 
-.inner {
-  display: grid;
-  gap: var(--space-2xl);
-  padding: var(--section-spacing) var(--page-gutter);
-}
-
-.block {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-sm);
-  text-align: center;
-}
-
-/* Short pink line between the blocks: horizontal on phones */
-.block + .block::before {
+/*
+ * Fine grain on top, like pigment powder. Generated in CSS (SVG noise), so
+ * there is no image to download. Above the rows so it also shows on hover.
+ */
+.business::after {
   content: '';
   position: absolute;
-  top: calc(var(--space-2xl) / -2);
-  left: 50%;
-  width: 4rem;
-  height: 1px;
-  translate: -50% 0;
-  background-color: var(--color-accent-strong);
-  opacity: 0.6;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.18;
+  pointer-events: none;
 }
 
-.title,
-.link {
-  transition: opacity var(--duration-slow) ease;
+/* ---------- Rows ---------- */
+
+.row {
+  position: relative; /* the link stretches over the whole row */
+  display: grid;
+  align-content: center; /* title (and link) centered in the row's height */
+  border-top: 1px solid var(--color-border);
+  transition: background-color var(--duration-slow) ease;
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-lg) var(--page-gutter);
+}
+
+/* The Services row mirrors Classes: everything aligned to the right */
+.row:nth-child(even) .inner {
+  text-align: right;
+}
+
+.row:nth-child(even) .title {
+  align-items: flex-end;
+}
+
+.row:nth-child(even) .kicker {
+  margin-right: -0.3em; /* cancel the trailing letter-spacing at the edge */
+}
+
+/* Mirrored arrow: hangs on the left and points left (toward Classes' arrow) */
+.row:nth-child(even) .arrow {
+  right: 100%;
+  left: auto;
+  margin-left: 0;
+  margin-right: var(--space-2xs);
 }
 
 .title {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-2xs);
   line-height: var(--line-height-tight);
 }
 
@@ -83,7 +107,6 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-light);
   letter-spacing: 0.3em;
-  margin-right: -0.3em; /* cancel the trailing letter-spacing so it centers */
   text-transform: uppercase;
   color: var(--color-text-muted);
   transition: color var(--duration-slow) ease;
@@ -91,149 +114,103 @@
 
 .titleMain {
   font-family: var(--font-heading);
-  font-size: clamp(3.5rem, 1.5rem + 8vw, 6rem);
+  font-size: clamp(3.2rem, 1rem + 8vw, 7rem);
   font-style: italic;
   font-weight: var(--font-weight-regular);
+  line-height: 1;
+  margin-top: -0.08em; /* pull the title up against the small line above */
   color: var(--color-accent-strong);
+  -webkit-text-stroke: 1.5px var(--color-accent-strong); /* same as the fill until hover */
+  transition:
+    color var(--duration-slow) ease,
+    -webkit-text-stroke-color var(--duration-slow) ease;
 }
 
-/* ---------- Text link with a fixed underline and an arrow ---------- */
+/* ---------- Unfolding part ---------- */
+
+.reveal {
+  display: grid;
+  grid-template-rows: 1fr; /* open by default (touch screens) */
+  transition: grid-template-rows var(--duration-slow) ease;
+}
+
+.revealContent {
+  overflow: hidden;
+}
+
+/* ---------- Link: fixed underline, arrow hanging outside ---------- */
 
 .link {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
+  margin-top: var(--space-xs);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--color-text);
-  transition:
-    color var(--duration-hover) ease,
-    opacity var(--duration-slow) ease;
 }
 
-/* Stretch the link over its whole block, so the block is the click target */
+/* Stretch the link over the whole row, so the row is the click target */
 .link::after {
   content: '';
   position: absolute;
   inset: 0;
 }
 
-/* The underline is part of the design, not a hover effect */
 .linkText {
   position: relative;
-  margin-right: -0.1em; /* cancel the trailing letter-spacing */
   padding-bottom: 0.2em;
-  border-bottom: 1px solid var(--color-accent-strong);
+  border-bottom: 1px solid currentColor;
 }
 
-/* The arrow hangs outside so only the words are centered */
 .arrow {
   position: absolute;
   left: 100%;
   margin-left: var(--space-2xs);
 }
 
-/*
- * Hover: the block under the pointer lights up (link turns pink, small line
- * brightens) and the other block fades back. Fades only, no movement.
- */
+/* ---------- Mouse: rows closed, unfold and fill with pink on hover ---------- */
+
 @media (hover: hover) and (pointer: fine) {
-  .block:hover .link {
-    color: var(--color-accent-strong);
+  .reveal {
+    grid-template-rows: 0fr;
   }
 
-  .block:hover .kicker {
+  .row:is(:hover, :focus-within) {
+    /* See-through pink, so the background pattern still shows on hover */
+    background-color: color-mix(in srgb, var(--color-pink-800) 55%, transparent);
+  }
+
+  .row:is(:hover, :focus-within) .reveal {
+    grid-template-rows: 1fr;
+  }
+
+  .row:is(:hover, :focus-within) .kicker {
     color: var(--color-text);
   }
 
-  .inner:has(.block:hover) .block:not(:hover) :is(.title, .link) {
-    opacity: 0.35;
+  /* The title's fill empties, leaving only the outline of the letters */
+  .row:is(:hover, :focus-within) .titleMain {
+    color: transparent;
+    -webkit-text-stroke-color: var(--color-text);
   }
 }
 
-/* ---------- Desktop: each block centered in its half of the screen ---------- */
+/* ---------- Larger screens ---------- */
 
 @media (min-width: 64rem) {
   .inner {
-    grid-template-columns: 1fr 1fr;
-    gap: 0; /* blocks fill their half, so the whole half reacts to hover */
-    min-height: max(34rem, var(--watermark-size) * 1.5); /* room for the whole giant word */
-    padding-block: var(--space-3xl);
+    padding-block: var(--space-xl);
   }
 
-  .block {
-    justify-content: center;
-    padding-inline: var(--space-lg);
-  }
-
-  /* The line turns vertical, right at the middle of the screen */
-  .block + .block::before {
-    top: 15%;
-    left: 0;
-    width: 1px;
-    height: 70%;
-    translate: none;
-  }
-
-  .titleMain {
-    font-size: clamp(4rem, 0.5rem + 5.5vw, 7rem);
-  }
-}
-
-/* ---------- Large screens: scale the small texts up with the titles ---------- */
-
-@media (min-width: 100rem) {
   .kicker {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-base);
   }
 
   .link {
     font-size: var(--font-size-base);
-  }
-
-  .titleMain {
-    font-size: clamp(7rem, 5.5vw, 9rem);
-  }
-}
-
-/* ---------- Scroll animation ---------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .block {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 35%;
-    }
-
-    .block + .block {
-      animation-range: entry 25% cover 45%;
-    }
-
-    .watermark {
-      animation: drift linear both;
-      animation-timeline: view();
-      animation-range: cover;
-    }
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 2rem;
-  }
-}
-
-@keyframes drift {
-  from {
-    translate: 3% 0;
-  }
-
-  to {
-    translate: -3% 0;
   }
 }
