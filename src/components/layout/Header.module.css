@@ -92,9 +92,11 @@
     background-color var(--duration-base) var(--ease-out);
 }
 
-/* Floating: the logo sits on a see-through dark pill (no blur), so it reads over any photo */
+/* Floating: the logo sits on a blurred pill so it reads over any photo */
 .isFloating .logoLink {
-  background-color: var(--color-overlay);
+  background-color: var(--color-overlay-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /*
@@ -304,11 +306,6 @@
   }
 
   /* Floating: links in a dark pill; the contact button keeps its color */
-  /* Same height as the navigation pill */
-  .logoLink {
-    align-self: stretch;
-  }
-
   /* Always padded, so the links stay in place when the pill appears on scroll */
   .nav {
     align-self: stretch;
