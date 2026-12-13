@@ -25,9 +25,9 @@
   object-position: 60% center; /* keep the face in view on narrow screens */
 }
 
-/* Dark at the top (header) and at the bottom (tagline), lighter in the middle */
+/* Dark only at the top (header) and at the bottom (tagline): the video stays bright in the middle */
 .overlay {
-  background: var(--gradient-overlay-top), var(--gradient-overlay), rgb(3 3 3 / 0.25);
+  background: var(--gradient-overlay-top), var(--gradient-overlay);
 }
 
 /* ---------- Text ---------- */
