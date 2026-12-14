@@ -1,0 +1,369 @@
+/*
+ * "About me" on the home page, between the hero and Classes/Services.
+ * A wine-colored block, so it stands apart from the black bottom of the hero
+ * without breaking the dark theme. Full screen height, like the hero: the
+ * photo and the text grow with the screen so the space is filled.
+ * Phones: one column (photo, then text), centered.
+ * Desktop: text on the left aligned to the right, photo on the right.
+ *
+ * Pinned while scrolling: the section is taller than the screen, and its
+ * content (.stage) sticks to the screen while the extra length scrolls by.
+ * That extra scroll is what paints the keywords, so the sequence has time to
+ * be seen. AboutSection.jsx reads the section's position to drive it.
+ */
+
+.about {
+  position: relative;
+  height: 240vh;
+  height: 240svh; /* one screen of content + 1.4 screens of scroll for the sequence */
+  background-color: var(--color-surface-raised);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  display: grid;
+  align-content: center; /* content in the middle of the screen height */
+  min-height: 100vh;
+  min-height: 100svh; /* phones: ignore the browser bars that appear and hide */
+  /* Top padding leaves room for the fixed header */
+  padding-block: calc(var(--header-height) + var(--space-md)) var(--space-md);
+  overflow: clip; /* not hidden: that would turn it into a scroll box */
+  color: var(--color-text);
+  /* Wine base with a soft lighter glow behind the photo */
+  background:
+    radial-gradient(circle at 50% 30%, var(--color-surface-glow) 0%, transparent 60%),
+    var(--color-surface-raised);
+}
+
+/*
+ * Shading and texture, both behind the content (z-index -1 inside the
+ * isolated stage), so the photo and text stay clean.
+ * Shading: dark corners, black toward the hero above and deep wine toward
+ * Classes/Services below, so the edges blend into the sections around it.
+ */
+.stage::before,
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.stage::before {
+  background: var(--gradient-edge-fade), var(--gradient-vignette);
+}
+
+/* Grain on top of the shading, the same as in Classes/Services */
+.stage::after {
+  background-image: var(--texture-grain);
+  opacity: var(--texture-grain-opacity);
+}
+
+.inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ---------- Photo: arch frame with a thin offset outline ---------- */
+
+.photo {
+  position: relative;
+  /* Also limited by the screen height, so everything fits in one screen */
+  width: min(100%, 22rem, 28svh);
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%; /* keep the face in the frame */
+  border-radius: var(--radius-pill) var(--radius-pill) var(--radius-md) var(--radius-md);
+}
+
+/* Decorative outline, shifted down and to the side like a second frame */
+.photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  translate: var(--space-sm) var(--space-sm);
+  border: 1px solid var(--color-accent-strong);
+  border-radius: var(--radius-pill) var(--radius-pill) var(--radius-md) var(--radius-md);
+}
+
+/* ---------- Text ---------- */
+
+/*
+ * Text block: title, keywords and button, plus the decoration drawn behind
+ * them. AboutSection.jsx sets --draw here (0 to 1, how much of the stroke is
+ * drawn).
+ */
+.text {
+  --draw: 0;
+
+  position: relative;
+  isolation: isolate; /* the decoration's z-index -1 stays inside this block */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-brand);
+  font-size: var(--font-size-about-script);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  white-space: nowrap; /* always one line: its size is tuned to fit the column */
+  color: var(--color-accent-strong);
+}
+
+/* Same font size as the keywords, so the sizes below (em) follow them */
+.decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  font-size: var(--font-size-about-keyword);
+}
+
+/*
+ * Brush stroke: built in AboutSection.jsx from the real positions of the
+ * title, the words and the button, in pixels of this block (so it is never
+ * stretched). pathLength="1" makes its length 1, so a dash of 1 shifted by
+ * (1 - --draw) shows exactly the drawn part. Invisible until it starts, so the
+ * round cap leaves no dot.
+ */
+.stroke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: calc(min(var(--draw) * 20, 1) * 0.75);
+}
+
+.strokePath {
+  fill: none;
+  stroke: var(--color-primary-hover);
+  stroke-width: 0.12em;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--draw));
+}
+
+.measurePath {
+  fill: none;
+  stroke: none;
+}
+
+/*
+ * Sparkles: small four-point stars at the start of the stroke and at every
+ * turn. Each one appears (fade and a small pop) once the stroke has reached
+ * it (--draw past its --at), and then twinkles softly.
+ */
+.sparkle {
+  --shown: clamp(0, (var(--draw) - var(--at)) * 1000, 1); /* 0 or 1 */
+
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  translate: -50% -50%; /* centered on its point */
+  overflow: visible;
+  fill: var(--color-accent-strong);
+  opacity: var(--shown);
+  scale: calc(0.3 + var(--shown) * 0.7);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    scale var(--duration-slow) var(--ease-out);
+}
+
+.small {
+  width: 0.18em;
+  height: 0.18em;
+}
+
+.medium {
+  width: 0.3em;
+  height: 0.3em;
+}
+
+.large {
+  width: 0.42em;
+  height: 0.42em;
+}
+
+.sparkle path {
+  animation: twinkle var(--duration-twinkle) var(--ease-in-out) infinite;
+}
+
+.small path {
+  animation-delay: calc(var(--duration-twinkle) / -3);
+}
+
+.large path {
+  animation-delay: calc(var(--duration-twinkle) / -1.5);
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* No pop for reduced motion: the stars only fade in */
+@media (prefers-reduced-motion: reduce) {
+  .sparkle {
+    scale: none;
+  }
+}
+
+/*
+ * Four big words that start as an outline and get painted from the bottom up
+ * while scrolling, one at a time: while one fills, the previous one empties.
+ * AboutSection.jsx sets --paint on each word: 0 = empty, 1 = filled. The fill
+ * is a gradient clipped to the letters, with a soft edge like ink rising.
+ */
+.keywords {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-about-keyword);
+  font-style: italic;
+  line-height: var(--line-height-tight);
+}
+
+.keywords li {
+  --paint: 0;
+  --ink: var(--color-text);
+
+  /* Small side padding so the slanted letters stay inside the painted box */
+  padding-inline: 0.1em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink);
+  background-image: linear-gradient(
+    to top,
+    var(--ink) calc(var(--paint) * 130% - 30%),
+    transparent calc(var(--paint) * 130%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Alternate the ink: light pink and accent pink */
+.keywords li:nth-child(even) {
+  --ink: var(--color-accent-strong);
+}
+
+/*
+ * Button. When the stroke reaches it (AboutSection.jsx sets
+ * data-arrived="true" on the text block), it lights up: it turns light pink
+ * with dark text, a ring spreads out from it once, and the stars around it
+ * appear. Scrolling back up turns it off again.
+ */
+.cta {
+  position: relative;
+  margin-top: var(--space-2xs);
+  transition:
+    background-color var(--duration-slow) var(--ease-in-out),
+    color var(--duration-slow) var(--ease-in-out);
+}
+
+/* The ring: an outline around the button, only visible while it spreads */
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-accent-strong);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.text[data-arrived='true'] .cta {
+  background-color: var(--color-text);
+  color: var(--color-inverse-text);
+}
+
+.text[data-arrived='true'] .cta::after {
+  animation: ring var(--duration-ring) var(--ease-out);
+}
+
+@keyframes ring {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.3 1.6;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text[data-arrived='true'] .cta:hover {
+    background-color: var(--color-text-muted);
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 48rem) {
+  .inner {
+    gap: var(--space-xl);
+  }
+
+  .photo {
+    width: min(26rem, 36svh);
+  }
+
+  .photo::before {
+    translate: var(--space-md) var(--space-md);
+  }
+}
+
+/* ---------- Desktop: two columns, text left, photo right ---------- */
+
+@media (min-width: 64rem) {
+  .stage {
+    background:
+      radial-gradient(circle at 70% 50%, var(--color-surface-glow) 0%, transparent 50%),
+      var(--color-surface-raised);
+  }
+
+  .inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-3xl);
+  }
+
+  .photo {
+    order: 2;
+    justify-self: start;
+    width: min(100%, 40rem, 62svh);
+  }
+
+  .text {
+    align-items: flex-end;
+    justify-self: end;
+    gap: var(--space-lg);
+    text-align: right;
+  }
+
+  .keywords {
+    align-items: flex-end;
+  }
+}
