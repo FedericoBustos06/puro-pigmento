@@ -73,15 +73,15 @@
   /* Dark edges for colored sections, so they blend into the dark ones around them */
   --gradient-vignette: radial-gradient(
     ellipse at center,
-    rgb(3 3 3 / 0) 40%,
-    rgb(3 3 3 / 0.55) 100%
+    rgb(3 3 3 / 0) 50%,
+    rgb(3 3 3 / 0.3) 100%
   );
   --gradient-edge-fade: linear-gradient(
     to bottom,
-    rgb(3 3 3 / 0.8) 0%,
-    rgb(3 3 3 / 0) 20%,
-    rgb(3 3 3 / 0) 80%,
-    rgb(51 15 27 / 0.7) 100%
+    rgb(3 3 3 / 0.5) 0%,
+    rgb(3 3 3 / 0) 15%,
+    rgb(3 3 3 / 0) 85%,
+    rgb(51 15 27 / 0.45) 100%
   );                                                  /* black at the top, pink-950 at the bottom */
 
   /* Fine grain, like pigment powder: SVG noise, no image to download. Use at low opacity */
@@ -129,7 +129,7 @@
 
   /* Home "About me": title in Charlotte and the four big keywords */
   --font-size-about-script: clamp(4rem, 1.5rem + 6.25vw, 8rem);    /* 64-128px, always bigger than the keywords */
-  --font-size-about-keyword: clamp(2.5rem, 1.7rem + 3.6vw, 5.75rem); /* 40-92px */
+  --font-size-about-keyword: clamp(2.75rem, 1.8rem + 4.2vw, 6rem); /* 44-96px */
 
   --line-height-tight: 1.1;
   --line-height-snug: 1.3;

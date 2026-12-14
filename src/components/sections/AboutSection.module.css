@@ -64,7 +64,7 @@
 .photo {
   position: relative;
   /* Also limited by the screen height, so everything fits in one screen */
-  width: min(100%, 22rem, 30svh);
+  width: min(100%, 22rem, 28svh);
 }
 
 .photo img {
@@ -111,6 +111,41 @@
  * 1 = filled. The fill is a gradient clipped to the letters, with a soft edge
  * like ink rising.
  */
+/* Wraps the words and the brush stroke drawn behind them */
+.keywordsBox {
+  --draw: 0;
+
+  position: relative;
+  isolation: isolate; /* the stroke's z-index -1 stays inside this box */
+  font-size: var(--font-size-about-keyword);
+}
+
+/*
+ * Brush stroke: an SVG path stretched over the list. pathLength="1" makes its
+ * length 1, so a dash of 1 shifted by (1 - --draw) shows exactly the drawn
+ * part. The stretch makes the line slightly thicker on the horizontal parts,
+ * like a real brush. Invisible until it starts, so the round cap leaves no dot.
+ */
+.stroke {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: calc(min(var(--draw) * 20, 1) * 0.75);
+}
+
+.stroke path {
+  fill: none;
+  stroke: var(--color-primary-hover);
+  stroke-width: 6px; /* in units of the 100×100 drawing, about 6% of the box */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--draw));
+}
+
 .keywords {
   display: flex;
   flex-direction: column;
@@ -118,7 +153,6 @@
   padding: 0;
   list-style: none;
   font-family: var(--font-heading);
-  font-size: var(--font-size-about-keyword);
   font-style: italic;
   line-height: var(--line-height-tight);
 }
