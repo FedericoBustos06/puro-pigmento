@@ -106,18 +106,22 @@
 }
 
 /*
- * Four big words that start as an outline and get painted from the bottom up
- * while scrolling. AboutSection.jsx sets --paint on each word: 0 = empty,
- * 1 = filled. The fill is a gradient clipped to the letters, with a soft edge
- * like ink rising.
+ * Keywords box: the four words plus the decoration drawn behind them.
+ * AboutSection.jsx sets --draw on the box (0 to 1, how far the sequence is).
  */
-/* Wraps the words and the brush stroke drawn behind them */
 .keywordsBox {
   --draw: 0;
 
   position: relative;
-  isolation: isolate; /* the stroke's z-index -1 stays inside this box */
+  isolation: isolate; /* the decoration's z-index -1 stays inside this box */
   font-size: var(--font-size-about-keyword);
+}
+
+.decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
 }
 
 /*
@@ -129,12 +133,80 @@
 .stroke {
   position: absolute;
   inset: 0;
-  z-index: -1;
   width: 100%;
   height: 100%;
   overflow: visible;
   opacity: calc(min(var(--draw) * 20, 1) * 0.75);
 }
+
+/*
+ * Sparkles: small four-point stars along the stroke. Each one appears (fade
+ * and a small pop) once the stroke has reached it (--draw past its --at), and
+ * then twinkles softly.
+ */
+.sparkle {
+  --shown: clamp(0, (var(--draw) - var(--at)) * 1000, 1); /* 0 or 1 */
+
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  translate: -50% -50%; /* centered on its point */
+  overflow: visible;
+  fill: var(--color-accent-strong);
+  opacity: var(--shown);
+  scale: calc(0.3 + var(--shown) * 0.7);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    scale var(--duration-slow) var(--ease-out);
+}
+
+.small {
+  width: 0.18em;
+  height: 0.18em;
+}
+
+.medium {
+  width: 0.3em;
+  height: 0.3em;
+}
+
+.large {
+  width: 0.42em;
+  height: 0.42em;
+}
+
+.sparkle path {
+  transform-origin: center;
+  animation: twinkle var(--duration-twinkle) var(--ease-in-out) infinite;
+}
+
+.small path {
+  animation-delay: calc(var(--duration-twinkle) / -3);
+}
+
+.large path {
+  animation-delay: calc(var(--duration-twinkle) / -1.5);
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* No pop for reduced motion: the stars only fade in */
+@media (prefers-reduced-motion: reduce) {
+  .sparkle {
+    scale: none;
+  }
+}
+
+/*
+ * Four big words that start as an outline and get painted from the bottom up
+ * while scrolling, one at a time: while one fills, the previous one empties.
+ * AboutSection.jsx sets --paint on each word: 0 = empty, 1 = filled. The fill
+ * is a gradient clipped to the letters, with a soft edge like ink rising.
+ */
 
 .stroke path {
   fill: none;
