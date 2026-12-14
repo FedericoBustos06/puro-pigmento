@@ -1,12 +1,14 @@
 /*
  * Closing call to action of the home page, styled as a printed invitation:
- * a card with a double border holding the title, a short text and a button to
- * the contact form, framed by two handwritten arrows.
+ * a black card with a double border, on the brand surface (so it stands apart
+ * from the black footer below), holding the title, a short text and a button
+ * to the contact form.
  */
 
 .contact {
   padding: var(--section-spacing) var(--page-gutter);
-  background-color: var(--color-background);
+  background-color: var(--color-surface);
+  background-image: var(--gradient-vignette);
   text-align: center;
 }
 
@@ -19,23 +21,14 @@
   display: grid;
   justify-items: center;
   gap: var(--space-sm);
-  max-width: 60rem; /* wide enough for arrow | button | arrow on desktop */
+  max-width: var(--container-narrow);
   margin-inline: auto;
   padding: var(--space-xl) var(--space-sm);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-sm);
   outline: 1px solid var(--color-invitation-frame);
   outline-offset: var(--space-2xs);
-  background-color: var(--color-surface);
-  background-image: var(--gradient-vignette);
-}
-
-.kicker {
-  color: var(--color-accent);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wider);
-  text-transform: uppercase;
+  background-color: var(--color-background);
 }
 
 .title {
@@ -54,73 +47,12 @@
   text-wrap: balance;
 }
 
-/* ---------- Button and arrows ---------- */
-
-/* Phone: the two arrows share the first row, the button sits below them */
-.cta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    'left right'
-    'button button';
-  align-items: center;
-  column-gap: var(--space-sm);
-  row-gap: var(--space-xs);
-  width: 100%;
-  max-width: var(--container-narrow);
-  margin-top: var(--space-xs);
-}
-
-/*
- * Single-color SVG drawn as a mask: the shape comes from the file and the
- * color from `background-color: currentColor`.
- */
-.decoration {
-  width: 100%;
-  color: var(--color-accent);
-  background-color: currentColor;
-  -webkit-mask: var(--mask-image) center / contain no-repeat;
-  mask: var(--mask-image) center / contain no-repeat;
-}
-
-/* Each box keeps its file's proportions (viewBox) so the mask fills it */
-.decorationLeft {
-  grid-area: left;
-  aspect-ratio: 468 / 185;
-}
-
-.decorationRight {
-  grid-area: right;
-  aspect-ratio: 399 / 137;
-}
-
 .button {
-  grid-area: button;
-  justify-self: center;
+  margin-top: var(--space-xs);
 }
 
 @media (min-width: 48rem) {
   .card {
     padding: var(--space-2xl) var(--space-xl);
-  }
-}
-
-/* Desktop: arrow | button | arrow in a single row */
-@media (min-width: 64rem) {
-  .cta {
-    grid-template-columns: 1fr auto 1fr;
-    grid-template-areas: 'left button right';
-    column-gap: var(--space-md);
-    max-width: none;
-  }
-
-  .decorationLeft {
-    justify-self: end;
-    max-width: 20rem;
-  }
-
-  .decorationRight {
-    justify-self: start;
-    max-width: 17rem; /* the right file is drawn smaller than the left one */
   }
 }
