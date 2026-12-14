@@ -1,14 +1,13 @@
 /*
  * Closing call to action of the home page, styled as a printed invitation:
- * a black card with a double border, on the brand surface (so it stands apart
- * from the black footer below), holding the title, a short text and a button
+ * a dark pink card with a double border, on a wine background (so it stands
+ * apart from the black footer below), holding the title, a short text and a button
  * to the contact form.
  */
 
 .contact {
   padding: var(--section-spacing) var(--page-gutter);
-  background-color: var(--color-surface);
-  background-image: var(--gradient-vignette);
+  background-color: var(--color-surface-raised);
   text-align: center;
 }
 
@@ -28,7 +27,8 @@
   border-radius: var(--radius-sm);
   outline: 1px solid var(--color-invitation-frame);
   outline-offset: var(--space-2xs);
-  background-color: var(--color-background);
+  background-color: var(--color-surface);
+  background-image: var(--gradient-vignette);
 }
 
 .title {
