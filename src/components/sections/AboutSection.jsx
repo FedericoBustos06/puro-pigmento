@@ -18,10 +18,11 @@ const ARRIVED_AT = 0.995
 // Shape of the brush stroke, as fractions of the keyword font size
 const STROKE_BASELINE = 0.78 // height of each pass inside its line (0 = top, 1 = bottom)
 const STROKE_OVERSHOOT = 0.15 // how far each pass goes past the ends of its line
-const STROKE_WAVE = 0.2 // height of the waves along each pass
+const STROKE_WAVE = 0.6 // height of the waves along each pass
 const STROKE_WAVES = 2 // waves per pass
-const STROKE_BULGE = 0.55 // how far the turns curve out to the side
-const STROKE_SMOOTHNESS = 0.35 // where the wave's control points sit (0 to 0.5)
+const STROKE_BULGE = 1.1 // how far the turns curve out to the side
+const STROKE_SMOOTHNESS = 0.45 // where the wave's control points sit (0 to 0.5): higher = rounder
+const STROKE_EDGE = 8 // px the turns keep away from the screen edges
 
 // Four-point star, drawn in a 24×24 box
 const SPARKLE_PATH = 'M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z'
@@ -75,6 +76,14 @@ function buildStroke(textBox, title, words, button, measurePath) {
     return { x: tangent.x * factor, y: tangent.y * factor }
   }
 
+  // How far a turn can swing out from x toward a side (1 = right, -1 = left)
+  // without leaving the screen. A curve reaches about 3/4 of its handles.
+  function reachFrom(x, side) {
+    const pageX = origin.left + x
+    const room = side > 0 ? window.innerWidth - STROKE_EDGE - pageX : pageX - STROKE_EDGE
+    return Math.max(Math.min(bulge, room / 0.75), 0)
+  }
+
   const lines = [title, ...words].map(place)
   const overshoot = unit * STROKE_OVERSHOOT
   const bulge = unit * STROKE_BULGE
@@ -90,7 +99,7 @@ function buildStroke(textBox, title, words, button, measurePath) {
     const startX = direction === 1 ? line.left - overshoot : line.right + overshoot
     const endX = direction === 1 ? line.right + overshoot : line.left - overshoot
     // Waves a bit taller on every other line, so it doesn't look mechanical
-    const height = unit * STROKE_WAVE * (index % 2 ? 1.25 : 0.9)
+    const height = unit * STROKE_WAVE * (index % 2 ? 1.15 : 0.9)
     const waveWidth = (endX - startX) / STROKE_WAVES
     const handle = waveWidth * STROKE_SMOOTHNESS
     const firstSign = index % 2 ? 1 : -1
@@ -101,8 +110,10 @@ function buildStroke(textBox, title, words, button, measurePath) {
     } else {
       // Turn: leave the last pass in its own direction, swing out to the
       // side and come back in the direction this pass starts with
-      const out = stretch(previousTangent, bulge)
-      const back = stretch(startTangent, bulge)
+      const side = Math.sign(previousTangent.x)
+      const reach = Math.min(reachFrom(previousEnd.x, side), reachFrom(startX, side))
+      const out = stretch(previousTangent, reach)
+      const back = stretch(startTangent, reach)
       const before = lengthOf(pathData)
       pathData += ` C ${previousEnd.x + out.x} ${previousEnd.y + out.y}, ${startX - back.x} ${line.y - back.y}, ${startX} ${line.y}`
       const after = lengthOf(pathData)
@@ -131,7 +142,7 @@ function buildStroke(textBox, title, words, button, measurePath) {
   // Last curve: from the end of the last word down into the button's center
   const target = place(button)
   lengths.push(lengthOf(pathData))
-  const out = stretch(previousTangent, bulge)
+  const out = stretch(previousTangent, reachFrom(previousEnd.x, Math.sign(previousTangent.x)))
   pathData += ` C ${previousEnd.x + out.x} ${previousEnd.y + out.y}, ${target.centerX} ${target.centerY - unit}, ${target.centerX} ${target.centerY}`
   const total = lengthOf(pathData)
   lengths.push(total)
