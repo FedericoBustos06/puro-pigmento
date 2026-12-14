@@ -24,6 +24,31 @@
     var(--color-surface-raised);
 }
 
+/*
+ * Shading and texture, both behind the content (z-index -1 inside the
+ * isolated section), so the photo and text stay clean.
+ * Shading: dark corners, black toward the hero above and deep wine toward
+ * Classes/Services below, so the edges blend into the sections around it.
+ */
+.about::before,
+.about::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.about::before {
+  background: var(--gradient-edge-fade), var(--gradient-vignette);
+}
+
+/* Grain on top of the shading, the same as in Classes/Services */
+.about::after {
+  background-image: var(--texture-grain);
+  opacity: var(--texture-grain-opacity);
+}
+
 .inner {
   display: grid;
   justify-items: center;
