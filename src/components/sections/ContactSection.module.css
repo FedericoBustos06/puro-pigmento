@@ -1,0 +1,58 @@
+/*
+ * Closing call to action of the home page, styled as a printed invitation:
+ * a wine card with a double border, on the darkest pink (so it stands
+ * apart from the black footer below), holding the title, a short text and a button
+ * to the contact form.
+ */
+
+.contact {
+  padding: var(--section-spacing) var(--page-gutter);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+/*
+ * Double border: `border` is the inner line and `outline` the outer one,
+ * drawn `outline-offset` away from it (outlines take no space in the layout,
+ * so the section padding leaves room for it).
+ */
+.card {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-sm);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  outline: 1px solid var(--color-invitation-frame);
+  outline-offset: var(--space-2xs);
+  background-color: var(--color-surface-raised);
+  background-image: var(--gradient-vignette);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-wider);
+  line-height: var(--line-height-snug);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 28ch; /* splits the sentence into two even lines */
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  text-wrap: balance;
+}
+
+.button {
+  margin-top: var(--space-xs);
+}
+
+@media (min-width: 48rem) {
+  .card {
+    padding: var(--space-2xl) var(--space-xl);
+  }
+}

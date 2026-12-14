@@ -6,7 +6,9 @@ import { SITE_NAME } from '../../constants/site.js'
 import { SOCIAL_LINKS } from '../../constants/social.js'
 import styles from './Footer.module.css'
 
-const FOOTER_LINKS = [...NAV_LINKS, CONTACT_LINK]
+// The footer lists the same links as the header, in its own order
+const FOOTER_ORDER = [ROUTES.ABOUT, ROUTES.CLASSES, ROUTES.SERVICES, ROUTES.PORTFOLIO]
+const FOOTER_LINKS = [...FOOTER_ORDER.map((route) => NAV_LINKS.find(({ to }) => to === route)), CONTACT_LINK]
 
 // Read once when the site loads (calling Date during render is impure)
 const CURRENT_YEAR = new Date().getFullYear()

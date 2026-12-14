@@ -105,6 +105,7 @@
 
   /* Details */
   --color-border: rgb(251 244 248 / 0.15);
+  --color-invitation-frame: rgb(221 137 176 / 0.4); /* pink-400, outer line of a double border */
   --color-selection: var(--color-pink-700);
   --color-focus: var(--color-pink-300);
   --color-scrollbar-thumb: var(--color-pink-900);
@@ -149,6 +150,7 @@
   --line-height-normal: 1.6;
 
   --letter-spacing-wide: 0.08em;
+  --letter-spacing-wider: 0.2em; /* spaced-out uppercase titles */
 
   /* ---------- Spacing ---------- */
   --space-3xs: 0.25rem; /* 4px */
