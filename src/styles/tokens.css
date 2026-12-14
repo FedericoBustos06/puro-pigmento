@@ -74,6 +74,11 @@
     rgb(3 3 3 / 0.45) 0%,
     rgb(3 3 3 / 0) 20%
   );                                                  /* under the transparent header */
+  --gradient-overlay-bottom: linear-gradient(
+    to top,
+    rgb(3 3 3 / 0.7) 0%,
+    rgb(3 3 3 / 0) 30%
+  );                                                  /* neutral (no pink tint): text at the bottom of a photo/video */
 
   /* Dark edges for colored sections, so they blend into the dark ones around them */
   --gradient-vignette: radial-gradient(
@@ -135,6 +140,9 @@
   /* Home "About me": title in Charlotte and the four big keywords */
   --font-size-about-script: clamp(4rem, 1.5rem + 6.25vw, 8rem);    /* 64-128px, always bigger than the keywords */
   --font-size-about-keyword: clamp(2.75rem, 1.8rem + 4.2vw, 6rem); /* 44-96px */
+
+  /* Home "Generación de contenido": big italic word that must fit in half the screen on desktop */
+  --font-size-digital-title: clamp(3rem, 1.6rem + 6vw, 7.5rem); /* 48-120px */
 
   --line-height-tight: 1.1;
   --line-height-snug: 1.3;
