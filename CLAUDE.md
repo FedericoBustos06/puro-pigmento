@@ -2,7 +2,7 @@
 
 Website for Puro Pigmento (professional makeup, hairstyling and classes). A content website, not a web app: no backend, no database, no global state library.
 
-This repo is a from-scratch rebuild. The previous version lives at `C:\Users\Administrator\Documents\Programacion\Puro-Pigmento` and is **reference only**: read it to see how something was done before, never copy its CSS (it was desktop-first) and never edit it.
+This repo is a from-scratch rebuild. The previous version lives at `C:\Users\Administrator\Documents\Programacion\Puro-Pigmento` and is **reference only**: read it to see how something was done before, never copy its CSS (it was desktop-first) and never edit it. To compare designs, run it in parallel on another port: `npx vite --port 5174 --strictPort` from that folder (in the background), then open http://localhost:5174.
 
 ## Working with the user
 
