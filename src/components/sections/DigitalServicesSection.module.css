@@ -1,0 +1,226 @@
+/*
+ * The section is a container (container-type), so panels are sized with `cqi`:
+ * 1cqi = 1% of the section's width.
+ */
+.digitalServices {
+  container-type: inline-size;
+  padding-block: var(--space-lg);
+  background-color: var(--color-background);
+}
+
+/* ---------- Phones and tablets: swipeable carousel ---------- */
+
+.track {
+  display: flex;
+  gap: var(--space-2xs);
+  /* Room at both ends so the first and last panels can sit in the center */
+  padding: var(--space-2xs) 7.5cqi var(--space-xs);
+  overflow-x: auto;
+  overscroll-behavior-x: contain; /* swiping sideways never triggers the browser's back gesture */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
+}
+
+/* One panel at a time, with the next one peeking so it's clear you can swipe */
+.panel {
+  position: relative;
+  isolation: isolate; /* the background photo/video stays behind this panel's text */
+  flex: 0 0 85cqi;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(100svh - var(--header-height) - var(--space-3xl));
+  padding: var(--space-xl) var(--space-md);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-align: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always; /* one swipe moves one panel, even a fast one */
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* ---------- Main panel: "Generación de contenido" ---------- */
+
+.contentPanel {
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.contentPanel .overlay {
+  background-color: var(--color-overlay);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+}
+
+.titleSmall {
+  font-size: var(--font-size-3xl);
+}
+
+.titleBig {
+  font-size: var(--font-size-digital-title);
+  font-weight: var(--font-weight-medium);
+}
+
+.description {
+  max-width: 24rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-light);
+}
+
+.descriptionStrong {
+  display: block;
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- Video panels ---------- */
+
+/* Title at the top, steps at the bottom; the bottom room keeps them clear of the pause button */
+.servicePanel {
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding-bottom: calc(var(--touch-target) + var(--space-sm) * 2);
+}
+
+/* Only black at the top and bottom, behind the text: the video keeps its own colors */
+.servicePanel .overlay {
+  background: var(--gradient-overlay-top), var(--gradient-overlay-bottom);
+}
+
+.serviceTitle {
+  color: var(--color-accent-strong);
+  font-family: var(--font-brand);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight);
+}
+
+/* BRIEF › GUION › FILMACIÓN › EDICIÓN */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3xs) var(--space-2xs);
+  padding: 0;
+  list-style: none; /* the order is shown with the › separators, not numbers */
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.steps li + li::before {
+  content: '›' / ''; /* the text after the slash is what screen readers say: nothing */
+  margin-right: var(--space-2xs);
+  color: var(--color-accent-strong);
+}
+
+/* ---------- Tablet: a wider panel ---------- */
+
+@media (min-width: 48rem) {
+  .track {
+    gap: var(--space-sm);
+    padding-inline: 20cqi;
+  }
+
+  .panel {
+    flex-basis: 60cqi;
+  }
+
+  .steps {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* ---------- Desktop: two panels side by side, edge to edge ---------- */
+
+@media (min-width: 64rem) {
+  .digitalServices {
+    padding-block: 0;
+  }
+
+  .track {
+    gap: 0;
+    padding: 0;
+  }
+
+  .panel {
+    flex-basis: 50cqi;
+    /* Full screen height, also behind the fixed (transparent) header */
+    min-height: 100svh;
+    padding-inline: var(--space-xl);
+    border-radius: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Same order as the previous site: presencia digital | contenido | identidad visual */
+  .presence {
+    order: -1;
+  }
+
+  .steps {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/*
+ * Desktop with motion allowed, in browsers that support scroll-driven animations:
+ * the section is taller than the screen, its content stays pinned (sticky) to the
+ * top of the screen, behind the header, and the vertical scroll moves the panels sideways. The animation's
+ * progress follows the section's position on screen (view timeline) instead of time.
+ * Everywhere else (reduced motion, older browsers) the carousel above stays.
+ */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .digitalServices {
+      height: 250svh;
+      view-timeline-name: --digital-services;
+    }
+
+    .viewport {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+    }
+
+    .track {
+      height: 100%;
+      overflow: visible;
+      scroll-snap-type: none;
+      animation: slide-panels linear both;
+      animation-timeline: --digital-services;
+      animation-range: contain 0% contain 100%; /* from when it pins until it unpins */
+    }
+  }
+}
+
+/* Three half-width panels: moving half a screen reveals the third one */
+@keyframes slide-panels {
+  to {
+    transform: translateX(-50cqi);
+  }
+}

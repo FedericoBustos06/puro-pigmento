@@ -3,8 +3,19 @@
 .header {
   position: fixed;
   inset: 0 0 auto;
+  top: 0;
   z-index: var(--z-header);
   color: var(--color-text);
+  transition: top var(--duration-base) var(--ease-out);
+}
+
+/*
+ * Floating (scrolled, or any page but home): the bar is see-through and drops a little
+ * below the top edge; the logo, menu button and navigation carry their own backgrounds.
+ * `top` is used instead of `transform`, which would trap the fixed menu panel.
+ */
+.isFloating {
+  top: var(--space-xs);
 }
 
 /*
@@ -24,7 +35,8 @@
     backdrop-filter var(--duration-base) var(--ease-out);
 }
 
-.isTransparent::before {
+.isTransparent::before,
+.isFloating::before {
   background-color: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -71,9 +83,20 @@
   display: flex;
   align-items: center;
   min-height: var(--touch-target);
-  border-radius: var(--radius-sm);
+  /* Always padded, so the logo stays in place when its pill appears on scroll */
+  padding-inline: var(--space-sm);
+  border-radius: var(--radius-pill);
   color: var(--color-text);
-  transition: color var(--duration-hover) var(--ease-in-out);
+  transition:
+    color var(--duration-hover) var(--ease-in-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+/* Floating: the logo sits on a blurred pill so it reads over any photo */
+.isFloating .logoLink {
+  background-color: var(--color-overlay-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /*
@@ -96,9 +119,14 @@
   place-items: center;
   width: var(--touch-target);
   height: var(--touch-target);
-  margin-right: calc(var(--space-xs) * -1);
   border-radius: var(--radius-pill);
   color: var(--color-text);
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+/* Floating: a dark circle, like the navigation pill on desktop */
+.isFloating .menuButton {
+  background-color: var(--color-background);
 }
 
 /* Three lines: the span is the middle one, ::before and ::after the others */
@@ -276,11 +304,28 @@
     padding-inline: var(--space-md);
     font-size: var(--font-size-sm);
   }
+
+  /* Floating: links in a dark pill; the contact button keeps its color */
+  /* Always padded, so the links stay in place when the pill appears on scroll */
+  .nav {
+    align-self: stretch;
+    padding-inline: var(--space-xs);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--duration-base) var(--ease-out);
+  }
+
+  .isFloating .nav {
+    background-color: var(--color-background);
+  }
 }
 
 /* ---------- Less motion: keep the fades, remove the movement ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+
   .nav,
   .isMenuOpen .nav {
     transform: none;

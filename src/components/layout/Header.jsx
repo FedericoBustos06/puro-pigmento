@@ -60,10 +60,14 @@ export function Header() {
 
   // On the home page the header starts transparent, over the hero image
   const isTransparent = pathname === ROUTES.HOME && !isScrolled && !isMenuOpen
+  // Otherwise the bar floats below the top edge, with the navigation in a dark pill.
+  // The open menu needs a solid full-width bar, so it never floats.
+  const isFloating = !isTransparent && !isMenuOpen
 
   const headerClassName = [
     styles.header,
     isTransparent && styles.isTransparent,
+    isFloating && styles.isFloating,
     isMenuOpen && styles.isMenuOpen,
   ]
     .filter(Boolean)
