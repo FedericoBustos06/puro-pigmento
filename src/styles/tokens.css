@@ -68,6 +68,11 @@
     rgb(3 3 3 / 0.7) 0%,
     rgb(3 3 3 / 0) 30%
   );                                                  /* under the transparent header */
+  --gradient-vignette: radial-gradient(
+    circle at center,
+    rgb(3 3 3 / 0) 0%,
+    rgb(3 3 3 / 0.3) 100%
+  );                                                  /* darkens the edges of a flat section */
 
   /* Light sections (inverse), for an occasional bright block */
   --color-inverse-background: var(--color-pink-50);
@@ -113,6 +118,7 @@
   --line-height-normal: 1.6;
 
   --letter-spacing-wide: 0.08em;
+  --letter-spacing-wider: 0.2em; /* spaced-out uppercase titles */
 
   /* ---------- Spacing ---------- */
   --space-3xs: 0.25rem; /* 4px */
