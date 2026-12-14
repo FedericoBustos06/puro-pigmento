@@ -81,6 +81,7 @@
 
   /* Details */
   --color-border: rgb(251 244 248 / 0.15);
+  --color-invitation-frame: rgb(221 137 176 / 0.4); /* pink-400, outer line of a double border */
   --color-selection: var(--color-pink-700);
   --color-focus: var(--color-pink-300);
   --color-scrollbar-thumb: var(--color-pink-900);

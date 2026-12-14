@@ -4,11 +4,13 @@ import { ROUTES } from '../../constants/routes.js'
 import { ButtonLink } from '../ui/ButtonLink.jsx'
 import styles from './ContactSection.module.css'
 
-// Home page: closing call to action that sends visitors to the contact form
+// Home page: closing call to action that sends visitors to the contact form, styled as an invitation card
 export function ContactSection() {
   return (
     <section className={styles.contact} aria-labelledby="contact-title">
-      <div className={styles.inner}>
+      {/* Card framed like a printed invitation (double border) */}
+      <div className={styles.card}>
+        <p className={styles.kicker}>Estás invitada</p>
         <h2 id="contact-title" className={styles.title}>
           ¿Cómo contactarme?
         </h2>

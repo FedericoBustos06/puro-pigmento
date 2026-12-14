@@ -1,22 +1,41 @@
 /*
- * Closing call to action of the home page: title, short text and a button to
+ * Closing call to action of the home page, styled as a printed invitation:
+ * a card with a double border holding the title, a short text and a button to
  * the contact form, framed by two handwritten arrows.
  */
 
 .contact {
-  padding-block: var(--section-spacing);
-  background-color: var(--color-surface);
-  background-image: var(--gradient-vignette);
+  padding: var(--section-spacing) var(--page-gutter);
+  background-color: var(--color-background);
   text-align: center;
 }
 
-.inner {
+/*
+ * Double border: `border` is the inner line and `outline` the outer one,
+ * drawn `outline-offset` away from it (outlines take no space in the layout,
+ * so the section padding leaves room for it).
+ */
+.card {
   display: grid;
   justify-items: center;
   gap: var(--space-sm);
-  max-width: var(--container-max);
+  max-width: 60rem; /* wide enough for arrow | button | arrow on desktop */
   margin-inline: auto;
-  padding-inline: var(--page-gutter);
+  padding: var(--space-xl) var(--space-sm);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  outline: 1px solid var(--color-invitation-frame);
+  outline-offset: var(--space-2xs);
+  background-color: var(--color-surface);
+  background-image: var(--gradient-vignette);
+}
+
+.kicker {
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
 }
 
 .title {
@@ -78,6 +97,12 @@
 .button {
   grid-area: button;
   justify-self: center;
+}
+
+@media (min-width: 48rem) {
+  .card {
+    padding: var(--space-2xl) var(--space-xl);
+  }
 }
 
 /* Desktop: arrow | button | arrow in a single row */
