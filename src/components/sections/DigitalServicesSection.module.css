@@ -105,8 +105,9 @@
   padding-bottom: calc(var(--touch-target) + var(--space-sm) * 2);
 }
 
+/* Only black at the top and bottom, behind the text: the video keeps its own colors */
 .servicePanel .overlay {
-  background: var(--gradient-overlay-top), var(--gradient-overlay);
+  background: var(--gradient-overlay-top), var(--gradient-overlay-bottom);
 }
 
 .serviceTitle {
