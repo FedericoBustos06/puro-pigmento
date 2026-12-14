@@ -2,9 +2,9 @@ import { ROUTES } from './routes.js'
 
 // Main site navigation, shared by the Header and the Footer
 export const NAV_LINKS = [
-  { to: ROUTES.SERVICES, label: 'Servicios' },
-  { to: ROUTES.CLASSES, label: 'Clases' },
   { to: ROUTES.ABOUT, label: 'Sobre mi' },
+  { to: ROUTES.CLASSES, label: 'Clases' },
+  { to: ROUTES.SERVICES, label: 'Servicios' },
   { to: ROUTES.PORTFOLIO, label: 'Portfolio' },
 ]
 
