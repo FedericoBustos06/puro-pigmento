@@ -111,7 +111,7 @@
 
   /* Home "About me": title in Charlotte and the four big keywords */
   --font-size-about-script: clamp(4rem, 1.5rem + 6.25vw, 8rem);    /* 64-128px, always bigger than the keywords */
-  --font-size-about-keyword: clamp(2.25rem, 1.6rem + 2.9vw, 5rem); /* 36-80px */
+  --font-size-about-keyword: clamp(2.5rem, 1.7rem + 3.6vw, 5.75rem); /* 40-92px */
 
   --line-height-tight: 1.1;
   --line-height-snug: 1.3;

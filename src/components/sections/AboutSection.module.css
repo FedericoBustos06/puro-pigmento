@@ -39,7 +39,7 @@
 .photo {
   position: relative;
   /* Also limited by the screen height, so everything fits in one screen */
-  width: min(100%, 22rem, 32svh);
+  width: min(100%, 22rem, 30svh);
 }
 
 .photo img {
