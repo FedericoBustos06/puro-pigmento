@@ -88,7 +88,16 @@
 
 /* ---------- Text ---------- */
 
+/*
+ * Text block: title, keywords and button, plus the decoration drawn behind
+ * them. AboutSection.jsx sets --draw here (0 to 1, how much of the stroke is
+ * drawn).
+ */
 .text {
+  --draw: 0;
+
+  position: relative;
+  isolation: isolate; /* the decoration's z-index -1 stays inside this block */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -105,30 +114,21 @@
   color: var(--color-accent-strong);
 }
 
-/*
- * Keywords box: the four words plus the decoration drawn behind them.
- * AboutSection.jsx sets --draw on the box (0 to 1, how far the sequence is).
- */
-.keywordsBox {
-  --draw: 0;
-
-  position: relative;
-  isolation: isolate; /* the decoration's z-index -1 stays inside this box */
-  font-size: var(--font-size-about-keyword);
-}
-
+/* Same font size as the keywords, so the sizes below (em) follow them */
 .decoration {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  font-size: var(--font-size-about-keyword);
 }
 
 /*
- * Brush stroke: an SVG path stretched over the list. pathLength="1" makes its
- * length 1, so a dash of 1 shifted by (1 - --draw) shows exactly the drawn
- * part. The stretch makes the line slightly thicker on the horizontal parts,
- * like a real brush. Invisible until it starts, so the round cap leaves no dot.
+ * Brush stroke: built in AboutSection.jsx from the real positions of the
+ * title, the words and the button, in pixels of this block (so it is never
+ * stretched). pathLength="1" makes its length 1, so a dash of 1 shifted by
+ * (1 - --draw) shows exactly the drawn part. Invisible until it starts, so the
+ * round cap leaves no dot.
  */
 .stroke {
   position: absolute;
@@ -139,10 +139,25 @@
   opacity: calc(min(var(--draw) * 20, 1) * 0.75);
 }
 
+.strokePath {
+  fill: none;
+  stroke: var(--color-primary-hover);
+  stroke-width: 0.12em;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--draw));
+}
+
+.measurePath {
+  fill: none;
+  stroke: none;
+}
+
 /*
- * Sparkles: small four-point stars along the stroke. Each one appears (fade
- * and a small pop) once the stroke has reached it (--draw past its --at), and
- * then twinkles softly.
+ * Sparkles: small four-point stars at the start of the stroke and at every
+ * turn. Each one appears (fade and a small pop) once the stroke has reached
+ * it (--draw past its --at), and then twinkles softly.
  */
 .sparkle {
   --shown: clamp(0, (var(--draw) - var(--at)) * 1000, 1); /* 0 or 1 */
@@ -176,7 +191,6 @@
 }
 
 .sparkle path {
-  transform-origin: center;
   animation: twinkle var(--duration-twinkle) var(--ease-in-out) infinite;
 }
 
@@ -207,17 +221,6 @@
  * AboutSection.jsx sets --paint on each word: 0 = empty, 1 = filled. The fill
  * is a gradient clipped to the letters, with a soft edge like ink rising.
  */
-
-.stroke path {
-  fill: none;
-  stroke: var(--color-primary-hover);
-  stroke-width: 6px; /* in units of the 100×100 drawing, about 6% of the box */
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--draw));
-}
-
 .keywords {
   display: flex;
   flex-direction: column;
@@ -225,6 +228,7 @@
   padding: 0;
   list-style: none;
   font-family: var(--font-heading);
+  font-size: var(--font-size-about-keyword);
   font-style: italic;
   line-height: var(--line-height-tight);
 }
