@@ -5,6 +5,7 @@ import academyLogo from '../../assets/img/landing/academy-logo.svg'
 import glamVideo from '../../assets/video/banner.mp4'
 import toolsVideo from '../../assets/video/presence.mp4'
 import skincareVideo from '../../assets/video/visual.mp4'
+import { Carousel } from '../ui/Carousel.jsx'
 import { LessonCard } from '../ui/LessonCard.jsx'
 import styles from './AcademySection.module.css'
 
@@ -37,9 +38,9 @@ const LESSONS = [
 ]
 
 /*
- * Classes page, a single section: academy logo and pitch, three video previews
- * that look like lessons, and the (not yet available) enrollment button.
- * Lessons are 16:9 cards: a swipeable carousel on phones and tablets, three columns on desktop.
+ * Classes page, a single section: academy logo, an announcement that the classes
+ * will soon have their own platform, a carousel of 16:9 video previews that look
+ * like lessons, and the (not yet available) enrollment button.
  */
 export function AcademySection() {
   return (
@@ -48,23 +49,21 @@ export function AcademySection() {
         <h1 id="academy-title" className={styles.logo}>
           <img src={academyLogo} alt="Estudio Puro Pigmento" width="764" height="388" />
         </h1>
-        {/* Big "+20" with a small two-line label; read as "+20 clases online" */}
-        <p className={styles.stat}>
-          <span className={styles.statNumber}>+20</span>{' '}
-          <span className={styles.statLabel}>
-            <span className={styles.statLine}>clases</span>{' '}
-            <span className={styles.statLine}>online</span>
-          </span>
-        </p>
+
+        <div className={styles.announcement}>
+          <p className={styles.kicker}>Muy pronto</p>
+          <p className={styles.lead}>Las clases van a tener su propia plataforma</p>
+          <p className={styles.text}>
+            Estamos preparando un espacio nuevo para aprender a tu ritmo. Mientras tanto, mirá un adelanto.
+          </p>
+        </div>
       </div>
 
-      <ul className={styles.list} aria-label="Adelanto de las clases">
+      <Carousel label="Adelanto de las clases" className={styles.carousel}>
         {LESSONS.map(({ id, ...lesson }) => (
-          <li key={id} className={styles.item}>
-            <LessonCard id={id} {...lesson} />
-          </li>
+          <LessonCard key={id} id={id} {...lesson} />
         ))}
-      </ul>
+      </Carousel>
 
       {/* Enrollment isn't open yet: a disabled button instead of a link */}
       <button type="button" className={styles.soon} disabled>

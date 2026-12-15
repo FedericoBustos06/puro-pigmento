@@ -1,8 +1,7 @@
 /*
  * At least one screen tall; the fixed header sits on top of it, so the top padding
- * leaves its space. Logo and "+20", the 16:9 lesson cards and the button are centered
- * vertically as one group.
- * Phone and tablet: the cards are a horizontal carousel you swipe.
+ * leaves its space. Logo and announcement, the lesson carousel and the button are
+ * centered vertically as one group.
  */
 .academy {
   display: flex;
@@ -19,14 +18,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-lg);
   width: 100%;
   max-width: var(--container-max);
   padding-inline: var(--page-gutter);
 }
 
 .logo {
-  width: min(70%, 16rem);
+  width: min(65%, 15rem);
   margin: 0;
 }
 
@@ -35,59 +34,45 @@
   height: auto;
 }
 
-/* "+20" in the italic serif of the logo, next to a small spaced-out label */
-.stat {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  margin: 0;
+/* "Muy pronto" announcement: small label, serif line and a short explanation */
+.announcement {
+  display: grid;
+  gap: var(--space-2xs);
+  max-width: 30rem;
+  text-align: center;
 }
 
-.statNumber {
-  font-family: var(--font-heading);
-  font-size: var(--font-size-4xl);
-  font-style: italic;
+.kicker {
+  margin: 0;
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  line-height: 1;
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
   color: var(--color-accent-strong);
 }
 
-.statLabel {
-  display: grid;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-snug);
-  letter-spacing: var(--letter-spacing-wider);
-  text-transform: uppercase;
+.lead {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-style: italic;
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.text {
+  margin: 0;
   color: var(--color-text-muted);
 }
 
-.statLine {
-  display: block;
+/* Lesson cards: almost the full width on phones, 16:9 */
+.carousel {
+  --carousel-item-width: 85%;
+  max-width: var(--container-wide);
 }
 
-/* Horizontal carousel: each card snaps into place, the next one peeks in */
-.list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 85%;
-  gap: var(--space-sm);
-  width: 100%;
-  margin: 0;
-  padding: 0 var(--page-gutter) var(--space-xs);
-  list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--page-gutter);
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-scrollbar-thumb) transparent;
-}
-
-/* Landscape video format */
-.item {
+.carousel li {
   aspect-ratio: 16 / 9;
-  scroll-snap-align: start;
 }
 
 /*
@@ -117,7 +102,7 @@
   flex-shrink: 0;
 }
 
-/* Tablet: logo and "+20" side by side, split by a thin line */
+/* Tablet: logo and announcement side by side, split by a thin line */
 @media (min-width: 48rem) {
   .intro {
     flex-direction: row;
@@ -126,22 +111,18 @@
   }
 
   .logo {
-    width: 16rem;
+    width: 15rem;
     flex-shrink: 0;
   }
 
-  .stat {
+  .announcement {
     padding-left: var(--space-xl);
     border-left: 1px solid var(--color-border);
+    text-align: start;
   }
 
-  .statLabel {
-    font-size: var(--font-size-base);
-  }
-
-  .list {
-    grid-auto-columns: 60%;
-    gap: var(--space-md);
+  .carousel {
+    --carousel-item-width: 60%;
   }
 
   .soon {
@@ -149,18 +130,17 @@
   }
 }
 
-/* Desktop: the three cards in a row, no scrolling */
+/* Desktop: each card is 40% of the width, so two and a bit are in view */
 @media (min-width: 64rem) {
   .logo {
-    width: 20rem;
+    width: 18rem;
   }
 
-  .list {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-lg);
-    max-width: var(--container-max);
-    padding-bottom: 0;
-    overflow: visible;
+  .lead {
+    font-size: var(--font-size-3xl);
+  }
+
+  .carousel {
+    --carousel-item-width: 40%;
   }
 }

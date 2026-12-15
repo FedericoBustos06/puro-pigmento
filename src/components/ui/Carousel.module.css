@@ -1,0 +1,71 @@
+.carousel {
+  display: grid;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+/* Row that scrolls sideways; each item snaps to the left edge */
+.list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--carousel-item-width, 85%);
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0 var(--page-gutter) var(--space-xs);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-gutter);
+  scrollbar-width: none; /* the arrows replace the scrollbar */
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  scroll-snap-align: start;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding-inline: var(--page-gutter);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-overlay);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    color var(--duration-hover) var(--ease-in-out),
+    background-color var(--duration-hover) var(--ease-in-out);
+}
+
+/* Start or end of the row: the arrow stays in place but looks inactive */
+.arrow:disabled {
+  background-color: transparent;
+  color: var(--color-text-subtle);
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrow:not(:disabled):hover {
+    background-color: var(--color-primary);
+  }
+}
+
+/* Desktop: arrows on the right, under the row */
+@media (min-width: 64rem) {
+  .controls {
+    justify-content: flex-end;
+  }
+}
