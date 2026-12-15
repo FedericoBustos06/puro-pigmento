@@ -3,9 +3,10 @@ import { useMediaQuery } from '../../hooks/useMediaQuery.js'
 import styles from './Carousel.module.css'
 
 /*
- * Carousel that shows one item at a time: a row you can swipe (CSS scroll snap),
- * previous/next arrows on top of the item and a dot per item to jump to it.
- * Each child becomes one item, as wide as the carousel; the parent sets the width.
+ * Carousel with the current item centered and the next/previous ones peeking at the
+ * sides, smaller and dimmed (a tap on one goes to it). Swipe (CSS scroll snap), use the
+ * arrows on top or a dot per item. The parent sets the item width with
+ * --carousel-item-width (default: the full width, no peeking).
  */
 export function Carousel({ label, className = '', children }) {
   const listId = useId()
@@ -15,11 +16,16 @@ export function Carousel({ label, className = '', children }) {
   const items = Children.toArray(children)
   const lastIndex = items.length - 1
 
-  // Every item is as wide as the row, so the visible one is scrollLeft / width
-  const updateIndex = useCallback(() => {
+  // Distance between the starts of two items: one item plus the gap
+  const getStep = useCallback(() => {
     const list = listRef.current
-    setCurrentIndex(Math.round(list.scrollLeft / list.clientWidth))
+    return list.firstElementChild.offsetWidth + parseFloat(getComputedStyle(list).columnGap)
   }, [])
+
+  // The side padding centers item 0 at scrollLeft 0, so the centered one is scrollLeft / step
+  const updateIndex = useCallback(() => {
+    setCurrentIndex(Math.round(listRef.current.scrollLeft / getStep()))
+  }, [getStep])
 
   // Keep the index right if the row changes size (screen width, fonts loading)
   useEffect(() => {
@@ -29,9 +35,8 @@ export function Carousel({ label, className = '', children }) {
   }, [updateIndex])
 
   function goTo(index) {
-    const list = listRef.current
-    list.scrollTo({
-      left: index * list.clientWidth,
+    listRef.current.scrollTo({
+      left: index * getStep(),
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
     })
   }
@@ -41,7 +46,12 @@ export function Carousel({ label, className = '', children }) {
       <div className={styles.frame}>
         <ul id={listId} ref={listRef} className={styles.list} aria-label={label} onScroll={updateIndex}>
           {items.map((child, index) => (
-            <li key={child.key ?? index} className={styles.item} aria-label={`${index + 1} de ${items.length}`}>
+            <li
+              key={child.key ?? index}
+              className={`${styles.item} ${index === currentIndex ? styles.isCurrent : ''}`}
+              aria-label={`${index + 1} de ${items.length}`}
+              onClick={index === currentIndex ? undefined : () => goTo(index)}
+            >
               {child}
             </li>
           ))}

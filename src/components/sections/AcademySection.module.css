@@ -66,11 +66,13 @@
 }
 
 /*
- * One lesson at a time, 3:2 (a bit taller than 16:9): the page width minus the side
- * padding on phones, and never wider than 40rem so it fits in one screen on desktop.
+ * The current lesson in the middle, the others peeking smaller at the sides. 3:2,
+ * a bit taller than 16:9. The item width grows with the screen, up to 40rem.
  */
 .carousel {
-  width: min(100% - 2 * var(--page-gutter), 40rem);
+  --carousel-item-width: 68%;
+  width: 100%;
+  max-width: var(--container-wide);
 }
 
 .carousel li {
@@ -126,6 +128,10 @@
   .soon {
     font-size: var(--font-size-sm);
   }
+
+  .carousel {
+    --carousel-item-width: 60%;
+  }
 }
 
 /* Desktop: a bigger logo and lead, slightly tighter spacing so it fits in one screen */
@@ -141,5 +147,9 @@
 
   .lead {
     font-size: var(--font-size-3xl);
+  }
+
+  .carousel {
+    --carousel-item-width: min(46%, 40rem);
   }
 }
