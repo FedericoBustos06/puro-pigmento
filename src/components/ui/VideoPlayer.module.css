@@ -60,7 +60,13 @@
   aspect-ratio: 16 / 9;
 }
 
+/*
+ * Absolute, so a tall video can't stretch the 16:9 box (an aspect-ratio box grows to fit
+ * its content otherwise; that broke the frame in full screen)
+ */
 .video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -176,7 +182,10 @@
   width: 5rem;
 }
 
-/* Full screen: the video takes all the height above the controls */
+/*
+ * Full screen: the same 16:9 picture, as big as fits above the controls, centered on
+ * black (so it looks like the player, only bigger); the controls stay at the bottom.
+ */
 .frame:fullscreen {
   display: flex;
   flex-direction: column;
@@ -185,8 +194,8 @@
 }
 
 .frame:fullscreen .screen {
-  flex: 1;
-  aspect-ratio: auto;
+  width: min(100%, (100dvh - var(--touch-target) - 2 * var(--space-3xs)) * 16 / 9);
+  margin: auto;
 }
 
 @media (min-width: 48rem) {

@@ -1,6 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from './VideoPlayer.module.css'
 
+// Where the chosen volume is kept, so every video (and the next visit) starts with it
+const VOLUME_STORAGE_KEY = 'video-player-volume'
+
+// { volume: 0..1, muted: boolean }, or null if nothing saved yet (or storage is blocked)
+function readSavedVolume() {
+  try {
+    return JSON.parse(localStorage.getItem(VOLUME_STORAGE_KEY))
+  } catch {
+    return null
+  }
+}
+
+function saveVolume(volume, muted) {
+  try {
+    localStorage.setItem(VOLUME_STORAGE_KEY, JSON.stringify({ volume, muted }))
+  } catch {
+    // Private mode or storage disabled: the volume just isn't remembered
+  }
+}
+
 // 75 seconds → "1:15"
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return '0:00'
@@ -26,13 +46,19 @@ export function VideoPlayer({ title, video, poster, onClose }) {
   const [volume, setVolume] = useState(1)
   const [isFullscreen, setIsFullscreen] = useState(false)
 
-  // Open as a modal and start playing: the click that opened it lets the sound play.
-  // No cleanup: closing here would fire onClose (StrictMode runs effects twice in
-  // development), and unmounting removes the dialog anyway.
+  // Open as a modal, apply the saved volume and start playing: the click that opened it
+  // lets the sound play. No cleanup: closing here would fire onClose (StrictMode runs
+  // effects twice in development), and unmounting removes the dialog anyway.
   useEffect(() => {
     const dialog = dialogRef.current
+    const element = videoRef.current
     if (!dialog.open) dialog.showModal()
-    videoRef.current.play().catch(() => {})
+    const saved = readSavedVolume()
+    if (saved) {
+      element.volume = saved.volume
+      element.muted = saved.muted
+    }
+    element.play().catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -52,7 +78,19 @@ export function VideoPlayer({ title, video, poster, onClose }) {
   }
 
   function toggleMute() {
-    videoRef.current.muted = !videoRef.current.muted
+    const element = videoRef.current
+    element.muted = !element.muted
+    // Unmuting after dragging the volume to 0 would still be silent: bring some back
+    if (!element.muted && element.volume === 0) element.volume = 0.5
+  }
+
+  // Every change (slider, mute button, or the saved one being applied) updates the
+  // controls and is saved for the next video
+  function handleVolumeChange(event) {
+    const { volume: newVolume, muted } = event.target
+    setIsMuted(muted)
+    setVolume(newVolume)
+    saveVolume(newVolume, muted)
   }
 
   function handleVolume(event) {
@@ -104,10 +142,7 @@ export function VideoPlayer({ title, video, poster, onClose }) {
             onPause={() => setIsPlaying(false)}
             onTimeUpdate={(event) => setCurrentTime(event.target.currentTime)}
             onLoadedMetadata={(event) => setDuration(event.target.duration)}
-            onVolumeChange={(event) => {
-              setIsMuted(event.target.muted)
-              setVolume(event.target.volume)
-            }}
+            onVolumeChange={handleVolumeChange}
           />
           {/* Big play button while paused; the video stays clickable around it */}
           {!isPlaying && (
