@@ -3,13 +3,12 @@ import styles from './LessonCard.module.css'
 
 /*
  * Lesson preview: a muted video that starts paused, like a thumbnail.
- * With a mouse it plays while the pointer is over the card and rewinds when it leaves.
- * On touch screens (no hover) a tap on the card plays it and another tap pauses it.
+ * With a mouse it plays while the pointer is over the card and resets when it leaves.
+ * A click or tap (or Enter on the keyboard) calls onOpen, which opens the full player.
  */
-export function LessonCard({ id, title, duration, level, video, poster }) {
+export function LessonCard({ id, title, duration, level, video, poster, onOpen }) {
   const [isPlaying, setIsPlaying] = useState(false)
   const videoRef = useRef(null)
-  const pointerTypeRef = useRef('mouse')
 
   useEffect(() => {
     const element = videoRef.current
@@ -21,25 +20,24 @@ export function LessonCard({ id, title, duration, level, video, poster }) {
     }
   }, [isPlaying])
 
-  // Only a real mouse: a finger tap also fires pointer events, and taps are handled on click
+  // Only a real mouse: a finger tap also fires pointer events
   function handlePointerEnter(event) {
     if (event.pointerType === 'mouse') setIsPlaying(true)
   }
 
-  function handlePointerLeave(event) {
-    if (event.pointerType !== 'mouse') return
+  function stopPreview() {
     setIsPlaying(false)
     // Reset the video: it shows its poster again (rewinding would show the first frame instead)
     videoRef.current.load()
   }
 
-  // Remember what started the click: a mouse click shouldn't toggle (hover already plays it)
-  function handlePointerDown(event) {
-    pointerTypeRef.current = event.pointerType
+  function handlePointerLeave(event) {
+    if (event.pointerType === 'mouse') stopPreview()
   }
 
-  function handleClick() {
-    if (pointerTypeRef.current !== 'mouse') setIsPlaying((playing) => !playing)
+  function handleOpen() {
+    stopPreview()
+    onOpen()
   }
 
   return (
@@ -48,8 +46,6 @@ export function LessonCard({ id, title, duration, level, video, poster }) {
       aria-labelledby={`lesson-${id}`}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
-      onPointerDown={handlePointerDown}
-      onClick={handleClick}
     >
       <video
         ref={videoRef}
@@ -72,6 +68,9 @@ export function LessonCard({ id, title, duration, level, video, poster }) {
           {duration} · {level}
         </p>
       </div>
+
+      {/* Covers the whole card, so a click anywhere on it opens the player */}
+      <button type="button" className={styles.open} onClick={handleOpen} aria-label={`Ver adelanto con sonido: ${title}`} />
     </article>
   )
 }

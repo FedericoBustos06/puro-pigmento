@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import bodyPaintingPoster from '../../assets/img/classes/body-painting.webp'
 import easyHairstylePoster from '../../assets/img/classes/easy-hairstyle.webp'
 import frecklesPoster from '../../assets/img/classes/freckles.webp'
@@ -9,10 +10,12 @@ import frecklesVideo from '../../assets/video/classes/freckles.mp4'
 import hairWavesVideo from '../../assets/video/classes/hair-waves.mp4'
 import { Carousel } from '../ui/Carousel.jsx'
 import { LessonCard } from '../ui/LessonCard.jsx'
+import { VideoPlayer } from '../ui/VideoPlayer.jsx'
 import styles from './AcademySection.module.css'
 
 /*
- * Previews of upcoming classes (vertical 720×1280 reels, cropped to the cards).
+ * Previews of upcoming classes. These are vertical 720×1280 reels for now (shown with black
+ * bars at the sides); the real classes will be recorded horizontally.
  * Durations and levels are placeholders until the real classes exist.
  */
 const LESSONS = [
@@ -53,9 +56,13 @@ const LESSONS = [
 /*
  * Classes page, a single section: academy logo, an announcement that the online classes
  * are being prepared (they will have their own platform), a looping carousel of
- * 3:2 video previews of upcoming topics, and the (not yet available) enrollment button.
+ * 3:2 video previews of upcoming topics (a click opens them with sound in a player), and the (not yet available) enrollment button.
  */
 export function AcademySection() {
+  // The lesson open in the player, or null. The player lives here, outside the carousel,
+  // so its clicks and drags never reach the carousel's swipe handling.
+  const [openLesson, setOpenLesson] = useState(null)
+
   return (
     <section className={styles.academy} aria-labelledby="academy-title">
       <div className={styles.intro}>
@@ -74,7 +81,7 @@ export function AcademySection() {
 
       <Carousel label="Adelanto de las clases" className={styles.carousel}>
         {LESSONS.map(({ id, ...lesson }) => (
-          <LessonCard key={id} id={id} {...lesson} />
+          <LessonCard key={id} id={id} {...lesson} onOpen={() => setOpenLesson(lesson)} />
         ))}
       </Carousel>
 
@@ -86,6 +93,15 @@ export function AcademySection() {
         </svg>
         Próximamente
       </button>
+
+      {openLesson && (
+        <VideoPlayer
+          title={openLesson.title}
+          video={openLesson.video}
+          poster={openLesson.poster}
+          onClose={() => setOpenLesson(null)}
+        />
+      )}
     </section>
   )
 }
