@@ -1,9 +1,13 @@
-/* Fills its parent; the card is its own stacking context so the video stays inside it */
+/*
+ * Fills its parent; the card is its own stacking context so the video stays inside it.
+ * Title and details sit at the bottom, centered horizontally.
+ */
 .card {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-content: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   height: 100%;
   padding: var(--space-md);
   overflow: hidden;
@@ -22,17 +26,25 @@
   object-fit: cover;
 }
 
-/* Even dim over the whole video, since the text sits in the middle */
+/* Dark at the bottom so the text reads on any frame */
 .overlay {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: var(--color-overlay);
+  background: var(--gradient-overlay);
+  transition: opacity var(--duration-slow) var(--ease-in-out);
 }
 
 .info {
   display: grid;
   gap: var(--space-3xs);
+  transition: opacity var(--duration-slow) var(--ease-in-out);
+}
+
+/* While the video plays (mouse over it, or tapped), text and dimming fade out */
+.isPlaying .info,
+.isPlaying .overlay {
+  opacity: 0;
 }
 
 .title {

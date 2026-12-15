@@ -54,8 +54,7 @@ export function AcademySection() {
           <p className={styles.kicker}>En preparación</p>
           <p className={styles.lead}>Estoy creando mis clases online</p>
           <p className={styles.text}>
-            Muy pronto vas a poder aprender maquillaje y peinado a tu ritmo, en una plataforma propia. Estos
-            son algunos de los temas que se vienen.
+            Muy pronto vas a poder aprender maquillaje y peinado a tu ritmo, en una plataforma propia.
           </p>
         </div>
       </div>

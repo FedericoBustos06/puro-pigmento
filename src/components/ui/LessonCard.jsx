@@ -43,7 +43,7 @@ export function LessonCard({ id, title, duration, level, video, poster }) {
 
   return (
     <article
-      className={styles.card}
+      className={`${styles.card} ${isPlaying ? styles.isPlaying : ''}`}
       aria-labelledby={`lesson-${id}`}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
