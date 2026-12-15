@@ -5,9 +5,7 @@ import academyLogo from '../../assets/img/landing/academy-logo.svg'
 import glamVideo from '../../assets/video/banner.mp4'
 import toolsVideo from '../../assets/video/presence.mp4'
 import skincareVideo from '../../assets/video/visual.mp4'
-import { ROUTES } from '../../constants/routes.js'
 import { BackgroundVideo } from '../ui/BackgroundVideo.jsx'
-import { ButtonLink } from '../ui/ButtonLink.jsx'
 import styles from './AcademySection.module.css'
 
 // Placeholder lessons: swap videos, titles and details for the real classes when they're ready
@@ -40,8 +38,8 @@ const LESSONS = [
 
 /*
  * Classes page, a single section: academy logo and pitch, three video previews
- * that look like lessons, and the enrollment button.
- * Lessons: a horizontal carousel you swipe on phones and tablets, three columns on desktop.
+ * that look like lessons, and the (not yet available) enrollment button.
+ * Lessons are reel-shaped (9:16): a swipeable carousel on phones and tablets, side by side on desktop.
  */
 export function AcademySection() {
   return (
@@ -73,9 +71,10 @@ export function AcademySection() {
         ))}
       </ul>
 
-      <ButtonLink to={ROUTES.CONTACT} className={styles.cta}>
-        ¡Quiero inscribirme!
-      </ButtonLink>
+      {/* Enrollment isn't open yet: a disabled button instead of a link */}
+      <button type="button" className={styles.soon} disabled>
+        Próximamente
+      </button>
     </section>
   )
 }

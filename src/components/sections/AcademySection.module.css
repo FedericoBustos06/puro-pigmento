@@ -1,16 +1,18 @@
 /*
- * Phone: logo, pitch, a swipeable row of lesson cards and the button, stacked.
- * `flex: 1` stretches the section over all of <main>, which is the screen minus the
- * footer (see RootLayout.module.css). Phones have too little room to fit everything
- * in that space, so there the section grows with its content.
+ * The section is exactly one screen tall; the fixed header sits on top of it, so the
+ * top padding leaves its space. Logo, pitch and button take what they need and the
+ * reel-shaped (9:16) lesson cards take all the height left: their width follows
+ * from that height.
+ * Phone and tablet: the cards are a horizontal carousel you swipe.
  */
 .academy {
-  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-lg);
-  padding-block: calc(var(--header-height) + var(--space-lg)) var(--space-xl);
+  gap: var(--space-md);
+  height: 100dvh;
+  min-height: 36rem; /* very short screens: grow instead of squashing the cards */
+  padding-block: calc(var(--header-height) + var(--space-md)) var(--space-lg);
   background-color: var(--color-surface);
 }
 
@@ -18,7 +20,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-2xs);
   width: 100%;
   max-width: var(--container-max);
   padding-inline: var(--page-gutter);
@@ -26,7 +28,7 @@
 }
 
 .logo {
-  width: min(65%, 16rem);
+  width: min(50%, 12rem);
   margin: 0;
 }
 
@@ -37,7 +39,7 @@
 
 .tagline {
   margin: 0;
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-snug);
   letter-spacing: var(--letter-spacing-wide);
@@ -45,11 +47,11 @@
   color: var(--color-text);
 }
 
-/* Horizontal carousel: each card snaps into place, the next one peeks in */
+/* Row of cards that takes all the free height; scrolls sideways when they don't fit */
 .list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(80%, 20rem);
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
   gap: var(--space-sm);
   width: 100%;
   margin: 0;
@@ -63,7 +65,11 @@
   scrollbar-color: var(--color-scrollbar-thumb) transparent;
 }
 
+/* Reel format: as tall as the row, width from the 9:16 ratio */
 .item {
+  flex: 0 0 auto;
+  height: 100%;
+  aspect-ratio: 9 / 16;
   scroll-snap-align: start;
 }
 
@@ -74,8 +80,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  aspect-ratio: 4 / 5;
-  padding: var(--space-md);
+  height: 100%;
+  padding: var(--space-sm);
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -98,7 +104,7 @@
 
 .cardTitle {
   margin: 0;
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   line-height: var(--line-height-snug);
   color: var(--color-text);
 }
@@ -109,72 +115,75 @@
   color: var(--color-text-muted);
 }
 
-/* Pink pill in the italic serif of the previous design */
-.cta {
+/*
+ * "Próximamente": same pill shape as the site's buttons but hollow and muted, so it
+ * reads as not available yet. It's a disabled <button>, so screen readers say so too.
+ */
+.soon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: min(100% - 2 * var(--page-gutter), 20rem);
+  min-height: calc(var(--touch-target) + var(--space-2xs));
+  padding-inline: var(--space-lg);
+  border: 1px dashed var(--color-text-subtle);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-text-subtle);
   font-family: var(--font-heading);
   font-size: var(--font-size-lg);
   font-style: italic;
-  letter-spacing: normal;
-  text-transform: none;
+  cursor: not-allowed;
 }
 
-/*
- * Tablet and up: there's enough room to fit the section and the footer in exactly one
- * screen. Logo and pitch go side by side, and the cards stretch to the height left.
- */
+/* Tablet: logo and pitch side by side */
 @media (min-width: 48rem) {
-  .academy {
-    gap: var(--space-md);
-    padding-bottom: var(--space-lg);
-  }
-
   .intro {
     flex-direction: row;
     justify-content: center;
-    gap: var(--space-xl);
+    gap: var(--space-lg);
     text-align: start;
   }
 
   .logo {
-    width: 14rem;
+    width: 11rem;
     flex-shrink: 0;
   }
 
   .tagline {
-    font-size: var(--font-size-3xl);
+    font-size: var(--font-size-xl);
   }
 
-  /* Takes all the height the logo, pitch and button leave free */
   .list {
-    flex: 1 1 0;
-    min-height: 12rem; /* short screens: the section grows instead of squashing the cards */
-    grid-auto-columns: 40%;
     gap: var(--space-md);
   }
 
-  .card {
-    aspect-ratio: auto;
-    height: 100%;
-  }
-
-  .cta {
-    width: min(40%, 26rem);
-    font-size: var(--font-size-xl);
+  .soon {
+    width: min(40%, 22rem);
   }
 }
 
-/* Desktop: the three cards side by side, no scrolling */
+/* Desktop: the three reels fit side by side, centered, no scrolling */
 @media (min-width: 64rem) {
   .logo {
-    width: 16rem;
+    width: 13rem;
+  }
+
+  .tagline {
+    font-size: var(--font-size-2xl);
   }
 
   .list {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, 1fr);
-    max-width: var(--container-max);
+    justify-content: center;
+    gap: var(--space-lg);
     padding-bottom: 0;
     overflow: visible;
+  }
+
+  /* Very tall screens: keep the three reels inside the page width */
+  .item {
+    max-height: 40rem;
+    align-self: center;
   }
 }
