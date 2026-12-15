@@ -39,7 +39,7 @@ const LESSONS = [
 /*
  * Classes page, a single section: academy logo and pitch, three video previews
  * that look like lessons, and the (not yet available) enrollment button.
- * Lessons are reel-shaped (9:16): a swipeable carousel on phones and tablets, side by side on desktop.
+ * Lessons are 16:9 cards: a swipeable carousel on phones and tablets, three columns on desktop.
  */
 export function AcademySection() {
   return (
@@ -48,7 +48,14 @@ export function AcademySection() {
         <h1 id="academy-title" className={styles.logo}>
           <img src={academyLogo} alt="Estudio Puro Pigmento" width="764" height="388" />
         </h1>
-        <p className={styles.tagline}>+20 clases online</p>
+        {/* Big "+20" with a small two-line label; read as "+20 clases online" */}
+        <p className={styles.stat}>
+          <span className={styles.statNumber}>+20</span>{' '}
+          <span className={styles.statLabel}>
+            <span className={styles.statLine}>clases</span>{' '}
+            <span className={styles.statLine}>online</span>
+          </span>
+        </p>
       </div>
 
       <ul className={styles.list} aria-label="Adelanto de las clases">

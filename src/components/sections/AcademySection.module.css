@@ -1,17 +1,17 @@
 /*
- * The section is exactly one screen tall; the fixed header sits on top of it, so the
- * top padding leaves its space. Logo, pitch and button take what they need and the
- * reel-shaped (9:16) lesson cards take the height left: their width follows from it.
+ * At least one screen tall; the fixed header sits on top of it, so the top padding
+ * leaves its space. Logo and "+20", the 16:9 lesson cards and the button are centered
+ * vertically as one group.
  * Phone and tablet: the cards are a horizontal carousel you swipe.
  */
 .academy {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-lg);
-  height: 100dvh;
-  min-height: 38rem; /* very short screens: grow instead of squashing the cards */
-  padding-block: calc(var(--header-height) + var(--space-lg)) var(--space-lg);
+  justify-content: center;
+  gap: var(--space-xl);
+  min-height: 100dvh;
+  padding-block: calc(var(--header-height) + var(--space-lg)) var(--space-xl);
   background-color: var(--color-surface);
 }
 
@@ -19,11 +19,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-md);
   width: 100%;
   max-width: var(--container-max);
   padding-inline: var(--page-gutter);
-  text-align: center;
 }
 
 .logo {
@@ -36,21 +35,42 @@
   height: auto;
 }
 
-.tagline {
+/* "+20" in the italic serif of the logo, next to a small spaced-out label */
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
   margin: 0;
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-snug);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-  color: var(--color-text);
 }
 
-/* Row of cards that takes the free height; scrolls sideways when they don't fit */
+.statNumber {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  color: var(--color-accent-strong);
+}
+
+.statLabel {
+  display: grid;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.statLine {
+  display: block;
+}
+
+/* Horizontal carousel: each card snaps into place, the next one peeks in */
 .list {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 85%;
   gap: var(--space-sm);
   width: 100%;
   margin: 0;
@@ -64,11 +84,9 @@
   scrollbar-color: var(--color-scrollbar-thumb) transparent;
 }
 
-/* Reel format: as tall as the row, width from the 9:16 ratio */
+/* Landscape video format */
 .item {
-  flex: 0 0 auto;
-  height: 100%;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 16 / 9;
   scroll-snap-align: start;
 }
 
@@ -99,13 +117,12 @@
   flex-shrink: 0;
 }
 
-/* Tablet: bigger logo and pitch, side by side */
+/* Tablet: logo and "+20" side by side, split by a thin line */
 @media (min-width: 48rem) {
   .intro {
     flex-direction: row;
     justify-content: center;
     gap: var(--space-xl);
-    text-align: start;
   }
 
   .logo {
@@ -113,11 +130,17 @@
     flex-shrink: 0;
   }
 
-  .tagline {
-    font-size: var(--font-size-2xl);
+  .stat {
+    padding-left: var(--space-xl);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .statLabel {
+    font-size: var(--font-size-base);
   }
 
   .list {
+    grid-auto-columns: 60%;
     gap: var(--space-md);
   }
 
@@ -126,31 +149,18 @@
   }
 }
 
-/* Desktop: the three reels side by side, centered, no scrolling */
+/* Desktop: the three cards in a row, no scrolling */
 @media (min-width: 64rem) {
-  .academy {
-    gap: var(--space-xl);
-    padding-bottom: var(--space-xl);
-  }
-
   .logo {
     width: 20rem;
   }
 
-  .tagline {
-    font-size: var(--font-size-3xl);
-  }
-
   .list {
-    justify-content: center;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-lg);
+    max-width: var(--container-max);
     padding-bottom: 0;
     overflow: visible;
-  }
-
-  /* Very tall screens: the reels stop growing and stay centered in the row */
-  .item {
-    max-height: 34rem;
-    align-self: center;
   }
 }
