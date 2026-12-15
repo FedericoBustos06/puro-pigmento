@@ -5,7 +5,7 @@ import academyLogo from '../../assets/img/landing/academy-logo.svg'
 import glamVideo from '../../assets/video/banner.mp4'
 import toolsVideo from '../../assets/video/presence.mp4'
 import skincareVideo from '../../assets/video/visual.mp4'
-import { BackgroundVideo } from '../ui/BackgroundVideo.jsx'
+import { LessonCard } from '../ui/LessonCard.jsx'
 import styles from './AcademySection.module.css'
 
 // Placeholder lessons: swap videos, titles and details for the real classes when they're ready
@@ -52,27 +52,19 @@ export function AcademySection() {
       </div>
 
       <ul className={styles.list} aria-label="Adelanto de las clases">
-        {LESSONS.map(({ id, title, duration, level, video, poster }) => (
+        {LESSONS.map(({ id, ...lesson }) => (
           <li key={id} className={styles.item}>
-            <article className={styles.card} aria-labelledby={`lesson-${id}`}>
-              <BackgroundVideo src={video} poster={poster} label={title} />
-              <div className={styles.overlay} aria-hidden="true" />
-
-              <div className={styles.info}>
-                <h2 id={`lesson-${id}`} className={styles.cardTitle}>
-                  {title}
-                </h2>
-                <p className={styles.meta}>
-                  {duration} · {level}
-                </p>
-              </div>
-            </article>
+            <LessonCard id={id} {...lesson} />
           </li>
         ))}
       </ul>
 
       {/* Enrollment isn't open yet: a disabled button instead of a link */}
       <button type="button" className={styles.soon} disabled>
+        <svg className={styles.soonIcon} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+          <path d="M12 7v5l3 2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
         Próximamente
       </button>
     </section>

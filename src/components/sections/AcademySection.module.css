@@ -1,18 +1,17 @@
 /*
  * The section is exactly one screen tall; the fixed header sits on top of it, so the
  * top padding leaves its space. Logo, pitch and button take what they need and the
- * reel-shaped (9:16) lesson cards take all the height left: their width follows
- * from that height.
+ * reel-shaped (9:16) lesson cards take the height left: their width follows from it.
  * Phone and tablet: the cards are a horizontal carousel you swipe.
  */
 .academy {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-lg);
   height: 100dvh;
-  min-height: 36rem; /* very short screens: grow instead of squashing the cards */
-  padding-block: calc(var(--header-height) + var(--space-md)) var(--space-lg);
+  min-height: 38rem; /* very short screens: grow instead of squashing the cards */
+  padding-block: calc(var(--header-height) + var(--space-lg)) var(--space-lg);
   background-color: var(--color-surface);
 }
 
@@ -20,7 +19,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2xs);
+  gap: var(--space-xs);
   width: 100%;
   max-width: var(--container-max);
   padding-inline: var(--page-gutter);
@@ -28,7 +27,7 @@
 }
 
 .logo {
-  width: min(50%, 12rem);
+  width: min(70%, 16rem);
   margin: 0;
 }
 
@@ -39,7 +38,7 @@
 
 .tagline {
   margin: 0;
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-snug);
   letter-spacing: var(--letter-spacing-wide);
@@ -47,7 +46,7 @@
   color: var(--color-text);
 }
 
-/* Row of cards that takes all the free height; scrolls sideways when they don't fit */
+/* Row of cards that takes the free height; scrolls sideways when they don't fit */
 .list {
   flex: 1 1 0;
   min-height: 0;
@@ -73,86 +72,49 @@
   scroll-snap-align: start;
 }
 
-/* The video fills the card; the card is its own stacking context so the video stays inside it */
-.card {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  height: 100%;
-  padding: var(--space-sm);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface-raised);
-}
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--gradient-overlay);
-}
-
-/* Leaves room on the right for the video's pause/play button */
-.info {
-  display: grid;
-  gap: var(--space-3xs);
-  padding-inline-end: calc(var(--touch-target) + var(--space-2xs));
-}
-
-.cardTitle {
-  margin: 0;
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-snug);
-  color: var(--color-text);
-}
-
-.meta {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-}
-
 /*
- * "Próximamente": same pill shape as the site's buttons but hollow and muted, so it
- * reads as not available yet. It's a disabled <button>, so screen readers say so too.
+ * "Próximamente": a soft, flat pill with a clock, no border and no hover, so it reads
+ * as information rather than an action. It's a disabled <button>, so screen readers
+ * announce it as unavailable too.
  */
 .soon {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: min(100% - 2 * var(--page-gutter), 20rem);
-  min-height: calc(var(--touch-target) + var(--space-2xs));
-  padding-inline: var(--space-lg);
-  border: 1px dashed var(--color-text-subtle);
+  gap: var(--space-2xs);
+  min-height: var(--touch-target);
+  padding-inline: var(--space-md);
+  border: 0;
   border-radius: var(--radius-pill);
-  background-color: transparent;
-  color: var(--color-text-subtle);
-  font-family: var(--font-heading);
-  font-size: var(--font-size-lg);
-  font-style: italic;
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
   cursor: not-allowed;
 }
 
-/* Tablet: logo and pitch side by side */
+.soonIcon {
+  flex-shrink: 0;
+}
+
+/* Tablet: bigger logo and pitch, side by side */
 @media (min-width: 48rem) {
   .intro {
     flex-direction: row;
     justify-content: center;
-    gap: var(--space-lg);
+    gap: var(--space-xl);
     text-align: start;
   }
 
   .logo {
-    width: 11rem;
+    width: 16rem;
     flex-shrink: 0;
   }
 
   .tagline {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-2xl);
   }
 
   .list {
@@ -160,18 +122,23 @@
   }
 
   .soon {
-    width: min(40%, 22rem);
+    font-size: var(--font-size-sm);
   }
 }
 
-/* Desktop: the three reels fit side by side, centered, no scrolling */
+/* Desktop: the three reels side by side, centered, no scrolling */
 @media (min-width: 64rem) {
+  .academy {
+    gap: var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+
   .logo {
-    width: 13rem;
+    width: 20rem;
   }
 
   .tagline {
-    font-size: var(--font-size-2xl);
+    font-size: var(--font-size-3xl);
   }
 
   .list {
@@ -181,9 +148,9 @@
     overflow: visible;
   }
 
-  /* Very tall screens: keep the three reels inside the page width */
+  /* Very tall screens: the reels stop growing and stay centered in the row */
   .item {
-    max-height: 40rem;
+    max-height: 34rem;
     align-self: center;
   }
 }

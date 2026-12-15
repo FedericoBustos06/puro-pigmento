@@ -1,0 +1,73 @@
+/* Fills its parent; the card is its own stacking context so the video stays inside it */
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: var(--space-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient-overlay);
+}
+
+/* Leaves room on the right for the play button */
+.info {
+  display: grid;
+  gap: var(--space-3xs);
+  padding-inline-end: calc(var(--touch-target) + var(--space-2xs));
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-snug);
+  color: var(--color-text);
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Same look as the other video buttons on the site: bottom right corner */
+.playButton {
+  position: absolute;
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-overlay);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: color var(--duration-hover) var(--ease-in-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .playButton:hover {
+    color: var(--color-accent);
+  }
+}
