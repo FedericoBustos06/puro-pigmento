@@ -3,57 +3,55 @@ import { useMediaQuery } from '../../hooks/useMediaQuery.js'
 import styles from './Carousel.module.css'
 
 /*
- * Horizontal carousel: a row you can swipe (CSS scroll snap) plus previous/next arrows
- * that move it one item at a time. Each child becomes one item; how wide the items are
- * is up to the parent, through the `--carousel-item-width` CSS variable.
- * Arrows are disabled at the start and the end of the row.
+ * Carousel that shows one item at a time: a row you can swipe (CSS scroll snap),
+ * previous/next arrows on top of the item and a dot per item to jump to it.
+ * Each child becomes one item, as wide as the carousel; the parent sets the width.
  */
 export function Carousel({ label, className = '', children }) {
   const listId = useId()
   const listRef = useRef(null)
-  const [canGoBack, setCanGoBack] = useState(false)
-  const [canGoForward, setCanGoForward] = useState(false)
+  const [currentIndex, setCurrentIndex] = useState(0)
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const items = Children.toArray(children)
+  const lastIndex = items.length - 1
 
-  // Which arrows make sense right now (1px of margin for rounding)
-  const updateArrows = useCallback(() => {
+  // Every item is as wide as the row, so the visible one is scrollLeft / width
+  const updateIndex = useCallback(() => {
     const list = listRef.current
-    setCanGoBack(list.scrollLeft > 1)
-    setCanGoForward(list.scrollLeft + list.clientWidth < list.scrollWidth - 1)
+    setCurrentIndex(Math.round(list.scrollLeft / list.clientWidth))
   }, [])
 
-  // Recheck when the row changes size (screen width, fonts loading)
+  // Keep the index right if the row changes size (screen width, fonts loading)
   useEffect(() => {
-    const observer = new ResizeObserver(updateArrows)
+    const observer = new ResizeObserver(updateIndex)
     observer.observe(listRef.current)
     return () => observer.disconnect()
-  }, [updateArrows])
+  }, [updateIndex])
 
-  // One step = one item plus the gap between items
-  function scrollByItem(direction) {
+  function goTo(index) {
     const list = listRef.current
-    const item = list.firstElementChild
-    const gap = parseFloat(getComputedStyle(list).columnGap) || 0
-    list.scrollBy({
-      left: direction * (item.offsetWidth + gap),
+    list.scrollTo({
+      left: index * list.clientWidth,
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
     })
   }
 
   return (
     <div className={`${styles.carousel} ${className}`}>
-      <ul id={listId} ref={listRef} className={styles.list} aria-label={label} onScroll={updateArrows}>
-        {Children.map(children, (child) => (
-          <li className={styles.item}>{child}</li>
-        ))}
-      </ul>
+      <div className={styles.frame}>
+        <ul id={listId} ref={listRef} className={styles.list} aria-label={label} onScroll={updateIndex}>
+          {items.map((child, index) => (
+            <li key={child.key ?? index} className={styles.item} aria-label={`${index + 1} de ${items.length}`}>
+              {child}
+            </li>
+          ))}
+        </ul>
 
-      <div className={styles.controls}>
         <button
           type="button"
-          className={styles.arrow}
-          onClick={() => scrollByItem(-1)}
-          disabled={!canGoBack}
+          className={`${styles.arrow} ${styles.previous}`}
+          onClick={() => goTo(currentIndex - 1)}
+          disabled={currentIndex === 0}
           aria-controls={listId}
           aria-label="Anterior"
         >
@@ -63,9 +61,9 @@ export function Carousel({ label, className = '', children }) {
         </button>
         <button
           type="button"
-          className={styles.arrow}
-          onClick={() => scrollByItem(1)}
-          disabled={!canGoForward}
+          className={`${styles.arrow} ${styles.next}`}
+          onClick={() => goTo(currentIndex + 1)}
+          disabled={currentIndex === lastIndex}
           aria-controls={listId}
           aria-label="Siguiente"
         >
@@ -73,6 +71,20 @@ export function Carousel({ label, className = '', children }) {
             <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
+      </div>
+
+      <div className={styles.dots}>
+        {items.map((child, index) => (
+          <button
+            key={child.key ?? index}
+            type="button"
+            className={styles.dot}
+            onClick={() => goTo(index)}
+            aria-controls={listId}
+            aria-label={`Ir al ${index + 1} de ${items.length}`}
+            aria-current={index === currentIndex ? 'true' : undefined}
+          />
+        ))}
       </div>
     </div>
   )

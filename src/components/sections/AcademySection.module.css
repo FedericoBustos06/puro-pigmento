@@ -65,10 +65,12 @@
   color: var(--color-text-muted);
 }
 
-/* Lesson cards: almost the full width on phones, 3:2 (a bit taller than 16:9) */
+/*
+ * One lesson at a time, 3:2 (a bit taller than 16:9): the page width minus the side
+ * padding on phones, and never wider than 40rem so it fits in one screen on desktop.
+ */
 .carousel {
-  --carousel-item-width: 85%;
-  max-width: var(--container-wide);
+  width: min(100% - 2 * var(--page-gutter), 40rem);
 }
 
 .carousel li {
@@ -121,16 +123,12 @@
     text-align: start;
   }
 
-  .carousel {
-    --carousel-item-width: 60%;
-  }
-
   .soon {
     font-size: var(--font-size-sm);
   }
 }
 
-/* Desktop: each card is 40% of the width, so two and a bit are in view */
+/* Desktop: a bigger logo and lead, slightly tighter spacing so it fits in one screen */
 @media (min-width: 64rem) {
   .academy {
     gap: var(--space-lg);
@@ -143,9 +141,5 @@
 
   .lead {
     font-size: var(--font-size-3xl);
-  }
-
-  .carousel {
-    --carousel-item-width: 40%;
   }
 }

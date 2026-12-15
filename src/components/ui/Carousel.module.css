@@ -1,23 +1,27 @@
+/* minmax(0, 1fr): the column can't grow to fit the long row of items inside it */
 .carousel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-sm);
-  width: 100%;
 }
 
-/* Row that scrolls sideways; each item snaps to the left edge */
+/* Holds the row and the arrows that sit on top of it */
+.frame {
+  position: relative;
+}
+
+/* One item in view; swiping or the arrows move to the next one */
 .list {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: var(--carousel-item-width, 85%);
-  gap: var(--space-md);
+  grid-auto-columns: 100%;
   margin: 0;
-  padding: 0 var(--page-gutter) var(--space-xs);
+  padding: 0;
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--page-gutter);
-  scrollbar-width: none; /* the arrows replace the scrollbar */
+  scrollbar-width: none; /* the arrows and dots replace the scrollbar */
 }
 
 .list::-webkit-scrollbar {
@@ -26,16 +30,14 @@
 
 .item {
   scroll-snap-align: start;
+  scroll-snap-stop: always; /* one swipe moves one item, even a fast one */
 }
 
-.controls {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-xs);
-  padding-inline: var(--page-gutter);
-}
-
+/* Round arrows over the left and right edges, vertically centered */
 .arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
   display: grid;
   place-items: center;
   width: var(--touch-target);
@@ -46,26 +48,64 @@
   color: var(--color-text);
   cursor: pointer;
   transition:
-    color var(--duration-hover) var(--ease-in-out),
+    opacity var(--duration-hover) var(--ease-in-out),
     background-color var(--duration-hover) var(--ease-in-out);
 }
 
-/* Start or end of the row: the arrow stays in place but looks inactive */
+.previous {
+  left: var(--space-sm);
+}
+
+.next {
+  right: var(--space-sm);
+}
+
+/* First or last item: there's nowhere to go, so the arrow fades away */
 .arrow:disabled {
-  background-color: transparent;
-  color: var(--color-text-subtle);
-  cursor: default;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Position: one small dot per item, the current one longer and pink */
+.dots {
+  display: flex;
+  justify-content: center;
+}
+
+/* The visible dot is small, but the button around it is a full touch target */
+.dot {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--space-lg);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: '';
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text-subtle);
+  transition:
+    width var(--duration-base) var(--ease-out),
+    background-color var(--duration-hover) var(--ease-in-out);
+}
+
+.dot[aria-current='true']::before {
+  width: var(--space-lg);
+  background-color: var(--color-accent);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .arrow:not(:disabled):hover {
+  .arrow:hover {
     background-color: var(--color-primary);
   }
-}
 
-/* Desktop: arrows on the right, under the row */
-@media (min-width: 64rem) {
-  .controls {
-    justify-content: flex-end;
+  .dot:hover::before {
+    background-color: var(--color-text);
   }
 }

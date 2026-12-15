@@ -39,7 +39,7 @@ const LESSONS = [
 
 /*
  * Classes page, a single section: academy logo, an announcement that the online classes
- * are being prepared (they will have their own platform), a carousel of 3:2 video previews
+ * are being prepared (they will have their own platform), a one-at-a-time carousel of 3:2 video previews
  * of upcoming topics, and the (not yet available) enrollment button.
  */
 export function AcademySection() {
