@@ -3,10 +3,22 @@
   gap: var(--space-sm);
 }
 
-/* Full width, clipping the side previews where they leave the screen */
+/*
+ * Full width, clipping the side previews where they leave the screen. The mask fades
+ * both ends, so a preview that doesn't fit melts away instead of ending in a hard cut.
+ */
 .frame {
+  --edge-fade: var(--space-xl);
+
   position: relative;
   overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--edge-fade),
+    #000 calc(100% - var(--edge-fade)),
+    transparent
+  );
 }
 
 /*
@@ -138,6 +150,13 @@
 
   .arrow {
     display: grid;
+  }
+}
+
+/* Desktop: the previews usually fit whole, so only a thin fade at the very edge */
+@media (min-width: 64rem) {
+  .frame {
+    --edge-fade: var(--space-sm);
   }
 }
 

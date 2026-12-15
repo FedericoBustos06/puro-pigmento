@@ -29,7 +29,8 @@ export function LessonCard({ id, title, duration, level, video, poster }) {
   function handlePointerLeave(event) {
     if (event.pointerType !== 'mouse') return
     setIsPlaying(false)
-    videoRef.current.currentTime = 0 // back to the start, so it looks like a preview again
+    // Reset the video: it shows its poster again (rewinding would show the first frame instead)
+    videoRef.current.load()
   }
 
   // Remember what started the click: a mouse click shouldn't toggle (hover already plays it)

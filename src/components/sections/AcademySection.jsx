@@ -1,58 +1,59 @@
-import glamPoster from '../../assets/img/banner/banner.webp'
-import lipsPoster from '../../assets/img/digital-services/content.webp'
-import toolsPoster from '../../assets/img/digital-services/presence.webp'
-import skincarePoster from '../../assets/img/digital-services/visual.webp'
+import bodyPaintingPoster from '../../assets/img/classes/body-painting.webp'
+import easyHairstylePoster from '../../assets/img/classes/easy-hairstyle.webp'
+import frecklesPoster from '../../assets/img/classes/freckles.webp'
+import hairWavesPoster from '../../assets/img/classes/hair-waves.webp'
 import academyLogo from '../../assets/img/landing/academy-logo.svg'
-import glamVideo from '../../assets/video/banner.mp4'
-import toolsVideo from '../../assets/video/presence.mp4'
-import skincareVideo from '../../assets/video/visual.mp4'
+import bodyPaintingVideo from '../../assets/video/classes/body-painting.mp4'
+import easyHairstyleVideo from '../../assets/video/classes/easy-hairstyle.mp4'
+import frecklesVideo from '../../assets/video/classes/freckles.mp4'
+import hairWavesVideo from '../../assets/video/classes/hair-waves.mp4'
 import { Carousel } from '../ui/Carousel.jsx'
 import { LessonCard } from '../ui/LessonCard.jsx'
 import styles from './AcademySection.module.css'
 
 /*
- * Placeholder lessons: swap videos, titles and details for the real classes when they're ready.
- * There are only three videos for now, so the fourth reuses one with its own poster.
+ * Previews of upcoming classes (vertical 720×1280 reels, cropped to the cards).
+ * Durations and levels are placeholders until the real classes exist.
  */
 const LESSONS = [
   {
-    id: 'skincare',
-    title: 'Preparación de la piel',
-    duration: '18 min',
-    level: 'Inicial',
-    video: skincareVideo,
-    poster: skincarePoster,
-  },
-  {
-    id: 'tools',
-    title: 'Herramientas para peinar',
-    duration: '24 min',
-    level: 'Inicial',
-    video: toolsVideo,
-    poster: toolsPoster,
-  },
-  {
-    id: 'lips',
-    title: 'Delineado y labios',
+    id: 'hair-waves',
+    title: 'Ondas con buclera',
     duration: '20 min',
-    level: 'Intermedio',
-    video: skincareVideo,
-    poster: lipsPoster,
+    level: 'Inicial',
+    video: hairWavesVideo,
+    poster: hairWavesPoster,
   },
   {
-    id: 'glam',
-    title: 'Look glam completo',
+    id: 'freckles',
+    title: 'Pecas naturales',
+    duration: '15 min',
+    level: 'Inicial',
+    video: frecklesVideo,
+    poster: frecklesPoster,
+  },
+  {
+    id: 'easy-hairstyle',
+    title: 'Peinado fácil con trenzas',
+    duration: '25 min',
+    level: 'Intermedio',
+    video: easyHairstyleVideo,
+    poster: easyHairstylePoster,
+  },
+  {
+    id: 'body-painting',
+    title: 'Maquillaje artístico',
     duration: '35 min',
     level: 'Avanzado',
-    video: glamVideo,
-    poster: glamPoster,
+    video: bodyPaintingVideo,
+    poster: bodyPaintingPoster,
   },
 ]
 
 /*
  * Classes page, a single section: academy logo, an announcement that the online classes
- * are being prepared (they will have their own platform), a one-at-a-time carousel of 3:2 video previews
- * of upcoming topics, and the (not yet available) enrollment button.
+ * are being prepared (they will have their own platform), a looping carousel of
+ * 3:2 video previews of upcoming topics, and the (not yet available) enrollment button.
  */
 export function AcademySection() {
   return (

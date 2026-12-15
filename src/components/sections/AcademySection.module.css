@@ -67,7 +67,7 @@
 
 /*
  * The current lesson in the middle, the others smaller right beside it (looping). 3:2,
- * a bit taller than 16:9. The item width grows with the screen, up to 40rem.
+ * a bit taller than 16:9. The item width grows with the screen, up to 38rem.
  */
 .carousel {
   --carousel-item-width: 72%;
@@ -150,6 +150,6 @@
   }
 
   .carousel {
-    --carousel-item-width: min(46%, 40rem);
+    --carousel-item-width: min(44%, 38rem);
   }
 }
