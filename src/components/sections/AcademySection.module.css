@@ -1,22 +1,32 @@
-/* Phone: logo and text stacked in the center of a wine block */
+/*
+ * Phone: logo, pitch, a swipeable row of lesson cards and the button, stacked.
+ * The section fills at least the screen minus the footer (`--footer-height` comes from
+ * the Footer, see useHeightVariable); phones have too little room to fit exactly,
+ * so here it just grows with its content.
+ */
 .academy {
-  display: flex;
-  justify-content: center;
-  padding: calc(var(--header-height) + var(--space-xl)) var(--page-gutter) var(--section-spacing);
-  background-color: var(--color-surface);
-}
-
-.content {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-lg);
+  min-height: calc(100dvh - var(--footer-height, 0px));
+  padding-block: calc(var(--header-height) + var(--space-lg)) var(--space-xl);
+  background-color: var(--color-surface);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
   width: 100%;
   max-width: var(--container-max);
+  padding-inline: var(--page-gutter);
+  text-align: center;
 }
 
 .logo {
-  width: min(80%, 22rem);
+  width: min(65%, 16rem);
   margin: 0;
 }
 
@@ -26,12 +36,11 @@
 }
 
 .tagline {
-  max-width: 20ch;
+  max-width: 24ch;
   margin: 0;
-  font-size: var(--font-size-academy-tagline);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-snug);
-  text-align: center;
   text-transform: uppercase;
   color: var(--color-text);
 }
@@ -40,35 +49,150 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* Tablet: a bit more room around the logo */
-@media (min-width: 48rem) {
-  .logo {
-    width: min(60%, 28rem);
-  }
+/* Horizontal carousel: each card snaps into place, the next one peeks in */
+.list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(80%, 20rem);
+  gap: var(--space-sm);
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--page-gutter) var(--space-xs);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
 }
 
-/* Desktop: logo on the left, text on the right (as in the previous version) */
-@media (min-width: 64rem) {
+.item {
+  scroll-snap-align: start;
+}
+
+/* The video fills the card; the card is its own stacking context so the video stays inside it */
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 4 / 5;
+  padding: var(--space-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient-overlay);
+}
+
+.badge {
+  align-self: flex-start;
+  margin: 0;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-overlay-brand);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+/* Leaves room on the right for the video's pause/play button */
+.info {
+  display: grid;
+  gap: var(--space-3xs);
+  padding-inline-end: calc(var(--touch-target) + var(--space-2xs));
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-snug);
+  color: var(--color-text);
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Pink pill in the italic serif of the previous design */
+.cta {
+  width: min(100% - 2 * var(--page-gutter), 20rem);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/*
+ * Tablet and up: there's enough room to fit the section and the footer in exactly one
+ * screen. Logo and pitch go side by side, and the cards stretch to the height left.
+ */
+@media (min-width: 48rem) {
   .academy {
-    align-items: center;
-    min-height: 80dvh;
-    padding-block: calc(var(--header-height) + var(--space-2xl)) var(--space-2xl);
+    height: calc(100dvh - var(--footer-height, 0px));
+    min-height: 32rem; /* short screens: grow instead of squashing the cards */
+    gap: var(--space-md);
+    padding-bottom: var(--space-lg);
   }
 
-  .content {
+  .intro {
     flex-direction: row;
     justify-content: center;
-    gap: var(--space-3xl);
+    gap: var(--space-xl);
+    text-align: start;
   }
 
   .logo {
-    width: 40%;
-    max-width: none;
+    width: 14rem;
+    flex-shrink: 0;
   }
 
   .tagline {
-    width: 40%;
-    max-width: none;
-    text-align: start;
+    font-size: var(--font-size-2xl);
+  }
+
+  .list {
+    flex: 1;
+    min-height: 0;
+    grid-auto-columns: 40%;
+    gap: var(--space-md);
+  }
+
+  .card {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .cta {
+    width: min(40%, 26rem);
+    font-size: var(--font-size-xl);
+  }
+}
+
+/* Desktop: the three cards side by side, no scrolling */
+@media (min-width: 64rem) {
+  .logo {
+    width: 16rem;
+  }
+
+  .list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: var(--container-max);
+    padding-bottom: 0;
+    overflow: visible;
   }
 }
