@@ -21,6 +21,9 @@ function saveVolume(volume, muted) {
   }
 }
 
+// How far a finger has to drag sideways over the video to change to the next one, in px
+const SWIPE_THRESHOLD = 40
+
 // 75 seconds → "1:15"
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return '0:00'
@@ -36,8 +39,20 @@ function formatTime(seconds) {
  * showModal() gives us the backdrop, focus trapping and Escape for free.
  * Optional: maxDuration (seconds) stops it there, as if the video ended at that point,
  * and endScreen is shown over the video when it ends (with a button to watch it again).
+ * With onPrevious/onNext it shows arrows at the sides of the video (also a swipe on it and
+ * the keyboard arrows) to change video without closing; counter is shown next to the title.
  */
-export function VideoPlayer({ title, video, poster, onClose, maxDuration = Infinity, endScreen = null }) {
+export function VideoPlayer({
+  title,
+  video,
+  poster,
+  onClose,
+  maxDuration = Infinity,
+  endScreen = null,
+  onPrevious,
+  onNext,
+  counter,
+}) {
   const dialogRef = useRef(null)
   const frameRef = useRef(null)
   const videoRef = useRef(null)
@@ -48,10 +63,22 @@ export function VideoPlayer({ title, video, poster, onClose, maxDuration = Infin
   const [volume, setVolume] = useState(1)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [hasEnded, setHasEnded] = useState(false)
+  const swipeStartRef = useRef(null)
+  const hasSwipedRef = useRef(false)
+  const hasNavigation = Boolean(onPrevious && onNext)
 
-  // Open as a modal, apply the saved volume and start playing: the click that opened it
-  // lets the sound play. No cleanup: closing here would fire onClose (StrictMode runs
-  // effects twice in development), and unmounting removes the dialog anyway.
+  // A new video (arrows) starts from zero: reset during render, the way React recommends
+  // for state that depends on a prop (an effect would render twice)
+  const [shownVideo, setShownVideo] = useState(video)
+  if (video !== shownVideo) {
+    setShownVideo(video)
+    setHasEnded(false)
+    setCurrentTime(0)
+    setDuration(0)
+  }
+
+  // Open as a modal and apply the saved volume. No cleanup: closing here would fire
+  // onClose (StrictMode runs effects twice in development), and unmounting removes it anyway.
   useEffect(() => {
     const dialog = dialogRef.current
     const element = videoRef.current
@@ -61,8 +88,13 @@ export function VideoPlayer({ title, video, poster, onClose, maxDuration = Infin
       element.volume = saved.volume
       element.muted = saved.muted
     }
-    element.play().catch(() => {})
   }, [])
+
+  // Each video (the first one, and every change with the arrows) plays on its own.
+  // The click that opened the player or pressed the arrow lets the sound play.
+  useEffect(() => {
+    videoRef.current.play().catch(() => {})
+  }, [video])
 
   useEffect(() => {
     const updateFullscreen = () => setIsFullscreen(document.fullscreenElement === frameRef.current)
@@ -93,10 +125,12 @@ export function VideoPlayer({ title, video, poster, onClose, maxDuration = Infin
     setDuration(Math.min(event.target.duration, maxDuration))
   }
 
-  // Past the limit (timeupdate fires a few times per second): stop and show the end screen
+  // Past the limit (timeupdate fires a few times per second): stop and show the end screen.
+  // Only while playing: moving it back to the limit fires timeupdate again, and once paused
+  // that must not loop (or fire late, after the arrows already changed the video).
   function handleTimeUpdate(event) {
     const element = event.target
-    if (element.currentTime >= maxDuration) {
+    if (element.currentTime >= maxDuration && !element.paused) {
       element.pause()
       element.currentTime = maxDuration
       setHasEnded(true)
@@ -143,6 +177,35 @@ export function VideoPlayer({ title, video, poster, onClose, maxDuration = Infin
     }
   }
 
+  // Left/right arrows change video, except on the sliders (there they move the slider)
+  function handleKeyDown(event) {
+    if (!hasNavigation || event.target.type === 'range') return
+    if (event.key === 'ArrowLeft') onPrevious()
+    if (event.key === 'ArrowRight') onNext()
+  }
+
+  // Swipe on the video with a finger: left goes to the next one, right to the previous one
+  function handlePointerDown(event) {
+    hasSwipedRef.current = false
+    swipeStartRef.current = event.pointerType === 'mouse' ? null : event.clientX
+  }
+
+  function handlePointerUp(event) {
+    if (!hasNavigation || swipeStartRef.current === null) return
+    const distance = event.clientX - swipeStartRef.current
+    swipeStartRef.current = null
+    if (Math.abs(distance) < SWIPE_THRESHOLD) return
+    hasSwipedRef.current = true
+    if (distance < 0) onNext()
+    else onPrevious()
+  }
+
+  // The tap that ends a swipe shouldn't also pause the new video
+  function handleVideoClick() {
+    if (hasSwipedRef.current) hasSwipedRef.current = false
+    else togglePlay()
+  }
+
   // A click on the backdrop lands on the <dialog> itself (the content is inside it)
   function handleDialogClick(event) {
     if (event.target === dialogRef.current) dialogRef.current.close()
@@ -152,9 +215,19 @@ export function VideoPlayer({ title, video, poster, onClose, maxDuration = Infin
   const volumeLevel = isMuted ? 0 : volume
 
   return (
-    <dialog ref={dialogRef} className={styles.player} aria-label={title} onClose={onClose} onClick={handleDialogClick}>
+    <dialog
+      ref={dialogRef}
+      className={styles.player}
+      aria-label={title}
+      onClose={onClose}
+      onClick={handleDialogClick}
+      onKeyDown={handleKeyDown}
+    >
       <div className={styles.header}>
-        <h2 className={styles.title}>{title}</h2>
+        <h2 className={styles.title}>
+          {title}
+          {counter && <span className={styles.counter}>{counter}</span>}
+        </h2>
         <button type="button" className={styles.iconButton} onClick={() => dialogRef.current.close()} aria-label="Cerrar">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -163,14 +236,14 @@ export function VideoPlayer({ title, video, poster, onClose, maxDuration = Infin
       </div>
 
       <div ref={frameRef} className={styles.frame}>
-        <div className={styles.screen}>
+        <div className={styles.screen} onPointerDown={handlePointerDown} onPointerUp={handlePointerUp}>
           <video
             ref={videoRef}
             className={styles.video}
             src={video}
             poster={poster}
             playsInline
-            onClick={togglePlay}
+            onClick={handleVideoClick}
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
             onTimeUpdate={handleTimeUpdate}
@@ -197,6 +270,22 @@ export function VideoPlayer({ title, video, poster, onClose, maxDuration = Infin
                 Volver a ver
               </button>
             </div>
+          )}
+
+          {/* Over the video and the end screen, so the next one is one click away at the end too */}
+          {hasNavigation && (
+            <>
+              <button type="button" className={`${styles.navArrow} ${styles.navPrevious}`} onClick={onPrevious} aria-label="Video anterior">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <button type="button" className={`${styles.navArrow} ${styles.navNext}`} onClick={onNext} aria-label="Video siguiente">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </>
           )}
         </div>
 

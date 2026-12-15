@@ -11,22 +11,28 @@ const SWIPE_THRESHOLD = 40
  * or a tap on a side preview. All items share one grid cell and CSS moves them into
  * place from their offset to the current one (--offset: -1 left, 0 middle, 1 right).
  * The parent sets the item width with --carousel-item-width.
+ * By default it keeps its own position; pass index and onIndexChange to control it from
+ * the parent (e.g. to keep it in step with something else showing the same items).
  */
-export function Carousel({ label, className = '', children }) {
+export function Carousel({ label, className = '', index, onIndexChange, children }) {
   const items = Children.toArray(children)
   const count = items.length
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const [ownIndex, setOwnIndex] = useState(0)
+  const isControlled = index !== undefined
+  const currentIndex = isControlled ? index : ownIndex
   const swipeStartRef = useRef(null)
   const hasSwipedRef = useRef(false)
 
   // Wrap around: one before the first is the last, one after the last is the first
-  function goTo(index) {
-    setCurrentIndex(((index % count) + count) % count)
+  function goTo(target) {
+    const wrapped = ((target % count) + count) % count
+    if (isControlled) onIndexChange(wrapped)
+    else setOwnIndex(wrapped)
   }
 
   // Shortest way around the loop from the current item: -1, 0, 1 (further ones are hidden)
-  function getOffset(index) {
-    let offset = index - currentIndex
+  function getOffset(itemIndex) {
+    let offset = itemIndex - currentIndex
     if (offset > count / 2) offset -= count
     if (offset < -count / 2) offset += count
     return offset

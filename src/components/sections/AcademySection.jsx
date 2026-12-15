@@ -62,9 +62,18 @@ const LESSONS = [
  * 3:2 video previews of upcoming topics (a click opens them with sound in a player), and the (not yet available) enrollment button.
  */
 export function AcademySection() {
-  // The lesson open in the player, or null. The player lives here, outside the carousel,
-  // so its clicks and drags never reach the carousel's swipe handling.
-  const [openLesson, setOpenLesson] = useState(null)
+  // One position shared by the carousel and the player: changing lesson in the player
+  // moves the carousel too, so closing it leaves you on the lesson you were watching
+  const [currentIndex, setCurrentIndex] = useState(0)
+  // The player lives here, outside the carousel, so its clicks and drags never reach
+  // the carousel's swipe handling
+  const [isPlayerOpen, setIsPlayerOpen] = useState(false)
+  const currentLesson = LESSONS[currentIndex]
+
+  // Wrap around, like the carousel: before the first comes the last
+  function changeLesson(step) {
+    setCurrentIndex((index) => (index + step + LESSONS.length) % LESSONS.length)
+  }
 
   return (
     <section className={styles.academy} aria-labelledby="academy-title">
@@ -82,9 +91,22 @@ export function AcademySection() {
         </div>
       </div>
 
-      <Carousel label="Adelanto de las clases" className={styles.carousel}>
-        {LESSONS.map(({ id, ...lesson }) => (
-          <LessonCard key={id} id={id} {...lesson} onOpen={() => setOpenLesson(lesson)} />
+      <Carousel
+        label="Adelanto de las clases"
+        className={styles.carousel}
+        index={currentIndex}
+        onIndexChange={setCurrentIndex}
+      >
+        {LESSONS.map(({ id, ...lesson }, index) => (
+          <LessonCard
+            key={id}
+            id={id}
+            {...lesson}
+            onOpen={() => {
+              setCurrentIndex(index)
+              setIsPlayerOpen(true)
+            }}
+          />
         ))}
       </Carousel>
 
@@ -97,12 +119,15 @@ export function AcademySection() {
         Próximamente
       </button>
 
-      {openLesson && (
+      {isPlayerOpen && (
         <VideoPlayer
-          title={openLesson.title}
-          video={openLesson.video}
-          poster={openLesson.poster}
-          onClose={() => setOpenLesson(null)}
+          title={currentLesson.title}
+          video={currentLesson.video}
+          poster={currentLesson.poster}
+          onClose={() => setIsPlayerOpen(false)}
+          onPrevious={() => changeLesson(-1)}
+          onNext={() => changeLesson(1)}
+          counter={`${currentIndex + 1} de ${LESSONS.length}`}
           maxDuration={PREVIEW_SECONDS}
           endScreen={
             <>

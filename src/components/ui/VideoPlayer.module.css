@@ -42,8 +42,19 @@
 }
 
 .title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
   margin: 0;
   font-size: var(--font-size-lg);
+}
+
+/* "2 de 4" next to the title */
+.counter {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
 }
 
 /* Video and controls: the part that goes full screen */
@@ -58,6 +69,34 @@
 .screen {
   position: relative;
   aspect-ratio: 16 / 9;
+  touch-action: pan-y; /* sideways finger drags are our swipe, not a browser gesture */
+}
+
+/* Round arrows on the left and right edges of the video, vertically centered */
+.navArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-overlay);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--duration-hover) var(--ease-in-out);
+}
+
+.navPrevious {
+  left: var(--space-2xs);
+}
+
+.navNext {
+  right: var(--space-2xs);
 }
 
 /*
@@ -229,6 +268,14 @@
 }
 
 @media (min-width: 48rem) {
+  .navPrevious {
+    left: var(--space-sm);
+  }
+
+  .navNext {
+    right: var(--space-sm);
+  }
+
   .endScreen {
     gap: var(--space-sm);
     padding: var(--space-md);
@@ -254,6 +301,10 @@
 @media (hover: hover) and (pointer: fine) {
   .iconButton:hover {
     color: var(--color-accent);
+  }
+
+  .navArrow:hover {
+    background-color: var(--color-primary);
   }
 
   .replay:hover {
