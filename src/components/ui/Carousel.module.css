@@ -1,48 +1,47 @@
-/* minmax(0, 1fr): the column can't grow to fit the long row of items inside it */
 .carousel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-sm);
 }
 
-/* Holds the row and the arrows that sit on top of it */
+/* Full width, clipping the side previews where they leave the screen */
 .frame {
   position: relative;
+  overflow: hidden;
 }
 
 /*
- * Items are --carousel-item-width wide (a % of the carousel or a length). The side
- * padding is what's left, split in two, so the snapped item sits in the middle and
- * its neighbors show at the sides. (The padding % is of the carousel width, and the
- * columns' 100% is of what's left inside the padding: exactly one item.)
+ * One centered column as wide as an item; every item sits in that same cell.
+ * touch-action: the browser keeps vertical scrolling, sideways drags are our swipe.
  */
-.list {
-  --item-width: var(--carousel-item-width, 100%);
-
+.stage {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 100%;
-  gap: var(--space-2xs); /* small: the side items shrink, which already adds space */
+  grid-template-columns: var(--carousel-item-width, 100%);
+  justify-content: center;
   margin: 0;
-  padding: 0 calc((100% - var(--item-width)) / 2);
+  padding: 0;
   list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none; /* the arrows and dots replace the scrollbar */
+  touch-action: pan-y;
+  user-select: none;
 }
 
-.list::-webkit-scrollbar {
-  display: none;
-}
-
+/*
+ * --offset (from the component) says where each item goes: -1 left, 0 middle, 1 right.
+ * Side previews are --side-scale of the size; moved by --side-shift of an item's width,
+ * their inner edge tucks just behind the middle one, like a carousel.
+ * (shift = 0.5 + scale / 2 would make the edges touch exactly.)
+ */
 .item {
-  scroll-snap-align: center;
-  scroll-snap-stop: always; /* one swipe moves one item, even a fast one */
-  scale: 0.85;
-  opacity: 0.45;
+  --side-scale: 0.6;
+  --side-shift: 76%;
+
+  grid-area: 1 / 1;
+  z-index: 0;
+  translate: calc(var(--offset) * var(--side-shift)) 0;
+  scale: var(--side-scale);
+  opacity: 0.5;
   cursor: pointer;
   transition:
+    translate var(--duration-slow) var(--ease-out),
     scale var(--duration-slow) var(--ease-out),
     opacity var(--duration-slow) var(--ease-in-out);
 }
@@ -53,19 +52,27 @@
 }
 
 .isCurrent {
+  z-index: 1;
   scale: 1;
   opacity: 1;
   cursor: auto;
 }
 
-/* Round arrows just inside the current item's edges (the side previews stay visible) */
+/* Items further than one step away (only with 4 or more) wait hidden behind */
+.item[aria-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /*
- * Hidden on phones, where the item is too small (they'd cover its title) and
- * swiping, tapping a side preview or a dot already move it.
+ * Round arrows just inside the current item's edges.
+ * Hidden on phones, where the item is small (they'd cover its title) and swiping,
+ * tapping a side preview or a dot already move it.
  */
 .arrow {
   position: absolute;
   top: 50%;
+  z-index: 2;
   translate: 0 -50%;
   display: none;
   place-items: center;
@@ -76,9 +83,7 @@
   background-color: var(--color-overlay);
   color: var(--color-text);
   cursor: pointer;
-  transition:
-    opacity var(--duration-hover) var(--ease-in-out),
-    background-color var(--duration-hover) var(--ease-in-out);
+  transition: background-color var(--duration-hover) var(--ease-in-out);
 }
 
 .previous {
@@ -87,12 +92,6 @@
 
 .next {
   right: calc((100% - var(--carousel-item-width, 100%)) / 2 + var(--space-sm));
-}
-
-/* First or last item: there's nowhere to go, so the arrow fades away */
-.arrow:disabled {
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* Position: one small dot per item, the current one longer and pink */
@@ -135,7 +134,7 @@
   }
 }
 
-/* Without movement the size still changes, just without the animation */
+/* Without movement the items jump into place; only the fade stays */
 @media (prefers-reduced-motion: reduce) {
   .item {
     transition: opacity var(--duration-slow) var(--ease-in-out);

@@ -1,68 +1,91 @@
-import { Children, useCallback, useEffect, useId, useRef, useState } from 'react'
-import { useMediaQuery } from '../../hooks/useMediaQuery.js'
+import { Children, useRef, useState } from 'react'
 import styles from './Carousel.module.css'
 
+// How far a finger (or mouse) has to drag sideways to count as a swipe, in px
+const SWIPE_THRESHOLD = 40
+
 /*
- * Carousel with the current item centered and the next/previous ones peeking at the
- * sides, smaller and dimmed (a tap on one goes to it). Swipe (CSS scroll snap), use the
- * arrows on top or a dot per item. The parent sets the item width with
- * --carousel-item-width (default: the full width, no peeking).
+ * Looping carousel: the current item in the middle and its neighbors right beside it,
+ * smaller and dimmed. Past the last item comes the first one again (and the other way
+ * round), so the arrows never run out. Move with the arrows, a dot per item, a swipe,
+ * or a tap on a side preview. All items share one grid cell and CSS moves them into
+ * place from their offset to the current one (--offset: -1 left, 0 middle, 1 right).
+ * The parent sets the item width with --carousel-item-width.
  */
 export function Carousel({ label, className = '', children }) {
-  const listId = useId()
-  const listRef = useRef(null)
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const items = Children.toArray(children)
-  const lastIndex = items.length - 1
+  const count = items.length
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const swipeStartRef = useRef(null)
+  const hasSwipedRef = useRef(false)
 
-  // Distance between the starts of two items: one item plus the gap
-  const getStep = useCallback(() => {
-    const list = listRef.current
-    return list.firstElementChild.offsetWidth + parseFloat(getComputedStyle(list).columnGap)
-  }, [])
-
-  // The side padding centers item 0 at scrollLeft 0, so the centered one is scrollLeft / step
-  const updateIndex = useCallback(() => {
-    setCurrentIndex(Math.round(listRef.current.scrollLeft / getStep()))
-  }, [getStep])
-
-  // Keep the index right if the row changes size (screen width, fonts loading)
-  useEffect(() => {
-    const observer = new ResizeObserver(updateIndex)
-    observer.observe(listRef.current)
-    return () => observer.disconnect()
-  }, [updateIndex])
-
+  // Wrap around: one before the first is the last, one after the last is the first
   function goTo(index) {
-    listRef.current.scrollTo({
-      left: index * getStep(),
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    })
+    setCurrentIndex(((index % count) + count) % count)
+  }
+
+  // Shortest way around the loop from the current item: -1, 0, 1 (further ones are hidden)
+  function getOffset(index) {
+    let offset = index - currentIndex
+    if (offset > count / 2) offset -= count
+    if (offset < -count / 2) offset += count
+    return offset
+  }
+
+  function handlePointerDown(event) {
+    swipeStartRef.current = event.clientX
+    hasSwipedRef.current = false
+  }
+
+  function handlePointerUp(event) {
+    if (swipeStartRef.current === null) return
+    const distance = event.clientX - swipeStartRef.current
+    swipeStartRef.current = null
+    if (Math.abs(distance) < SWIPE_THRESHOLD) return
+    hasSwipedRef.current = true
+    goTo(currentIndex + (distance < 0 ? 1 : -1))
+  }
+
+  // A swipe ends with a click: don't let it also play a video or pick a side item
+  function handleClickCapture(event) {
+    if (!hasSwipedRef.current) return
+    hasSwipedRef.current = false
+    event.stopPropagation()
   }
 
   return (
     <div className={`${styles.carousel} ${className}`}>
       <div className={styles.frame}>
-        <ul id={listId} ref={listRef} className={styles.list} aria-label={label} onScroll={updateIndex}>
-          {items.map((child, index) => (
-            <li
-              key={child.key ?? index}
-              className={`${styles.item} ${index === currentIndex ? styles.isCurrent : ''}`}
-              aria-label={`${index + 1} de ${items.length}`}
-              onClick={index === currentIndex ? undefined : () => goTo(index)}
-            >
-              {child}
-            </li>
-          ))}
+        <ul
+          className={styles.stage}
+          aria-label={label}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => (swipeStartRef.current = null)}
+          onClickCapture={handleClickCapture}
+        >
+          {items.map((child, index) => {
+            const offset = getOffset(index)
+            const isCurrent = offset === 0
+            return (
+              <li
+                key={child.key ?? index}
+                className={`${styles.item} ${isCurrent ? styles.isCurrent : ''}`}
+                style={{ '--offset': Math.max(-2, Math.min(2, offset)) }}
+                aria-label={`${index + 1} de ${count}`}
+                aria-hidden={Math.abs(offset) > 1 || undefined}
+                onClick={isCurrent ? undefined : () => goTo(index)}
+              >
+                {child}
+              </li>
+            )
+          })}
         </ul>
 
         <button
           type="button"
           className={`${styles.arrow} ${styles.previous}`}
           onClick={() => goTo(currentIndex - 1)}
-          disabled={currentIndex === 0}
-          aria-controls={listId}
           aria-label="Anterior"
         >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -73,8 +96,6 @@ export function Carousel({ label, className = '', children }) {
           type="button"
           className={`${styles.arrow} ${styles.next}`}
           onClick={() => goTo(currentIndex + 1)}
-          disabled={currentIndex === lastIndex}
-          aria-controls={listId}
           aria-label="Siguiente"
         >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -90,8 +111,7 @@ export function Carousel({ label, className = '', children }) {
             type="button"
             className={styles.dot}
             onClick={() => goTo(index)}
-            aria-controls={listId}
-            aria-label={`Ir al ${index + 1} de ${items.length}`}
+            aria-label={`Ir al ${index + 1} de ${count}`}
             aria-current={index === currentIndex ? 'true' : undefined}
           />
         ))}
