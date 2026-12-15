@@ -38,9 +38,9 @@ const LESSONS = [
 ]
 
 /*
- * Classes page, a single section: academy logo, an announcement that the classes
- * will soon have their own platform, a carousel of 16:9 video previews that look
- * like lessons, and the (not yet available) enrollment button.
+ * Classes page, a single section: academy logo, an announcement that the online classes
+ * are being prepared (they will have their own platform), a carousel of 3:2 video previews
+ * of upcoming topics, and the (not yet available) enrollment button.
  */
 export function AcademySection() {
   return (
@@ -51,10 +51,11 @@ export function AcademySection() {
         </h1>
 
         <div className={styles.announcement}>
-          <p className={styles.kicker}>Muy pronto</p>
-          <p className={styles.lead}>Las clases van a tener su propia plataforma</p>
+          <p className={styles.kicker}>En preparación</p>
+          <p className={styles.lead}>Estoy creando mis clases online</p>
           <p className={styles.text}>
-            Estamos preparando un espacio nuevo para aprender a tu ritmo. Mientras tanto, mirá un adelanto.
+            Muy pronto vas a poder aprender maquillaje y peinado a tu ritmo, en una plataforma propia. Estos
+            son algunos de los temas que se vienen.
           </p>
         </div>
       </div>

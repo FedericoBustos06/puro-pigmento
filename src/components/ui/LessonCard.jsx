@@ -4,11 +4,12 @@ import styles from './LessonCard.module.css'
 /*
  * Lesson preview: a muted video that starts paused, like a thumbnail.
  * With a mouse it plays while the pointer is over the card and rewinds when it leaves.
- * On touch screens and with the keyboard, the round button plays and pauses it.
+ * On touch screens (no hover) a tap on the card plays it and another tap pauses it.
  */
 export function LessonCard({ id, title, duration, level, video, poster }) {
   const [isPlaying, setIsPlaying] = useState(false)
   const videoRef = useRef(null)
+  const pointerTypeRef = useRef('mouse')
 
   useEffect(() => {
     const element = videoRef.current
@@ -20,7 +21,7 @@ export function LessonCard({ id, title, duration, level, video, poster }) {
     }
   }, [isPlaying])
 
-  // Only a real mouse: a finger tap also fires pointer events, and the button handles touch
+  // Only a real mouse: a finger tap also fires pointer events, and taps are handled on click
   function handlePointerEnter(event) {
     if (event.pointerType === 'mouse') setIsPlaying(true)
   }
@@ -31,12 +32,23 @@ export function LessonCard({ id, title, duration, level, video, poster }) {
     videoRef.current.currentTime = 0 // back to the start, so it looks like a preview again
   }
 
+  // Remember what started the click: a mouse click shouldn't toggle (hover already plays it)
+  function handlePointerDown(event) {
+    pointerTypeRef.current = event.pointerType
+  }
+
+  function handleClick() {
+    if (pointerTypeRef.current !== 'mouse') setIsPlaying((playing) => !playing)
+  }
+
   return (
     <article
       className={styles.card}
       aria-labelledby={`lesson-${id}`}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
+      onPointerDown={handlePointerDown}
+      onClick={handleClick}
     >
       <video
         ref={videoRef}
@@ -59,24 +71,6 @@ export function LessonCard({ id, title, duration, level, video, poster }) {
           {duration} · {level}
         </p>
       </div>
-
-      <button
-        type="button"
-        className={styles.playButton}
-        onClick={() => setIsPlaying((playing) => !playing)}
-        aria-label={`${isPlaying ? 'Pausar' : 'Reproducir'} adelanto: ${title}`}
-      >
-        {isPlaying ? (
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
-            <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor" />
-          </svg>
-        )}
-      </button>
     </article>
   )
 }

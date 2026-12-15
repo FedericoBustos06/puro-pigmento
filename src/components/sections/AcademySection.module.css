@@ -34,7 +34,7 @@
   height: auto;
 }
 
-/* "Muy pronto" announcement: small label, serif line and a short explanation */
+/* "En preparación" announcement: small label, serif line and a short explanation */
 .announcement {
   display: grid;
   gap: var(--space-2xs);
@@ -65,14 +65,14 @@
   color: var(--color-text-muted);
 }
 
-/* Lesson cards: almost the full width on phones, 16:9 */
+/* Lesson cards: almost the full width on phones, 3:2 (a bit taller than 16:9) */
 .carousel {
   --carousel-item-width: 85%;
   max-width: var(--container-wide);
 }
 
 .carousel li {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
 }
 
 /*
@@ -132,6 +132,11 @@
 
 /* Desktop: each card is 40% of the width, so two and a bit are in view */
 @media (min-width: 64rem) {
+  .academy {
+    gap: var(--space-lg);
+    padding-bottom: var(--space-lg);
+  }
+
   .logo {
     width: 18rem;
   }
