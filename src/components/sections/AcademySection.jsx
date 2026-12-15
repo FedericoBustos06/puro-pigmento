@@ -1,9 +1,7 @@
 import academyLogo from '../../assets/img/landing/academy-logo.svg'
-import { ROUTES } from '../../constants/routes.js'
-import { ButtonLink } from '../ui/ButtonLink.jsx'
 import styles from './AcademySection.module.css'
 
-// Classes page: academy logo, the online classes pitch and the enrollment button
+// Classes page intro: academy logo and the online classes pitch (the button is after the previews)
 export function AcademySection() {
   return (
     <section className={styles.academy} aria-labelledby="academy-title">
@@ -17,10 +15,6 @@ export function AcademySection() {
           ritmo – técnicas actualizadas.
         </p>
       </div>
-
-      <ButtonLink to={ROUTES.CONTACT} className={styles.cta}>
-        ¡Quiero inscribirme!
-      </ButtonLink>
     </section>
   )
 }
