@@ -13,6 +13,9 @@ import { LessonCard } from '../ui/LessonCard.jsx'
 import { VideoPlayer } from '../ui/VideoPlayer.jsx'
 import styles from './AcademySection.module.css'
 
+// The player only shows the start of each class, then invites to the new platform
+const PREVIEW_SECONDS = 30
+
 /*
  * Previews of upcoming classes. These are vertical 720×1280 reels for now (shown with black
  * bars at the sides); the real classes will be recorded horizontally.
@@ -100,6 +103,14 @@ export function AcademySection() {
           video={openLesson.video}
           poster={openLesson.poster}
           onClose={() => setOpenLesson(null)}
+          maxDuration={PREVIEW_SECONDS}
+          endScreen={
+            <>
+              <p className={styles.endKicker}>Ver más en</p>
+              <img className={styles.endLogo} src={academyLogo} alt="Estudio Puro Pigmento" width="764" height="388" />
+              <p className={styles.endNote}>Muy pronto</p>
+            </>
+          }
         />
       )}
     </section>

@@ -34,8 +34,10 @@ function formatTime(seconds) {
  * (play/pause, progress, time, mute and volume, full screen). It opens when mounted
  * and calls onClose when closed (close button, Escape or a click on the backdrop).
  * showModal() gives us the backdrop, focus trapping and Escape for free.
+ * Optional: maxDuration (seconds) stops it there, as if the video ended at that point,
+ * and endScreen is shown over the video when it ends (with a button to watch it again).
  */
-export function VideoPlayer({ title, video, poster, onClose }) {
+export function VideoPlayer({ title, video, poster, onClose, maxDuration = Infinity, endScreen = null }) {
   const dialogRef = useRef(null)
   const frameRef = useRef(null)
   const videoRef = useRef(null)
@@ -45,6 +47,7 @@ export function VideoPlayer({ title, video, poster, onClose }) {
   const [isMuted, setIsMuted] = useState(false)
   const [volume, setVolume] = useState(1)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [hasEnded, setHasEnded] = useState(false)
 
   // Open as a modal, apply the saved volume and start playing: the click that opened it
   // lets the sound play. No cleanup: closing here would fire onClose (StrictMode runs
@@ -69,12 +72,42 @@ export function VideoPlayer({ title, video, poster, onClose }) {
 
   function togglePlay() {
     const element = videoRef.current
-    if (element.paused) element.play().catch(() => {})
-    else element.pause()
+    if (hasEnded) {
+      replay()
+    } else if (element.paused) {
+      element.play().catch(() => {})
+    } else {
+      element.pause()
+    }
+  }
+
+  function replay() {
+    const element = videoRef.current
+    element.currentTime = 0
+    setHasEnded(false)
+    element.play().catch(() => {})
+  }
+
+  // duration is the shorter of the real length and the limit, so the controls only show that
+  function handleLoadedMetadata(event) {
+    setDuration(Math.min(event.target.duration, maxDuration))
+  }
+
+  // Past the limit (timeupdate fires a few times per second): stop and show the end screen
+  function handleTimeUpdate(event) {
+    const element = event.target
+    if (element.currentTime >= maxDuration) {
+      element.pause()
+      element.currentTime = maxDuration
+      setHasEnded(true)
+    }
+    setCurrentTime(Math.min(element.currentTime, maxDuration))
   }
 
   function handleSeek(event) {
     videoRef.current.currentTime = Number(event.target.value)
+    // Going back from the end screen leaves it, so the video can be played from there
+    if (Number(event.target.value) < duration) setHasEnded(false)
   }
 
   function toggleMute() {
@@ -140,17 +173,30 @@ export function VideoPlayer({ title, video, poster, onClose }) {
             onClick={togglePlay}
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
-            onTimeUpdate={(event) => setCurrentTime(event.target.currentTime)}
-            onLoadedMetadata={(event) => setDuration(event.target.duration)}
+            onTimeUpdate={handleTimeUpdate}
+            onLoadedMetadata={handleLoadedMetadata}
+            onEnded={() => setHasEnded(true)}
             onVolumeChange={handleVolumeChange}
           />
           {/* Big play button while paused; the video stays clickable around it */}
-          {!isPlaying && (
+          {!isPlaying && !hasEnded && (
             <button type="button" className={styles.bigPlay} onClick={togglePlay} aria-label="Reproducir">
               <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
                 <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor" />
               </svg>
             </button>
+          )}
+
+          {hasEnded && (
+            <div className={styles.endScreen}>
+              {endScreen}
+              <button type="button" className={styles.replay} onClick={replay}>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                Volver a ver
+              </button>
+            </div>
           )}
         </div>
 

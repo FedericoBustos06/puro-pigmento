@@ -51,6 +51,30 @@
   color: var(--color-accent-strong);
 }
 
+/* End screen of the video player: "Ver más en" + academy logo + "Muy pronto" */
+.endKicker {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.endLogo {
+  width: min(35%, 16rem); /* small on phones, where the video is short */
+  height: auto;
+}
+
+.endNote {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+}
+
 .lead {
   margin: 0;
   font-family: var(--font-heading);
@@ -131,6 +155,10 @@
 
   .carousel {
     --carousel-item-width: 60%;
+  }
+
+  .endLogo {
+    width: min(50%, 16rem);
   }
 }
 

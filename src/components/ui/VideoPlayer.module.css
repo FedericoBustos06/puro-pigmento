@@ -91,6 +91,36 @@
   transition: background-color var(--duration-hover) var(--ease-in-out);
 }
 
+/* Over the video when it ends: dims it and centers the content and the replay button */
+.endScreen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3xs); /* tight: on phones the video is under 200px tall */
+  padding: var(--space-xs);
+  background-color: var(--color-backdrop);
+  text-align: center;
+  animation: fade-in var(--duration-slow) var(--ease-out);
+}
+
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--touch-target);
+  padding-inline: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--duration-hover) var(--ease-in-out);
+}
+
 .controls {
   display: flex;
   align-items: center;
@@ -199,6 +229,11 @@
 }
 
 @media (min-width: 48rem) {
+  .endScreen {
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+
   .title {
     font-size: var(--font-size-xl);
   }
@@ -219,6 +254,10 @@
 @media (hover: hover) and (pointer: fine) {
   .iconButton:hover {
     color: var(--color-accent);
+  }
+
+  .replay:hover {
+    background-color: var(--color-surface-raised);
   }
 
   .bigPlay:hover {
