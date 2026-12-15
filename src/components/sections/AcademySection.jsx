@@ -1,4 +1,5 @@
 import glamPoster from '../../assets/img/banner/banner.webp'
+import lipsPoster from '../../assets/img/digital-services/content.webp'
 import toolsPoster from '../../assets/img/digital-services/presence.webp'
 import skincarePoster from '../../assets/img/digital-services/visual.webp'
 import academyLogo from '../../assets/img/landing/academy-logo.svg'
@@ -9,7 +10,10 @@ import { Carousel } from '../ui/Carousel.jsx'
 import { LessonCard } from '../ui/LessonCard.jsx'
 import styles from './AcademySection.module.css'
 
-// Placeholder lessons: swap videos, titles and details for the real classes when they're ready
+/*
+ * Placeholder lessons: swap videos, titles and details for the real classes when they're ready.
+ * There are only three videos for now, so the fourth reuses one with its own poster.
+ */
 const LESSONS = [
   {
     id: 'skincare',
@@ -26,6 +30,14 @@ const LESSONS = [
     level: 'Inicial',
     video: toolsVideo,
     poster: toolsPoster,
+  },
+  {
+    id: 'lips',
+    title: 'Delineado y labios',
+    duration: '20 min',
+    level: 'Intermedio',
+    video: skincareVideo,
+    poster: lipsPoster,
   },
   {
     id: 'glam',

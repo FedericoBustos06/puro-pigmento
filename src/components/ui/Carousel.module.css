@@ -26,17 +26,16 @@
 
 /*
  * --offset (from the component) says where each item goes: -1 left, 0 middle, 1 right.
- * Side previews are --side-scale of the size; moved by --side-shift of an item's width,
- * their inner edge tucks just behind the middle one, like a carousel.
- * (shift = 0.5 + scale / 2 would make the edges touch exactly.)
+ * Side previews are --side-scale of the size. Each one moves half an item (to the middle
+ * one's edge) plus half of its own scaled width, plus --side-gap of space between them.
  */
 .item {
   --side-scale: 0.6;
-  --side-shift: 76%;
+  --side-gap: var(--space-xs); /* tight on phones, so more of the previews shows */
 
   grid-area: 1 / 1;
   z-index: 0;
-  translate: calc(var(--offset) * var(--side-shift)) 0;
+  translate: calc(var(--offset) * (50% + var(--side-scale) * 50% + var(--side-gap))) 0;
   scale: var(--side-scale);
   opacity: 0.5;
   cursor: pointer;
@@ -58,8 +57,12 @@
   cursor: auto;
 }
 
-/* Items further than one step away (only with 4 or more) wait hidden behind */
+/*
+ * Items further than one step away (with 4 or more) wait hidden behind the middle one,
+ * so they come out from behind it and go back there, instead of crossing the carousel.
+ */
 .item[aria-hidden='true'] {
+  translate: 0 0;
   opacity: 0;
   pointer-events: none;
 }
@@ -129,6 +132,10 @@
 }
 
 @media (min-width: 48rem) {
+  .item {
+    --side-gap: var(--space-md);
+  }
+
   .arrow {
     display: grid;
   }
