@@ -13,8 +13,9 @@ const SWIPE_THRESHOLD = 40
  * The parent sets the item width with --carousel-item-width.
  * By default it keeps its own position; pass index and onIndexChange to control it from
  * the parent (e.g. to keep it in step with something else showing the same items).
+ * dotIcons (optional): one single-color SVG URL per item, drawn instead of its dot.
  */
-export function Carousel({ label, className = '', index, onIndexChange, children }) {
+export function Carousel({ label, className = '', index, onIndexChange, dotIcons, children }) {
   const items = Children.toArray(children)
   const count = items.length
   const [ownIndex, setOwnIndex] = useState(0)
@@ -115,7 +116,9 @@ export function Carousel({ label, className = '', index, onIndexChange, children
           <button
             key={child.key ?? index}
             type="button"
-            className={styles.dot}
+            className={`${styles.dot} ${dotIcons ? styles.iconDot : ''}`}
+            // Quoted: Vite inlines small SVGs as data: URLs
+            style={dotIcons ? { '--mask-image': `url("${dotIcons[index]}")` } : undefined}
             onClick={() => goTo(index)}
             aria-label={`Ir al ${index + 1} de ${count}`}
             aria-current={index === currentIndex ? 'true' : undefined}

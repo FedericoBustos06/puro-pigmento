@@ -2,7 +2,9 @@ import { useState } from 'react'
 import bodyPaintingPoster from '../../assets/img/classes/body-painting.webp'
 import easyHairstylePoster from '../../assets/img/classes/easy-hairstyle.webp'
 import frecklesPoster from '../../assets/img/classes/freckles.webp'
+import hairIcon from '../../assets/img/classes/hair.svg'
 import hairWavesPoster from '../../assets/img/classes/hair-waves.webp'
+import makeupIcon from '../../assets/img/classes/makeup.svg'
 import academyLogo from '../../assets/img/landing/academy-logo.svg'
 import bodyPaintingVideo from '../../assets/video/classes/body-painting.mp4'
 import easyHairstyleVideo from '../../assets/video/classes/easy-hairstyle.mp4'
@@ -20,6 +22,12 @@ const PREVIEW_SECONDS = 30
 const CATEGORY_LABELS = {
   makeup: 'Maquillaje',
   hair: 'Peinado',
+}
+
+// The carousel shows each lesson's category icon instead of a plain dot
+const CATEGORY_ICONS = {
+  makeup: makeupIcon,
+  hair: hairIcon,
 }
 
 /*
@@ -106,6 +114,7 @@ export function AcademySection() {
         className={styles.carousel}
         index={currentIndex}
         onIndexChange={setCurrentIndex}
+        dotIcons={LESSONS.map((lesson) => CATEGORY_ICONS[lesson.category])}
       >
         {LESSONS.map(({ id, category, ...lesson }, index) => (
           <LessonCard
