@@ -32,7 +32,7 @@ const LESSONS = [
   },
   {
     id: 'freckles',
-    title: 'Pecas naturales',
+    title: 'Recrear pecas',
     duration: '15 min',
     level: 'Inicial',
     video: frecklesVideo,
