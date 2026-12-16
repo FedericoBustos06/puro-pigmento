@@ -1,0 +1,99 @@
+/* The moving strip and, at its right, the pause/play button */
+.marquee {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  width: 100%;
+}
+
+/* Both ends fade out, so logos melt in and out instead of being cut */
+.track {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+}
+
+/*
+ * Each copy ends with the same space that separates its logos (padding-right = gap),
+ * so moving one copy by 100% of its own width lines the next one up perfectly.
+ */
+.list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-xl);
+  padding-right: var(--space-xl);
+  list-style: none;
+  animation: scroll-logos var(--duration-marquee) linear infinite;
+}
+
+.isPaused .list {
+  animation-play-state: paused;
+}
+
+.item {
+  flex-shrink: 0;
+}
+
+/*
+ * The logo files are dark drawings on a light gray box. Inverted (and with a little
+ * extra contrast) they become light drawings on black, and `screen` blending makes
+ * that black disappear into the dark page.
+ */
+.logo {
+  width: 6rem;
+  filter: invert(1) contrast(1.3);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.toggle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  transition: color var(--duration-hover) var(--ease-in-out);
+}
+
+/* Reduced motion: every logo still and visible, wrapping onto more lines if needed */
+.isStatic .list {
+  flex-wrap: wrap;
+  flex-shrink: 1;
+  justify-content: center;
+  width: 100%;
+  padding-right: 0;
+  animation: none;
+}
+
+@media (min-width: 48rem) {
+  .logo {
+    width: 8rem;
+  }
+
+  .list {
+    gap: var(--space-2xl);
+    padding-right: var(--space-2xl);
+  }
+
+  .isStatic .list {
+    padding-right: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover {
+    color: var(--color-accent);
+  }
+}
+
+@keyframes scroll-logos {
+  to {
+    transform: translateX(-100%);
+  }
+}
