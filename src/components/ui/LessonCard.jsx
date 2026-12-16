@@ -5,8 +5,10 @@ import styles from './LessonCard.module.css'
  * Lesson preview: a muted video that starts paused, like a thumbnail.
  * With a mouse it plays while the pointer is over the card and resets when it leaves.
  * A click or tap (or Enter on the keyboard) calls onOpen, which opens the full player.
+ * Optional tag (e.g. "Maquillaje") in the top corner; tagVariant picks its look
+ * ("makeup" pink, "hair" light), so categories differ by color too, not only by text.
  */
-export function LessonCard({ id, title, duration, level, video, poster, onOpen }) {
+export function LessonCard({ id, title, duration, level, video, poster, tag, tagVariant, onOpen }) {
   const [isPlaying, setIsPlaying] = useState(false)
   const videoRef = useRef(null)
 
@@ -59,6 +61,8 @@ export function LessonCard({ id, title, duration, level, video, poster, onOpen }
         aria-hidden="true"
       />
       <div className={styles.overlay} aria-hidden="true" />
+
+      {tag && <p className={`${styles.tag} ${styles[tagVariant] ?? ''}`}>{tag}</p>}
 
       <div className={styles.info}>
         <h2 id={`lesson-${id}`} className={styles.title}>

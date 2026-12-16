@@ -35,6 +35,33 @@
   transition: opacity var(--duration-slow) var(--ease-in-out);
 }
 
+/* Category tag in the top left corner; fades with the text while the preview plays */
+.tag {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  margin: 0;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-overlay);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  transition: opacity var(--duration-slow) var(--ease-in-out);
+}
+
+.makeup {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.hair {
+  background-color: var(--color-inverse-background);
+  color: var(--color-inverse-text);
+}
+
 .info {
   display: grid;
   gap: var(--space-3xs);
@@ -43,6 +70,7 @@
 
 /* While the video plays (mouse over it, or tapped), text and dimming fade out */
 .isPlaying .info,
+.isPlaying .tag,
 .isPlaying .overlay {
   opacity: 0;
 }

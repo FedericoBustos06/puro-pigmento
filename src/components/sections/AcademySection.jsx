@@ -16,6 +16,12 @@ import styles from './AcademySection.module.css'
 // The player only shows the start of each class, then invites to the new platform
 const PREVIEW_SECONDS = 30
 
+// What each class teaches; the card and the player show it as a tag
+const CATEGORY_LABELS = {
+  makeup: 'Maquillaje',
+  hair: 'Peinado',
+}
+
 /*
  * Previews of upcoming classes. These are vertical 720×1280 reels for now (shown with black
  * bars at the sides); the real classes will be recorded horizontally.
@@ -25,6 +31,7 @@ const LESSONS = [
   {
     id: 'hair-waves',
     title: 'Ondas con buclera',
+    category: 'hair',
     duration: '20 min',
     level: 'Inicial',
     video: hairWavesVideo,
@@ -33,6 +40,7 @@ const LESSONS = [
   {
     id: 'freckles',
     title: 'Recrear pecas',
+    category: 'makeup',
     duration: '15 min',
     level: 'Inicial',
     video: frecklesVideo,
@@ -41,6 +49,7 @@ const LESSONS = [
   {
     id: 'easy-hairstyle',
     title: 'Peinado fácil con trenzas',
+    category: 'hair',
     duration: '25 min',
     level: 'Intermedio',
     video: easyHairstyleVideo,
@@ -49,6 +58,7 @@ const LESSONS = [
   {
     id: 'body-painting',
     title: 'Maquillaje artístico',
+    category: 'makeup',
     duration: '35 min',
     level: 'Avanzado',
     video: bodyPaintingVideo,
@@ -97,11 +107,13 @@ export function AcademySection() {
         index={currentIndex}
         onIndexChange={setCurrentIndex}
       >
-        {LESSONS.map(({ id, ...lesson }, index) => (
+        {LESSONS.map(({ id, category, ...lesson }, index) => (
           <LessonCard
             key={id}
             id={id}
             {...lesson}
+            tag={CATEGORY_LABELS[category]}
+            tagVariant={category}
             onOpen={() => {
               setCurrentIndex(index)
               setIsPlayerOpen(true)
@@ -127,7 +139,7 @@ export function AcademySection() {
           onClose={() => setIsPlayerOpen(false)}
           onPrevious={() => changeLesson(-1)}
           onNext={() => changeLesson(1)}
-          counter={`${currentIndex + 1} de ${LESSONS.length}`}
+          counter={`${CATEGORY_LABELS[currentLesson.category]} · ${currentIndex + 1} de ${LESSONS.length}`}
           maxDuration={PREVIEW_SECONDS}
           endScreen={
             <>
