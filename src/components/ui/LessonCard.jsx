@@ -57,6 +57,8 @@ export function LessonCard({ id, title, duration, level, video, poster, tag, tag
         muted
         loop
         playsInline
+        disableRemotePlayback
+        x-webkit-airplay="deny"
         preload="none"
         aria-hidden="true"
       />

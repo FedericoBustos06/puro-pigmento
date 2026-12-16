@@ -243,6 +243,9 @@ export function VideoPlayer({
             src={video}
             poster={poster}
             playsInline
+            // No "cast to TV" button over the video (Chrome on Android, AirPlay on iPhone)
+            disableRemotePlayback
+            x-webkit-airplay="deny"
             onClick={handleVideoClick}
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}

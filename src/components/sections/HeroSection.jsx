@@ -36,6 +36,8 @@ export function HeroSection() {
         muted
         loop
         playsInline
+        disableRemotePlayback
+        x-webkit-airplay="deny"
         preload={isPlaying ? 'auto' : 'none'}
         aria-hidden="true"
       />
