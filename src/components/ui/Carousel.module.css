@@ -144,31 +144,19 @@
 }
 
 /*
- * Icon instead of a dot: the SVG is a mask filled with the background color, so it takes
- * the same colors as the dots. The others are dimmed; the current one is bigger and pink.
+ * With icons: the others stay plain dots and the current one shows its item's icon
+ * instead of the long bar. The SVG is a mask filled with the background color, so it's
+ * pink like the bar was.
  */
 .iconDot {
   height: var(--touch-target);
 }
 
-.iconDot::before,
-.iconDot[aria-current='true']::before {
-  width: var(--space-sm);
-  height: var(--space-sm);
-  border-radius: 0;
-  mask: var(--mask-image) center / contain no-repeat;
-  opacity: 0.5;
-  transition:
-    width var(--duration-base) var(--ease-out),
-    height var(--duration-base) var(--ease-out),
-    opacity var(--duration-hover) var(--ease-in-out),
-    background-color var(--duration-hover) var(--ease-in-out);
-}
-
 .iconDot[aria-current='true']::before {
   width: var(--space-md);
   height: var(--space-md);
-  opacity: 1;
+  border-radius: 0;
+  mask: var(--mask-image) center / contain no-repeat;
 }
 
 @media (min-width: 48rem) {
@@ -206,9 +194,5 @@
 
   .dot:hover::before {
     background-color: var(--color-text);
-  }
-
-  .iconDot:hover::before {
-    opacity: 1;
   }
 }
