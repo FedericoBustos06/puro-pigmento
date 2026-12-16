@@ -106,6 +106,7 @@
   --color-inverse-accent: var(--color-pink-700); /* 6.1 */
   --color-light-page: var(--color-white);       /* whole light pages (services); the inverse text colors work on it too */
   --color-inverse-text-muted: var(--color-pink-900); /* 9.2, body text on light blocks */
+  --color-inverse-border: var(--color-pink-200);    /* lines and inactive dots on light blocks (decorative, not text) */
   --color-inverse-highlight: var(--color-pink-500);  /* 4.1: large titles only (24px+), e.g. services page title */
 
   /* Details */
@@ -149,10 +150,6 @@
 
   /* Home "Generación de contenido": big italic word that must fit in half the screen on desktop */
   --font-size-digital-title: clamp(3rem, 1.6rem + 6vw, 7.5rem); /* 48-120px */
-
-  /* Services page: "Maquillaje" / "Peinado" over the empty corner of their photo collage.
-   * Measured against the card's width (container query units), so the word always fits that corner */
-  --font-size-service-title: clamp(2.25rem, 11cqi, 4.5rem); /* 36-72px */
 
   --line-height-tight: 1.1;
   --line-height-snug: 1.3;
