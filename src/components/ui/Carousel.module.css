@@ -1,3 +1,10 @@
+/*
+ * Layout knobs a parent can set on the carousel (all optional):
+ * --carousel-item-width, --carousel-side-scale (size of the side previews),
+ * --carousel-side-gap (space before them) and --carousel-edge-fade (faded edge width).
+ * E.g. side scale 1 with the gap as wide as the space left beside the item puts the
+ * neighbors just off screen: one item at a time, sliding in from the side.
+ */
 .carousel {
   display: grid;
   gap: var(--space-sm);
@@ -8,7 +15,7 @@
  * both ends, so a preview that doesn't fit melts away instead of ending in a hard cut.
  */
 .frame {
-  --edge-fade: var(--space-xl);
+  --edge-fade: var(--carousel-edge-fade, var(--space-xl));
 
   position: relative;
   overflow: hidden;
@@ -42,8 +49,8 @@
  * one's edge) plus half of its own scaled width, plus --side-gap of space between them.
  */
 .item {
-  --side-scale: 0.6;
-  --side-gap: var(--space-xs); /* tight on phones, so more of the previews shows */
+  --side-scale: var(--carousel-side-scale, 0.6);
+  --side-gap: var(--carousel-side-gap, var(--space-xs)); /* tight on phones: more preview shows */
 
   grid-area: 1 / 1;
   z-index: 0;
@@ -161,7 +168,7 @@
 
 @media (min-width: 48rem) {
   .item {
-    --side-gap: var(--space-md);
+    --side-gap: var(--carousel-side-gap, var(--space-md));
   }
 
   .arrow {
@@ -172,7 +179,7 @@
 /* Desktop: the previews usually fit whole, so only a thin fade at the very edge */
 @media (min-width: 64rem) {
   .frame {
-    --edge-fade: var(--space-sm);
+    --edge-fade: var(--carousel-edge-fade, var(--space-sm));
   }
 }
 

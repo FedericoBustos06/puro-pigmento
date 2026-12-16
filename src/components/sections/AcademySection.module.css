@@ -90,11 +90,17 @@
 }
 
 /*
- * The current lesson in the middle, the others smaller right beside it (looping). 3:2,
- * a bit taller than 16:9. The item width grows with the screen, up to 38rem.
+ * Phones: one lesson at a time, as wide as the page text. The others wait just off
+ * screen (full size, one gutter away) and slide in on swipe; no faded edges needed.
+ * From tablet: the current lesson in the middle, the others smaller beside it (looping).
+ * 3:2, a bit taller than 16:9. The item width grows with the screen, up to 38rem.
  */
 .carousel {
-  --carousel-item-width: 72%;
+  --carousel-item-width: calc(100% - 2 * var(--page-gutter));
+  --carousel-side-scale: 1;
+  --carousel-side-gap: var(--page-gutter);
+  --carousel-edge-fade: 0px;
+
   width: 100%;
   max-width: var(--container-wide);
 }
@@ -153,8 +159,12 @@
     font-size: var(--font-size-sm);
   }
 
+  /* initial: back to the carousel's own side previews, gap and fade */
   .carousel {
     --carousel-item-width: 60%;
+    --carousel-side-scale: initial;
+    --carousel-side-gap: initial;
+    --carousel-edge-fade: initial;
   }
 
   .endLogo {
