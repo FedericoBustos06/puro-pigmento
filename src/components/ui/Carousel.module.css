@@ -1,0 +1,205 @@
+/*
+ * Layout knobs a parent can set on the carousel (all optional):
+ * --carousel-item-width, --carousel-side-scale (size of the side previews),
+ * --carousel-side-gap (space before them) and --carousel-edge-fade (faded edge width).
+ * E.g. side scale 1 with the gap as wide as the space left beside the item puts the
+ * neighbors just off screen: one item at a time, sliding in from the side.
+ */
+.carousel {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/*
+ * Full width, clipping the side previews where they leave the screen. The mask fades
+ * both ends, so a preview that doesn't fit melts away instead of ending in a hard cut.
+ */
+.frame {
+  --edge-fade: var(--carousel-edge-fade, var(--space-xl));
+
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--edge-fade),
+    #000 calc(100% - var(--edge-fade)),
+    transparent
+  );
+}
+
+/*
+ * One centered column as wide as an item; every item sits in that same cell.
+ * touch-action: the browser keeps vertical scrolling, sideways drags are our swipe.
+ */
+.stage {
+  display: grid;
+  grid-template-columns: var(--carousel-item-width, 100%);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/*
+ * --offset (from the component) says where each item goes: -1 left, 0 middle, 1 right.
+ * Side previews are --side-scale of the size. Each one moves half an item (to the middle
+ * one's edge) plus half of its own scaled width, plus --side-gap of space between them.
+ */
+.item {
+  --side-scale: var(--carousel-side-scale, 0.6);
+  --side-gap: var(--carousel-side-gap, var(--space-xs)); /* tight on phones: more preview shows */
+
+  grid-area: 1 / 1;
+  z-index: 0;
+  translate: calc(var(--offset) * (50% + var(--side-scale) * 50% + var(--side-gap))) 0;
+  scale: var(--side-scale);
+  opacity: 0.5;
+  cursor: pointer;
+  transition:
+    translate var(--duration-slow) var(--ease-out),
+    scale var(--duration-slow) var(--ease-out),
+    opacity var(--duration-slow) var(--ease-in-out);
+}
+
+/* Side previews only take the tap that brings them to the middle: no hover play inside */
+.item:not(.isCurrent) > * {
+  pointer-events: none;
+}
+
+.isCurrent {
+  z-index: 1;
+  scale: 1;
+  opacity: 1;
+  cursor: auto;
+}
+
+/*
+ * Items further than one step away (with 4 or more) wait hidden behind the middle one,
+ * so they come out from behind it and go back there, instead of crossing the carousel.
+ */
+.item[aria-hidden='true'] {
+  translate: 0 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * Round arrows just inside the current item's edges.
+ * Hidden on phones, where the item is small (they'd cover its title) and swiping,
+ * tapping a side preview or a dot already move it.
+ */
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  translate: 0 -50%;
+  display: none;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-overlay);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--duration-hover) var(--ease-in-out);
+}
+
+.previous {
+  left: calc((100% - var(--carousel-item-width, 100%)) / 2 + var(--space-sm));
+}
+
+.next {
+  right: calc((100% - var(--carousel-item-width, 100%)) / 2 + var(--space-sm));
+}
+
+/* Position: one small dot per item, the current one longer and pink */
+.dots {
+  display: flex;
+  justify-content: center;
+}
+
+/* The visible dot is small, but the button around it is a full touch target */
+.dot {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--space-lg);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: '';
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text-subtle);
+  transition:
+    width var(--duration-base) var(--ease-out),
+    background-color var(--duration-hover) var(--ease-in-out);
+}
+
+.dot[aria-current='true']::before {
+  width: var(--space-lg);
+  background-color: var(--color-accent);
+}
+
+/*
+ * With icons: the others stay plain dots and the current one shows its item's icon
+ * instead of the long bar. The SVG is a mask filled with the background color, so it's
+ * pink like the bar was.
+ */
+.iconDot {
+  height: var(--touch-target);
+}
+
+.iconDot[aria-current='true']::before {
+  width: var(--space-md);
+  height: var(--space-md);
+  border-radius: 0;
+  mask: var(--mask-image) center / contain no-repeat;
+}
+
+@media (min-width: 48rem) {
+  .item {
+    --side-gap: var(--carousel-side-gap, var(--space-md));
+  }
+
+  .arrow {
+    display: grid;
+  }
+}
+
+/* Desktop: the previews usually fit whole, so only a thin fade at the very edge */
+@media (min-width: 64rem) {
+  .frame {
+    --edge-fade: var(--carousel-edge-fade, var(--space-sm));
+  }
+}
+
+/* Without movement the items jump into place; only the fade stays */
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: opacity var(--duration-slow) var(--ease-in-out);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:not(.isCurrent):hover {
+    opacity: 0.7;
+  }
+
+  .arrow:hover {
+    background-color: var(--color-primary);
+  }
+
+  .dot:hover::before {
+    background-color: var(--color-text);
+  }
+}

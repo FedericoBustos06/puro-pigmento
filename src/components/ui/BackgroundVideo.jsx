@@ -41,6 +41,8 @@ export function BackgroundVideo({ src, poster, label, className = '' }) {
         muted
         loop
         playsInline
+        disableRemotePlayback
+        x-webkit-airplay="deny"
         preload="none"
         aria-hidden="true"
       />

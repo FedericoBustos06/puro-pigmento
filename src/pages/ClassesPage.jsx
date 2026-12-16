@@ -1,5 +1,11 @@
-import { PagePlaceholder } from '../components/ui/PagePlaceholder.jsx'
+import { AcademySection } from '../components/sections/AcademySection.jsx'
+import { getPageTitle } from '../constants/site.js'
 
 export default function ClassesPage() {
-  return <PagePlaceholder title="Clases" />
+  return (
+    <>
+      <title>{getPageTitle('Clases')}</title>
+      <AcademySection />
+    </>
+  )
 }

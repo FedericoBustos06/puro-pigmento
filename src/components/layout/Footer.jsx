@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { Link } from 'react-router'
+import { useHeightVariable } from '../../hooks/useHeightVariable.js'
 import logo from '../../assets/img/header/logo.svg'
 import { CONTACT_LINK, NAV_LINKS } from '../../constants/navigation.js'
 import { ROUTES } from '../../constants/routes.js'
@@ -14,8 +16,12 @@ const FOOTER_LINKS = [...FOOTER_ORDER.map((route) => NAV_LINKS.find(({ to }) => 
 const CURRENT_YEAR = new Date().getFullYear()
 
 export function Footer() {
+  const footerRef = useRef(null)
+  // Pages can use `--footer-height` to make their last section fill the screen together with the footer
+  useHeightVariable(footerRef, '--footer-height')
+
   return (
-    <footer className={styles.footer}>
+    <footer ref={footerRef} className={styles.footer}>
       {/*
        * Phone: one centered column (logo, links, social media, copyright).
        * Desktop: three columns in a row (logo | links | social media), copyright below.

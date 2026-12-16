@@ -106,7 +106,7 @@ src/
 ├── components/   layout/ (RootLayout, Header, Footer), sections/, ui/ (reusable pieces)
 ├── constants/    routes.js (ROUTES), navigation.js (NAV_LINKS, CONTACT_LINK), portfolio.js (PORTFOLIO_CATEGORIES), site.js (SITE_NAME, getPageTitle), social.js (SOCIAL_LINKS)
 ├── pages/        one per route, lazy-loaded in App.jsx
-├── hooks/        useScrollToTop, useIsScrolled, useMediaQuery
+├── hooks/        useScrollToTop, useIsScrolled, useMediaQuery, useHeightVariable (the Footer uses it to set `--footer-height`)
 ├── services/     external APIs (EmailJS)
 ├── styles/       global CSS only: fonts.css, tokens.css, base.css
 ├── App.jsx       routes

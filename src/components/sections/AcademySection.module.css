@@ -1,0 +1,193 @@
+/*
+ * At least one screen tall; the fixed header sits on top of it, so the top padding
+ * leaves its space. Logo and announcement, the lesson carousel and the button are
+ * centered vertically as one group.
+ */
+.academy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  min-height: 100dvh;
+  padding-block: calc(var(--header-height) + var(--space-lg)) var(--space-xl);
+  background-color: var(--color-surface);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: var(--container-max);
+  padding-inline: var(--page-gutter);
+}
+
+.logo {
+  width: min(65%, 15rem);
+  margin: 0;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+}
+
+/* "En preparación" announcement: small label, serif line and a short explanation */
+.announcement {
+  display: grid;
+  gap: var(--space-2xs);
+  max-width: 30rem;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+}
+
+/* End screen of the video player: "Ver más en" + academy logo + "Muy pronto" */
+.endKicker {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.endLogo {
+  width: min(35%, 16rem); /* small on phones, where the video is short */
+  height: auto;
+}
+
+.endNote {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+}
+
+.lead {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-style: italic;
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/*
+ * Phones: one lesson at a time, as wide as the page text. The others wait just off
+ * screen (full size, one gutter away) and slide in on swipe; no faded edges needed.
+ * From tablet: the current lesson in the middle, the others smaller beside it (looping).
+ * 3:2, a bit taller than 16:9. The item width grows with the screen, up to 38rem.
+ */
+.carousel {
+  --carousel-item-width: calc(100% - 2 * var(--page-gutter));
+  --carousel-side-scale: 1;
+  --carousel-side-gap: var(--page-gutter);
+  --carousel-edge-fade: 0px;
+
+  width: 100%;
+  max-width: var(--container-wide);
+}
+
+.carousel li {
+  aspect-ratio: 3 / 2;
+}
+
+/*
+ * "Próximamente": a soft, flat pill with a clock, no border and no hover, so it reads
+ * as information rather than an action. It's a disabled <button>, so screen readers
+ * announce it as unavailable too.
+ */
+.soon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--touch-target);
+  padding-inline: var(--space-md);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  cursor: not-allowed;
+}
+
+.soonIcon {
+  flex-shrink: 0;
+}
+
+/* Tablet: logo and announcement side by side, split by a thin line */
+@media (min-width: 48rem) {
+  .intro {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-xl);
+  }
+
+  .logo {
+    width: 15rem;
+    flex-shrink: 0;
+  }
+
+  .announcement {
+    padding-left: var(--space-xl);
+    border-left: 1px solid var(--color-border);
+    text-align: start;
+  }
+
+  .soon {
+    font-size: var(--font-size-sm);
+  }
+
+  /* initial: back to the carousel's own side previews, gap and fade */
+  .carousel {
+    --carousel-item-width: 60%;
+    --carousel-side-scale: initial;
+    --carousel-side-gap: initial;
+    --carousel-edge-fade: initial;
+  }
+
+  .endLogo {
+    width: min(50%, 16rem);
+  }
+}
+
+/* Desktop: a bigger logo and lead, slightly tighter spacing so it fits in one screen */
+@media (min-width: 64rem) {
+  .academy {
+    gap: var(--space-lg);
+    padding-bottom: var(--space-lg);
+  }
+
+  .logo {
+    width: 18rem;
+  }
+
+  .lead {
+    font-size: var(--font-size-3xl);
+  }
+
+  .carousel {
+    --carousel-item-width: min(44%, 38rem);
+  }
+}

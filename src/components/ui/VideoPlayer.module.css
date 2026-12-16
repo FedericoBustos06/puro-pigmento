@@ -1,0 +1,317 @@
+/*
+ * Modal player. As wide as the screen allows (up to 64rem), but never so wide that
+ * the 16:9 video plus title and controls stops fitting in the screen height.
+ */
+.player {
+  width: min(100% - 2 * var(--page-gutter), 64rem, (100dvh - 10rem) * 16 / 9);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  overflow: visible;
+}
+
+.player[open] {
+  animation: fade-in var(--duration-slow) var(--ease-out);
+}
+
+.player::backdrop {
+  background-color: var(--color-backdrop);
+}
+
+/* Don't let the page scroll behind the open player */
+:global(html):has(.player[open]) {
+  overflow: hidden;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+/* "2 de 4" next to the title */
+.counter {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+/* Video and controls: the part that goes full screen */
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-background);
+}
+
+/* 16:9 black screen; a vertical video gets black bars at the sides (contain) */
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  touch-action: pan-y; /* sideways finger drags are our swipe, not a browser gesture */
+}
+
+/* Round arrows on the left and right edges of the video, vertically centered */
+.navArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-overlay);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--duration-hover) var(--ease-in-out);
+}
+
+.navPrevious {
+  left: var(--space-2xs);
+}
+
+.navNext {
+  right: var(--space-2xs);
+}
+
+/*
+ * Absolute, so a tall video can't stretch the 16:9 box (an aspect-ratio box grows to fit
+ * its content otherwise; that broke the frame in full screen)
+ */
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: var(--color-background);
+  cursor: pointer;
+}
+
+.bigPlay {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--touch-target) * 1.5);
+  height: calc(var(--touch-target) * 1.5);
+  padding-left: var(--space-3xs); /* the triangle looks centered a bit to the right */
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  cursor: pointer;
+  transition: background-color var(--duration-hover) var(--ease-in-out);
+}
+
+/* Over the video when it ends: dims it and centers the content and the replay button */
+.endScreen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3xs); /* tight: on phones the video is under 200px tall */
+  padding: var(--space-xs);
+  background-color: var(--color-backdrop);
+  text-align: center;
+  animation: fade-in var(--duration-slow) var(--ease-out);
+}
+
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--touch-target);
+  padding-inline: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--duration-hover) var(--ease-in-out);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-3xs) var(--space-xs);
+  background-color: var(--color-surface-raised);
+}
+
+.iconButton {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: color var(--duration-hover) var(--ease-in-out);
+}
+
+/*
+ * Range sliders: a thin track filled with pink up to --fill (set from the component)
+ * and a round thumb. Each browser needs its own pseudo-elements for the thumb.
+ */
+.range {
+  height: var(--touch-target);
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: var(--space-3xs);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--color-accent) var(--fill, 0%),
+    var(--color-border) var(--fill, 0%)
+  );
+}
+
+.range::-moz-range-track {
+  height: var(--space-3xs);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--color-accent) var(--fill, 0%),
+    var(--color-border) var(--fill, 0%)
+  );
+}
+
+.range::-webkit-slider-thumb {
+  width: var(--space-sm);
+  height: var(--space-sm);
+  margin-top: calc((var(--space-3xs) - var(--space-sm)) / 2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text);
+  appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: var(--space-sm);
+  height: var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text);
+}
+
+.progress {
+  flex: 1;
+  min-width: 0;
+}
+
+.time {
+  flex-shrink: 0;
+  padding-inline: var(--space-3xs);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums; /* digits of equal width: the time doesn't jiggle */
+  color: var(--color-text-muted);
+}
+
+.volume {
+  display: none;
+  width: 5rem;
+}
+
+/*
+ * Full screen: the same 16:9 picture, as big as fits above the controls, centered on
+ * black (so it looks like the player, only bigger); the controls stay at the bottom.
+ */
+.frame:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+}
+
+.frame:fullscreen .screen {
+  width: min(100%, (100dvh - var(--touch-target) - 2 * var(--space-3xs)) * 16 / 9);
+  margin: auto;
+}
+
+@media (min-width: 48rem) {
+  .navPrevious {
+    left: var(--space-sm);
+  }
+
+  .navNext {
+    right: var(--space-sm);
+  }
+
+  .endScreen {
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+
+  .title {
+    font-size: var(--font-size-xl);
+  }
+
+  .controls {
+    gap: var(--space-2xs);
+  }
+
+  .time {
+    font-size: var(--font-size-sm);
+  }
+
+  .volume {
+    display: block;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .iconButton:hover {
+    color: var(--color-accent);
+  }
+
+  .navArrow:hover {
+    background-color: var(--color-primary);
+  }
+
+  .replay:hover {
+    background-color: var(--color-surface-raised);
+  }
+
+  .bigPlay:hover {
+    background-color: var(--color-primary-hover);
+  }
+}

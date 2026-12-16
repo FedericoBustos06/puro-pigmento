@@ -1,7 +1,12 @@
+/*
+ * Main fills the screen minus the footer (`--footer-height` is set by the Footer), so
+ * the footer sits right at the bottom on short pages. A page's section can use
+ * `flex: 1` to stretch over all that space.
+ */
 .main {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--footer-height, 0px));
 }
 
 /* Focus arrives here from the skip link; no outline needed on the whole page */
