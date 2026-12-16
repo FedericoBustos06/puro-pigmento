@@ -1,0 +1,232 @@
+/*
+ * Sits on the white services page (see ServicesPage.module.css).
+ * The fixed header sits on top of the page, so the top padding leaves its space.
+ */
+.services {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: calc(var(--header-height) + var(--space-xl)) var(--page-gutter) var(--section-spacing);
+}
+
+/* ---------- Page title: "sociales & moda" over a big pink "serv1c1os" ---------- */
+
+.pageTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1;
+}
+
+.pageKicker {
+  font-size: var(--font-size-3xl);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-text);
+}
+
+/* Pulled up so both lines read as one block, like the previous site */
+.pageTitleMain {
+  margin-top: -0.15em;
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-highlight);
+}
+
+/* ---------- Tabs: a pill with the selected tab filled in pink ---------- */
+
+.tabList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  max-width: 22rem;
+  padding: var(--space-3xs);
+  border: 1px solid var(--color-inverse-border);
+  border-radius: var(--radius-pill);
+}
+
+.tab {
+  min-height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  color: var(--color-inverse-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  transition:
+    color var(--duration-hover) var(--ease-in-out),
+    background-color var(--duration-hover) var(--ease-in-out);
+}
+
+.tab[aria-selected='true'] {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ---------- Panel: photo above the accordion (side by side on desktop) ---------- */
+
+.panel {
+  display: grid;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: var(--container-max);
+}
+
+.panel[hidden] {
+  display: none; /* `display: grid` above would otherwise override the hidden attribute */
+}
+
+/* Every photo in the same cell, so they can fade into each other */
+.photos {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-inverse-background); /* while a photo loads */
+}
+
+.photo {
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-in-out);
+}
+
+.photo.isShown {
+  opacity: 1;
+}
+
+/* ---------- Accordion ---------- */
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  border-bottom: 1px solid var(--color-inverse-border);
+}
+
+.itemHeading {
+  font-size: var(--font-size-2xl);
+}
+
+.itemButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: calc(var(--touch-target) + var(--space-sm));
+  font-family: inherit;
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-accent);
+  text-align: left;
+}
+
+/* Plus sign drawn with two bars; the vertical one fades out when open (minus) */
+.itemIcon {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--space-sm);
+  height: var(--space-sm);
+}
+
+.itemIcon::before,
+.itemIcon::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  margin-top: -1px;
+  background-color: currentColor;
+}
+
+.itemIcon::after {
+  rotate: 90deg;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.isOpen .itemIcon::after {
+  opacity: 0;
+}
+
+/*
+ * Collapsing to zero height: the row goes from 0fr to 1fr, which (unlike height: auto)
+ * can be animated. The inner block needs overflow hidden and min-height 0 to shrink.
+ */
+.itemBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-out);
+}
+
+.isOpen .itemBody {
+  grid-template-rows: 1fr;
+}
+
+.itemContent {
+  display: grid;
+  gap: var(--space-xs);
+  min-height: 0;
+  overflow: hidden;
+  color: var(--color-inverse-text-muted);
+  font-weight: var(--font-weight-light);
+}
+
+/* Room under the text only while open, so closed rows stay tight */
+.isOpen .itemContent {
+  padding-bottom: var(--space-md);
+}
+
+.cta {
+  align-self: center;
+  margin-top: var(--space-xl);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:not([aria-selected='true']):hover {
+    color: var(--color-inverse-accent);
+  }
+
+  .itemButton:hover {
+    color: var(--color-inverse-text);
+  }
+}
+
+/* ---------- Tablet: more text size ---------- */
+
+@media (min-width: 48rem) {
+  .itemContent {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* ---------- Desktop: photo on the left, accordion on the right ---------- */
+
+@media (min-width: 64rem) {
+  .panel {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .photo {
+    aspect-ratio: 1;
+  }
+
+  .cta {
+    align-self: flex-start;
+  }
+}
+
+/* Reduced motion: rows open and close at once (the photo fade stays) */
+@media (prefers-reduced-motion: reduce) {
+  .itemBody {
+    transition: none;
+  }
+}
