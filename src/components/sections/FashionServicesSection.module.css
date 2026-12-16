@@ -26,19 +26,19 @@
   font-size: var(--font-size-4xl);
   font-style: italic;
   font-weight: var(--font-weight-semibold);
-  color: var(--color-accent-strong);
+  color: var(--color-inverse-accent);
 }
 
 .description {
   display: grid;
   gap: var(--space-xs);
   max-width: var(--container-narrow);
-  color: var(--color-text-muted);
+  color: var(--color-inverse-text-muted);
   font-weight: var(--font-weight-light);
 }
 
 .lead {
-  color: var(--color-text);
+  color: var(--color-inverse-text);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -59,7 +59,7 @@
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wider);
   text-transform: uppercase;
-  color: var(--color-text-subtle);
+  color: var(--color-inverse-text-muted);
 }
 
 @media (min-width: 48rem) {

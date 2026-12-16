@@ -30,6 +30,7 @@
   --color-pink-900: #702b43;
   --color-pink-950: #330f1b;
   --color-black: #030303;
+  --color-white: #ffffff;
 
   /* ---------- Semantic colors (use these in components) ----------
    * Contrast ratios (WCAG AA needs 4.5 for normal text, 3 for large text)
@@ -103,6 +104,9 @@
   --color-inverse-background: var(--color-pink-50);
   --color-inverse-text: var(--color-pink-950);   /* 15.8 */
   --color-inverse-accent: var(--color-pink-700); /* 6.1 */
+  --color-light-page: var(--color-white);       /* whole light pages (services); the inverse text colors work on it too */
+  --color-inverse-text-muted: var(--color-pink-900); /* 9.2, body text on light blocks */
+  --color-inverse-highlight: var(--color-pink-500);  /* 4.1: large titles only (24px+), e.g. services page title */
 
   /* Details */
   --color-border: rgb(251 244 248 / 0.15);

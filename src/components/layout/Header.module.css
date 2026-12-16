@@ -99,6 +99,11 @@
   -webkit-backdrop-filter: blur(12px);
 }
 
+/* On a light page the see-through pill would leave the light logo on white: solid black, like the menu button */
+.isFloating.isOnLightPage .logoLink {
+  background-color: var(--color-background);
+}
+
 /*
  * The brand is the largest element of the header, also with the menu open.
  * Drawn as a mask filled with the link's color (see "Recoloring single-color SVGs" in CLAUDE.md).

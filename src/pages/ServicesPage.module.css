@@ -1,0 +1,8 @@
+/*
+ * The services page is white, like the previous site (the rest of the site is dark).
+ * One background for every section, so no line of the black body shows between them.
+ */
+.page {
+  background-color: var(--color-light-page);
+  color: var(--color-inverse-text);
+}

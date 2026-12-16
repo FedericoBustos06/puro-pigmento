@@ -1,7 +1,8 @@
-/* Full-width pink band, with dark edges so it blends into the black page around it */
+/* Full-width dark pink band between the light page and the black footer (like the previous site) */
 .classes {
   padding: var(--section-spacing) var(--page-gutter);
-  background: var(--gradient-edge-fade), var(--color-surface);
+  background-color: var(--color-surface);
+  color: var(--color-text);
 }
 
 .inner {
