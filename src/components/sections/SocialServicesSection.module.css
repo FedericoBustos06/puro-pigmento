@@ -1,0 +1,145 @@
+/*
+ * The fixed header sits on top of the page, so the top padding leaves its space.
+ * Phones: everything in one column. Tablet and up: makeup and hairstyling side by side.
+ */
+.social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--section-spacing);
+  padding: calc(var(--header-height) + var(--space-xl)) var(--page-gutter) var(--section-spacing);
+}
+
+/* ---------- Page title: "sociales & moda" over a big pink "serv1c1os" ---------- */
+
+.pageTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1;
+}
+
+.pageKicker {
+  font-size: var(--font-size-3xl);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+/* Pulled up so both lines read as one block, like the previous site */
+.pageTitleMain {
+  margin-top: -0.15em;
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+}
+
+/* ---------- Makeup and hairstyling ---------- */
+
+.services {
+  display: grid;
+  gap: var(--space-2xl);
+  width: 100%;
+  max-width: var(--container-max);
+}
+
+/* Each card is a container, so its title can be sized from the card's width (cqi) */
+.service {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.image {
+  width: 100%;
+}
+
+/*
+ * The collages leave an empty corner at the bottom (left in the makeup one, right in
+ * the hairstyling one): the title is pulled up into it. A percentage margin is measured
+ * against the card's width, like the image's height, so the overlap holds at any size.
+ */
+.serviceTitle {
+  position: relative;
+  margin-top: -16%;
+  font-size: var(--font-size-service-title);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-strong);
+}
+
+.hairstyle .serviceTitle {
+  text-align: right;
+}
+
+.text {
+  max-width: 34rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-light);
+}
+
+/* ---------- Trial sessions: the title overlaps the top edge of the card ---------- */
+
+.trial {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--container-narrow);
+}
+
+.trialTitle {
+  position: relative; /* drawn above the card it overlaps */
+  margin-bottom: -0.35em;
+  padding-inline: var(--space-sm);
+  font-size: var(--font-size-4xl);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-strong);
+}
+
+.trialCard {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.trialLead {
+  font-weight: var(--font-weight-semibold);
+}
+
+.trialText {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-light);
+}
+
+/* ---------- Tablet: the two services side by side ---------- */
+
+@media (min-width: 48rem) {
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .text {
+    font-size: var(--font-size-lg);
+  }
+
+  .trialCard {
+    padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* ---------- Desktop: more room between the columns ---------- */
+
+@media (min-width: 64rem) {
+  .services {
+    gap: var(--space-3xl);
+  }
+}

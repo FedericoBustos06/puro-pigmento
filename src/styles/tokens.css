@@ -146,6 +146,10 @@
   /* Home "Generación de contenido": big italic word that must fit in half the screen on desktop */
   --font-size-digital-title: clamp(3rem, 1.6rem + 6vw, 7.5rem); /* 48-120px */
 
+  /* Services page: "Maquillaje" / "Peinado" over the empty corner of their photo collage.
+   * Measured against the card's width (container query units), so the word always fits that corner */
+  --font-size-service-title: clamp(2.25rem, 11cqi, 4.5rem); /* 36-72px */
+
   --line-height-tight: 1.1;
   --line-height-snug: 1.3;
   --line-height-normal: 1.6;
@@ -188,6 +192,7 @@
   --duration-hover: 200ms; /* gentle hover fades */
   --duration-twinkle: 2.4s; /* slow loop for decorative sparkles */
   --duration-ring: 900ms;   /* one-off ring spreading out of a highlighted button */
+  --duration-marquee: 25s;  /* one full lap of a scrolling logo strip */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
 
