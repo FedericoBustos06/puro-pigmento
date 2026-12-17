@@ -10,6 +10,8 @@ import styles from './Header.module.css'
 // Must match the desktop breakpoint in styles/tokens.css
 const DESKTOP_QUERY = '(min-width: 64rem)'
 const SCROLL_THRESHOLD = 24
+// Pages with a light background: the floating logo needs a dark pill to stay readable
+const LIGHT_PAGES = [ROUTES.SERVICES]
 
 export function Header() {
   const { pathname } = useLocation()
@@ -69,6 +71,7 @@ export function Header() {
     isTransparent && styles.isTransparent,
     isFloating && styles.isFloating,
     isMenuOpen && styles.isMenuOpen,
+    LIGHT_PAGES.includes(pathname) && styles.isOnLightPage,
   ]
     .filter(Boolean)
     .join(' ')

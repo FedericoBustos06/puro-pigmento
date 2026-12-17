@@ -1,0 +1,64 @@
+/* Logos that leave the strip are simply cut at its edges */
+.marquee {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+/*
+ * Each copy ends with the same space that separates its logos (padding-right = gap),
+ * so moving one copy by 100% of its own width lines the next one up perfectly.
+ */
+.list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-md);
+  padding-right: var(--space-md);
+  list-style: none;
+  animation: scroll-logos var(--duration-marquee) linear infinite;
+}
+
+.item {
+  flex-shrink: 0;
+}
+
+/*
+ * The logo files are dark drawings on a light gray box. A little extra brightness
+ * turns that gray into pure white, so the box disappears into the white page.
+ */
+.logo {
+  width: 4.5rem;
+  filter: grayscale(1) brightness(1.15);
+}
+
+/* Reduced motion: every logo still and visible, wrapping onto more lines if needed */
+.isStatic .list {
+  flex-wrap: wrap;
+  flex-shrink: 1;
+  justify-content: center;
+  width: 100%;
+  padding-right: 0;
+  animation: none;
+}
+
+@media (min-width: 48rem) {
+  .logo {
+    width: 6rem;
+  }
+
+  .list {
+    gap: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+
+  .isStatic .list {
+    padding-right: 0;
+  }
+}
+
+@keyframes scroll-logos {
+  to {
+    transform: translateX(-100%);
+  }
+}

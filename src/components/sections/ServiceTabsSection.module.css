@@ -1,0 +1,578 @@
+/*
+ * Sits on the white services page (see ServicesPage.module.css).
+ * The fixed header sits on top of the page, so the top padding leaves its space.
+ */
+.services {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: calc(var(--header-height) + var(--space-xl)) var(--page-gutter) var(--section-spacing);
+}
+
+/* ---------- Page title: "sociales & moda" over a big pink "serv1c1os" ---------- */
+
+.pageTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1;
+}
+
+.pageKicker {
+  font-size: var(--font-size-3xl);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-text);
+}
+
+/* Pulled up so both lines read as one block, like the previous site */
+.pageTitleMain {
+  margin-top: -0.15em;
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-highlight);
+}
+
+/*
+ * ---------- Tabs: a pink pill slides under the selected tab ----------
+ * The pill is one shape (::before) that moves between the tabs instead of each tab
+ * painting its own background. The component passes --active-index (0, 1…), and the
+ * pill moves by its own width that many times. The spring easing makes it overshoot a
+ * touch and settle, while the labels fade their colors at the same time.
+ */
+.tabList {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--space-3xs);
+  border: 1px solid var(--color-inverse-border);
+  border-radius: var(--radius-pill);
+}
+
+.tabList::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--space-3xs);
+  left: var(--space-3xs);
+  width: calc((100% - 2 * var(--space-3xs)) / 2); /* one tab wide */
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  transform: translateX(calc(100% * var(--active-index, 0)));
+  transition: transform var(--duration-slow) var(--ease-spring);
+}
+
+.tab {
+  position: relative; /* above the pill */
+  min-height: var(--touch-target);
+  padding-inline: var(--space-sm);
+  border-radius: var(--radius-pill);
+  color: var(--color-inverse-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight); /* "Maquillaje y peinado" can wrap on narrow phones */
+  transition: color var(--duration-slow) var(--ease-in-out);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--color-on-primary);
+}
+
+/*
+ * ---------- Tab effects: lashes for makeup, a recording viewfinder for brands ----------
+ * A box the size of the pill, over the selected tab. Its pieces wait for the pill to
+ * arrive (--duration-slow), play once and fade out. Every switch creates them again
+ * (see the component), so the animations restart.
+ */
+.tabEffect {
+  position: absolute;
+  inset-block: var(--space-3xs);
+  left: var(--space-3xs);
+  width: calc((100% - 2 * var(--space-3xs)) / 2);
+  transform: translateX(calc(100% * var(--active-index, 0)));
+  pointer-events: none;
+}
+
+/* Lashes grow from the pill's top edge, curl up a little past their angle and settle */
+.lash {
+  position: absolute;
+  bottom: 100%;
+  left: calc(20% + var(--lash-position) * 60%);
+  width: calc(var(--space-3xs) / 2);
+  height: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-inverse-text);
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  animation: lash-curl var(--duration-tab-effect) var(--ease-out)
+    calc(var(--duration-slow) + var(--lash-delay) * var(--duration-base)) both;
+}
+
+@keyframes lash-curl {
+  0% {
+    transform: rotate(var(--lash-lean)) scaleY(0);
+    opacity: 1;
+  }
+
+  35% {
+    transform: rotate(calc(var(--lash-lean) * 1.4)) scaleY(1.15);
+  }
+
+  55% {
+    transform: rotate(var(--lash-lean)) scaleY(1);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(var(--lash-lean));
+    opacity: 0;
+  }
+}
+
+/* Viewfinder corners slide in from outside, then fade */
+.corner {
+  --corner-offset: calc(-1 * var(--space-2xs));
+  --corner-line: calc(var(--space-3xs) / 2) solid var(--color-primary);
+
+  position: absolute;
+  width: var(--space-xs);
+  height: var(--space-xs);
+  animation: viewfinder-corner var(--duration-tab-effect) var(--ease-out) var(--duration-slow) both;
+}
+
+.cornerTopLeft {
+  --corner-x: var(--corner-offset);
+  --corner-y: var(--corner-offset);
+
+  top: var(--corner-offset);
+  left: var(--corner-offset);
+  border-top: var(--corner-line);
+  border-left: var(--corner-line);
+}
+
+.cornerTopRight {
+  --corner-x: var(--space-2xs);
+  --corner-y: var(--corner-offset);
+
+  top: var(--corner-offset);
+  right: var(--corner-offset);
+  border-top: var(--corner-line);
+  border-right: var(--corner-line);
+}
+
+.cornerBottomLeft {
+  --corner-x: var(--corner-offset);
+  --corner-y: var(--space-2xs);
+
+  bottom: var(--corner-offset);
+  left: var(--corner-offset);
+  border-bottom: var(--corner-line);
+  border-left: var(--corner-line);
+}
+
+.cornerBottomRight {
+  --corner-x: var(--space-2xs);
+  --corner-y: var(--space-2xs);
+
+  right: var(--corner-offset);
+  bottom: var(--corner-offset);
+  border-right: var(--corner-line);
+  border-bottom: var(--corner-line);
+}
+
+@keyframes viewfinder-corner {
+  0% {
+    translate: var(--corner-x) var(--corner-y);
+    opacity: 0;
+  }
+
+  30% {
+    translate: 0 0;
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    translate: 0 0;
+    opacity: 0;
+  }
+}
+
+/* Blinking "recording" dot at the start of the pill */
+.recordingDot {
+  position: absolute;
+  top: 50%;
+  left: var(--space-sm);
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  border-radius: 50%;
+  background-color: var(--color-on-primary);
+  translate: 0 -50%;
+  animation: recording-blink var(--duration-tab-effect) linear var(--duration-slow) both;
+}
+
+@keyframes recording-blink {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  15%,
+  45%,
+  75% {
+    opacity: 1;
+  }
+
+  30%,
+  60% {
+    opacity: 0.2;
+  }
+}
+
+/* ---------- Panels: photo above the text (side by side on desktop) ---------- */
+
+/*
+ * Both panels share one cell, so the section is always as tall as the taller one
+ * and switching tabs never moves the page below. The hidden one keeps its space but
+ * isn't painted; `visibility: hidden` also hides it from screen readers.
+ */
+.panels {
+  display: grid;
+  width: 100%;
+  max-width: var(--container-max);
+}
+
+.panel {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+}
+
+.panel.isHidden {
+  visibility: hidden;
+}
+
+/* Every photo in the same cell, so they can fade into each other */
+.photos {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-inverse-background); /* while a photo loads */
+}
+
+.photo {
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-in-out);
+}
+
+.photo.isShown {
+  opacity: 1;
+}
+
+/* ---------- Text column (next to the photo) ---------- */
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Small spaced-out label that introduces the column ("Por separado o juntos", "Colaboraciones") */
+.kicker {
+  margin-bottom: var(--space-2xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-inverse-text-muted);
+}
+
+/* ---------- Accordion ---------- */
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  border-bottom: 1px solid var(--color-inverse-border);
+}
+
+.itemHeading {
+  font-size: var(--font-size-2xl);
+}
+
+.itemButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: calc(var(--touch-target) + var(--space-sm));
+  font-family: inherit;
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-accent);
+  text-align: left;
+}
+
+/* Plus sign drawn with two bars; the vertical one fades out when open (minus) */
+.itemIcon {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--space-sm);
+  height: var(--space-sm);
+}
+
+.itemIcon::before,
+.itemIcon::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  margin-top: -1px;
+  background-color: currentColor;
+}
+
+.itemIcon::after {
+  rotate: 90deg;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.isOpen .itemIcon::after {
+  opacity: 0;
+}
+
+/*
+ * Every open service is exactly as tall as the longest one: the component measures
+ * .itemInner and writes it to --open-content-height. Because that height is a known
+ * length, it can be animated directly (0 <-> that height). Opening one service, closing
+ * the other and the spacer below all move by the same amount with the same timing, so
+ * their sum (and the section's height) stays fixed during the whole animation.
+ */
+.itemBody {
+  --open-body-height: calc(var(--open-content-height, 0px) + var(--space-md));
+
+  height: 0;
+  overflow: hidden;
+  transition: height var(--duration-slow) var(--ease-out);
+}
+
+.isOpen .itemBody {
+  height: var(--open-body-height);
+}
+
+.itemContent {
+  padding-bottom: var(--space-md); /* room under the text, inside the measured height */
+  color: var(--color-inverse-text-muted);
+  font-weight: var(--font-weight-light);
+}
+
+/* Natural height of the content, the one that gets measured */
+.itemInner {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Optional trial session: a soft pink note inside each service, not a service of its own */
+.trial {
+  display: grid;
+  gap: var(--space-3xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-inverse-background);
+  font-size: var(--font-size-sm);
+}
+
+.trialLabel {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-accent);
+}
+
+.trialCost {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-inverse-text-muted);
+}
+
+/* ---------- Brands ---------- */
+
+.brandsTitle {
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-3xl);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-accent);
+}
+
+.brandsText {
+  display: grid;
+  gap: var(--space-xs);
+  color: var(--color-inverse-text-muted);
+  font-weight: var(--font-weight-light);
+}
+
+/* "Confiaron en mí" and the logo strip */
+.clients {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the column can't grow to fit the long logo strip */
+  gap: var(--space-xs);
+  margin-top: var(--space-xl);
+}
+
+.clientsTitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-inverse-text-muted);
+}
+
+.cta {
+  align-self: center;
+  margin-top: var(--space-xl);
+}
+
+/*
+ * Empty block at the end of the events column. With both services closed it grows to
+ * the height of an open one, while the closing one shrinks with the same timing, so
+ * the column (and the page below) keeps its height. Height can be animated here
+ * because both ends are known lengths (0 and a px value).
+ */
+.spacer {
+  height: 0;
+  transition: height var(--duration-slow) var(--ease-out);
+}
+
+.spacer.isActive {
+  height: calc(var(--open-content-height, 0px) + var(--space-md)); /* same as an open service */
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:not([aria-selected='true']):hover {
+    color: var(--color-inverse-accent);
+  }
+
+  .itemButton:hover {
+    color: var(--color-inverse-text);
+  }
+}
+
+/* ---------- Tablet: more text size ---------- */
+
+@media (min-width: 48rem) {
+  .itemContent,
+  .brandsText {
+    font-size: var(--font-size-lg);
+  }
+
+  .trial {
+    font-size: var(--font-size-base);
+  }
+}
+
+/*
+ * ---------- Desktop: the whole section fits in one screen ----------
+ * Title and tabs share the top row, and the panels take the rest of the screen's
+ * height (100svh: the visible height, without the browser bars). The text sets the
+ * minimum height; the photo just fills whatever is left, so it never pushes the
+ * section past the screen. On a screen too short for the text the section grows
+ * instead of cutting it.
+ */
+@media (min-width: 64rem) {
+  .services {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-md) var(--space-lg);
+    min-height: 100svh;
+    /* Same content width as --container-max, centered */
+    padding: calc(var(--header-height) + var(--space-sm))
+      max(var(--page-gutter), calc((100% - var(--container-max)) / 2)) var(--space-lg);
+  }
+
+  .pageTitle {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  /* Shrinks on short screens (laptops), so everything still fits */
+  .pageTitleMain {
+    font-size: var(--font-size-display-fit);
+  }
+
+  .tabList {
+    width: 26rem;
+  }
+
+  .panels {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    max-width: none;
+  }
+
+  .panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* the logo strip cannot widen a column */
+    align-content: stretch;
+    gap: var(--space-2xl);
+  }
+
+  /* `contain: size`: the photo adds no height of its own, it stretches to the text's row */
+  .photos {
+    contain: size;
+  }
+
+  .photo {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .content {
+    align-self: center;
+  }
+
+  .itemContent,
+  .brandsText {
+    font-size: var(--font-size-base);
+  }
+
+  .trial {
+    font-size: var(--font-size-sm);
+  }
+
+  .cta {
+    align-self: flex-start;
+    margin-top: var(--space-lg);
+  }
+
+  .clients {
+    margin-top: var(--space-lg);
+  }
+}
+
+/* Reduced motion: no tab effects, the pill jumps, rows open at once (color and photo fades stay) */
+@media (prefers-reduced-motion: reduce) {
+  .tabEffect {
+    display: none;
+  }
+
+  .tabList::before,
+  .itemBody,
+  .spacer {
+    transition: none;
+  }
+}

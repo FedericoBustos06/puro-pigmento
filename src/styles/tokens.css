@@ -30,6 +30,7 @@
   --color-pink-900: #702b43;
   --color-pink-950: #330f1b;
   --color-black: #030303;
+  --color-white: #ffffff;
 
   /* ---------- Semantic colors (use these in components) ----------
    * Contrast ratios (WCAG AA needs 4.5 for normal text, 3 for large text)
@@ -103,6 +104,10 @@
   --color-inverse-background: var(--color-pink-50);
   --color-inverse-text: var(--color-pink-950);   /* 15.8 */
   --color-inverse-accent: var(--color-pink-700); /* 6.1 */
+  --color-light-page: var(--color-white);       /* whole light pages (services); the inverse text colors work on it too */
+  --color-inverse-text-muted: var(--color-pink-900); /* 9.2, body text on light blocks */
+  --color-inverse-border: var(--color-pink-200);    /* lines and inactive dots on light blocks (decorative, not text) */
+  --color-inverse-highlight: var(--color-pink-500);  /* 4.1: large titles only (24px+), e.g. services page title */
 
   /* Details */
   --color-border: rgb(251 244 248 / 0.15);
@@ -133,6 +138,7 @@
   --font-size-3xl: clamp(1.875rem, 1.43rem + 1.96vw, 3rem);    /* 30-48px */
   --font-size-4xl: clamp(2.25rem, 1.37rem + 3.91vw, 4.5rem);   /* 36-72px */
   --font-size-display: clamp(3rem, 1.04rem + 8.7vw, 8rem);     /* 48-128px, brand titles */
+  --font-size-display-fit: min(var(--font-size-display), 12svh); /* display title that must fit the screen height too */
 
   /* Home hero title: three lines mixing Charlotte, Quicksand and Playfair Display */
   --font-size-hero-script: clamp(3.25rem, 0.61rem + 11.74vw, 10rem);  /* 52-160px */
@@ -188,8 +194,11 @@
   --duration-hover: 200ms; /* gentle hover fades */
   --duration-twinkle: 2.4s; /* slow loop for decorative sparkles */
   --duration-ring: 900ms;   /* one-off ring spreading out of a highlighted button */
+  --duration-marquee: 14s;  /* one full lap of a scrolling logo strip */
+  --duration-tab-effect: 1.3s; /* decoration that plays once over a newly selected tab */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* overshoots a little, then settles */
 
   /* ---------- Stacking ---------- */
   --z-header: 100;

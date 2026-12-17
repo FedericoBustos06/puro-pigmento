@@ -1,5 +1,12 @@
-import { PagePlaceholder } from '../components/ui/PagePlaceholder.jsx'
+import { ServiceTabsSection } from '../components/sections/ServiceTabsSection.jsx'
+import { getPageTitle } from '../constants/site.js'
+import styles from './ServicesPage.module.css'
 
 export default function ServicesPage() {
-  return <PagePlaceholder title="Servicios" />
+  return (
+    <div className={styles.page}>
+      <title>{getPageTitle('Servicios')}</title>
+      <ServiceTabsSection />
+    </div>
+  )
 }
