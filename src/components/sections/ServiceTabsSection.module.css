@@ -99,17 +99,28 @@
   opacity: 1;
 }
 
+/* ---------- Text column (next to the photo) ---------- */
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Small spaced-out label that introduces the column ("Por separado o juntos", "Colaboraciones") */
+.kicker {
+  margin-bottom: var(--space-2xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-inverse-text-muted);
+}
+
 /* ---------- Accordion ---------- */
 
 .accordion {
   display: flex;
   flex-direction: column;
-}
-
-/* One line that sums up the tab, above its list */
-.intro {
-  margin-bottom: var(--space-xs);
-  font-weight: var(--font-weight-semibold);
 }
 
 .item {
@@ -132,26 +143,6 @@
   font-weight: var(--font-weight-semibold);
   color: var(--color-inverse-accent);
   text-align: left;
-}
-
-/* Title and, for optional extras, a small tag next to it */
-.itemTitle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2xs) var(--space-xs);
-}
-
-/* "Adicional": upright small caps-like label in a pink outline, so it reads as a note, not a title */
-.tag {
-  padding: var(--space-3xs) var(--space-2xs);
-  border: 1px solid currentColor;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-body);
-  font-size: var(--font-size-xs);
-  font-style: normal;
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
 }
 
 /* Plus sign drawn with two bars; the vertical one fades out when open (minus) */
@@ -209,6 +200,60 @@
   padding-bottom: var(--space-md);
 }
 
+/* Optional trial session: a soft pink note inside each service, not a service of its own */
+.trial {
+  display: grid;
+  gap: var(--space-3xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-inverse-background);
+  font-size: var(--font-size-sm);
+}
+
+.trialLabel {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-accent);
+}
+
+.trialCost {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-inverse-text-muted);
+}
+
+/* ---------- Brands ---------- */
+
+.brandsTitle {
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-3xl);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-accent);
+}
+
+.brandsText {
+  display: grid;
+  gap: var(--space-xs);
+  color: var(--color-inverse-text-muted);
+  font-weight: var(--font-weight-light);
+}
+
+/* "Confiaron en mí" and the logo strip */
+.clients {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the column can't grow to fit the long logo strip */
+  gap: var(--space-xs);
+  margin-top: var(--space-xl);
+}
+
+.clientsTitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-inverse-text-muted);
+}
+
 .cta {
   align-self: center;
   margin-top: var(--space-xl);
@@ -227,16 +272,21 @@
 /* ---------- Tablet: more text size ---------- */
 
 @media (min-width: 48rem) {
-  .itemContent {
+  .itemContent,
+  .brandsText {
     font-size: var(--font-size-lg);
+  }
+
+  .trial {
+    font-size: var(--font-size-base);
   }
 }
 
-/* ---------- Desktop: photo on the left, accordion on the right ---------- */
+/* ---------- Desktop: photo on the left, text on the right ---------- */
 
 @media (min-width: 64rem) {
   .panel {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* the logo strip cannot widen a column */
     gap: var(--space-2xl);
     align-items: center;
   }
