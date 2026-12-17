@@ -13,8 +13,8 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--space-xl);
-  padding-right: var(--space-xl);
+  gap: var(--space-md);
+  padding-right: var(--space-md);
   list-style: none;
   animation: scroll-logos var(--duration-marquee) linear infinite;
 }
@@ -48,8 +48,8 @@
   }
 
   .list {
-    gap: var(--space-2xl);
-    padding-right: var(--space-2xl);
+    gap: var(--space-lg);
+    padding-right: var(--space-lg);
   }
 
   .isStatic .list {
