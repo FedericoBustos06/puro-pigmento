@@ -65,17 +65,28 @@
   color: var(--color-on-primary);
 }
 
-/* ---------- Panel: photo above the accordion (side by side on desktop) ---------- */
+/* ---------- Panels: photo above the text (side by side on desktop) ---------- */
 
-.panel {
+/*
+ * Both panels share one cell, so the section is always as tall as the taller one
+ * and switching tabs never moves the page below. The hidden one keeps its space but
+ * isn't painted; `visibility: hidden` also hides it from screen readers.
+ */
+.panels {
   display: grid;
-  gap: var(--space-lg);
   width: 100%;
   max-width: var(--container-max);
 }
 
-.panel[hidden] {
-  display: none; /* `display: grid` above would otherwise override the hidden attribute */
+.panel {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+}
+
+.panel.isHidden {
+  visibility: hidden;
 }
 
 /* Every photo in the same cell, so they can fade into each other */
@@ -145,6 +156,11 @@
   text-align: left;
 }
 
+/* The open service can't be closed (one is always open), so it doesn't look clickable */
+.itemButton[aria-disabled='true'] {
+  cursor: default;
+}
+
 /* Plus sign drawn with two bars; the vertical one fades out when open (minus) */
 .itemIcon {
   position: relative;
@@ -195,9 +211,22 @@
   font-weight: var(--font-weight-light);
 }
 
-/* Room under the text only while open, so closed rows stay tight */
+/*
+ * Room under the text only while open, so closed rows stay tight. The open service is
+ * at least as tall as the longest one (measured from .itemInner by the component),
+ * so switching between them keeps the accordion's height.
+ */
 .isOpen .itemContent {
+  min-height: calc(var(--open-content-height, 0px) + var(--space-md));
   padding-bottom: var(--space-md);
+}
+
+/* Natural height of the content, the one that gets measured: `align-self: start` stops it
+ * from stretching to the min-height above, which would feed back into the measurement */
+.itemInner {
+  display: grid;
+  align-self: start;
+  gap: var(--space-xs);
 }
 
 /* Optional trial session: a soft pink note inside each service, not a service of its own */
@@ -264,7 +293,7 @@
     color: var(--color-inverse-accent);
   }
 
-  .itemButton:hover {
+  .itemButton:not([aria-disabled='true']):hover {
     color: var(--color-inverse-text);
   }
 }

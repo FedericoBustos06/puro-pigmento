@@ -8,6 +8,7 @@ import konjacLogo from '../../assets/img/services/brand-d.webp'
 import dapopLogo from '../../assets/img/services/brand-e.webp'
 import brandsImage from '../../assets/img/services/services-d.webp'
 import { ROUTES } from '../../constants/routes.js'
+import { useTallestHeightVariable } from '../../hooks/useTallestHeightVariable.js'
 import { ButtonLink } from '../ui/ButtonLink.jsx'
 import { LogoMarquee } from '../ui/LogoMarquee.jsx'
 import styles from './ServiceTabsSection.module.css'
@@ -51,12 +52,17 @@ const TABS = [
  *   of the open service; each service explains its optional trial session.
  * - "Marcas": open to any collaboration with brands, and the brands that already did.
  * Phones: photo above the text. Desktop: side by side.
+ * The section keeps the same height whatever is shown, so the page below never jumps:
+ * both tab panels share one grid cell (the taller one sets the height), and every
+ * service reserves the space of the longest one (see useTallestHeightVariable).
  * Tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move between them.
  */
 export function ServiceTabsSection() {
   const [activeTabId, setActiveTabId] = useState(TABS[0].id)
   const [openServiceId, setOpenServiceId] = useState(EVENT_SERVICES[0].id)
   const tabRefs = useRef({})
+  const accordionRef = useRef(null)
+  useTallestHeightVariable(accordionRef, `.${styles.itemInner}`, '--open-content-height')
 
   const selectTab = (index) => {
     const tab = TABS[(index + TABS.length) % TABS.length] // loops: after the last comes the first
@@ -72,20 +78,13 @@ export function ServiceTabsSection() {
     }
   }
 
-  // Clicking the open service closes it; clicking another one opens it instead
-  const toggleService = (serviceId) => {
-    setOpenServiceId((current) => (current === serviceId ? null : serviceId))
-  }
-
-  // With everything closed, the photo of the first service stays
-  const shownServiceId = openServiceId ?? EVENT_SERVICES[0].id
-
   const getPanelProps = (tabId) => ({
     id: `panel-${tabId}`,
-    className: styles.panel,
+    className: `${styles.panel} ${tabId === activeTabId ? '' : styles.isHidden}`,
     role: 'tabpanel',
     'aria-labelledby': `tab-${tabId}`,
-    hidden: tabId !== activeTabId,
+    // Hidden but still taking up space (see the CSS); `inert` keeps it out of the tab order
+    inert: tabId !== activeTabId,
   })
 
   return (
@@ -124,100 +123,106 @@ export function ServiceTabsSection() {
         })}
       </div>
 
-      {/* ---------- Makeup and hairstyling for events ---------- */}
-      <div {...getPanelProps('events')}>
-        {/* Both photos stacked in one cell; only the open service's is visible */}
-        <div className={styles.photos}>
-          {EVENT_SERVICES.map((service) => (
-            <img
-              key={service.id}
-              src={service.image}
-              alt={service.id === shownServiceId ? service.alt : ''}
-              loading="lazy"
-              className={`${styles.photo} ${service.id === shownServiceId ? styles.isShown : ''}`}
-            />
-          ))}
-        </div>
+      <div className={styles.panels}>
+        {/* ---------- Makeup and hairstyling for events ---------- */}
+        <div {...getPanelProps('events')}>
+          {/* Both photos stacked in one cell; only the open service's is visible */}
+          <div className={styles.photos}>
+            {EVENT_SERVICES.map((service) => (
+              <img
+                key={service.id}
+                src={service.image}
+                alt={service.id === openServiceId ? service.alt : ''}
+                loading="lazy"
+                className={`${styles.photo} ${service.id === openServiceId ? styles.isShown : ''}`}
+              />
+            ))}
+          </div>
 
-        <div className={styles.content}>
-          <p className={styles.kicker}>Por separado o juntos</p>
+          <div className={styles.content}>
+            <p className={styles.kicker}>Por separado o juntos</p>
 
-          <div className={styles.accordion}>
-            {EVENT_SERVICES.map((service) => {
-              const isOpen = service.id === openServiceId
-              const contentId = `service-${service.id}`
-              return (
-                <div key={service.id} className={`${styles.item} ${isOpen ? styles.isOpen : ''}`}>
-                  <h2 className={styles.itemHeading}>
-                    <button
-                      type="button"
-                      className={styles.itemButton}
-                      aria-expanded={isOpen}
-                      aria-controls={contentId}
-                      onClick={() => toggleService(service.id)}
-                    >
-                      {service.title}
-                      <span className={styles.itemIcon} aria-hidden="true" />
-                    </button>
-                  </h2>
-                  {/* Collapsed content stays in the page (so it can animate) but `inert` hides it from keyboard and screen readers */}
-                  <div id={contentId} className={styles.itemBody} inert={!isOpen}>
-                    <div className={styles.itemContent}>
-                      <p>{service.text}</p>
-                      <div className={styles.trial}>
-                        <p className={styles.trialLabel}>
-                          Prueba opcional <span className={styles.trialCost}>· costo adicional</span>
-                        </p>
-                        <p>
-                          {service.trial} Se coordina entre uno y dos meses antes, idealmente cuando ya tenés la
-                          vestimenta.
-                        </p>
+            <div ref={accordionRef} className={styles.accordion}>
+              {EVENT_SERVICES.map((service) => {
+                const isOpen = service.id === openServiceId
+                const contentId = `service-${service.id}`
+                return (
+                  <div key={service.id} className={`${styles.item} ${isOpen ? styles.isOpen : ''}`}>
+                    <h2 className={styles.itemHeading}>
+                      <button
+                        type="button"
+                        className={styles.itemButton}
+                        aria-expanded={isOpen}
+                        aria-controls={contentId}
+                        // One service is always open: the open one can't be closed (so the height never drops)
+                        aria-disabled={isOpen || undefined}
+                        onClick={() => setOpenServiceId(service.id)}
+                      >
+                        {service.title}
+                        <span className={styles.itemIcon} aria-hidden="true" />
+                      </button>
+                    </h2>
+                    {/* Collapsed content stays in the page (so it can animate) but `inert` hides it from keyboard and screen readers */}
+                    <div id={contentId} className={styles.itemBody} inert={!isOpen}>
+                      <div className={styles.itemContent}>
+                        <div className={styles.itemInner}>
+                          <p>{service.text}</p>
+                          <div className={styles.trial}>
+                            <p className={styles.trialLabel}>
+                              Prueba opcional <span className={styles.trialCost}>· costo adicional</span>
+                            </p>
+                            <p>
+                              {service.trial} Se coordina entre uno y dos meses antes, idealmente cuando ya tenés la
+                              vestimenta.
+                            </p>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              )
-            })}
+                )
+              })}
+            </div>
+
+            <ButtonLink to={ROUTES.CONTACT} className={styles.cta}>
+              Consultar fecha
+            </ButtonLink>
           </div>
-
-          <ButtonLink to={ROUTES.CONTACT} className={styles.cta}>
-            Consultar fecha
-          </ButtonLink>
-        </div>
-      </div>
-
-      {/* ---------- Collaborations with brands ---------- */}
-      <div {...getPanelProps('brands')}>
-        <div className={styles.photos}>
-          <img
-            src={brandsImage}
-            alt="Maquillando a una modelo durante una producción"
-            loading="lazy"
-            className={`${styles.photo} ${styles.isShown}`}
-          />
         </div>
 
-        <div className={styles.content}>
-          <p className={styles.kicker}>Colaboraciones</p>
-          <h2 className={styles.brandsTitle}>Disponible para cualquier colaboración</h2>
-          <div className={styles.brandsText}>
-            <p>
-              Cada marca tiene su propia idea, así que no hay un formato fijo: me adapto a lo que quieras mostrar.
-            </p>
-            <p>
-              Lo más común es mostrar tus productos en un reel, pero también podemos armar campañas, producciones de
-              moda o lo que tengas en mente.
-            </p>
+        {/* ---------- Collaborations with brands ---------- */}
+        <div {...getPanelProps('brands')}>
+          <div className={styles.photos}>
+            <img
+              src={brandsImage}
+              alt="Maquillando a una modelo durante una producción"
+              loading="lazy"
+              className={`${styles.photo} ${styles.isShown}`}
+            />
           </div>
 
-          <div className={styles.clients}>
-            <h3 className={styles.clientsTitle}>Confiaron en mí</h3>
-            <LogoMarquee logos={BRANDS} label="Marcas" />
-          </div>
+          <div className={styles.content}>
+            <p className={styles.kicker}>Colaboraciones</p>
+            <h2 className={styles.brandsTitle}>Disponible para cualquier colaboración</h2>
+            <div className={styles.brandsText}>
+              <p>
+                Cada marca tiene su propia idea, así que no hay un formato fijo: me adapto a lo que quieras mostrar.
+              </p>
+              <p>
+                Lo más común es mostrar tus productos en un reel, pero también podemos armar campañas, producciones de
+                moda o lo que tengas en mente.
+              </p>
+            </div>
 
-          <ButtonLink to={ROUTES.CONTACT} className={styles.cta}>
-            Proponer una colaboración
-          </ButtonLink>
+            <div className={styles.clients}>
+              <h3 className={styles.clientsTitle}>Confiaron en mí</h3>
+              <LogoMarquee logos={BRANDS} label="Marcas" />
+            </div>
+
+            <ButtonLink to={ROUTES.CONTACT} className={styles.cta}>
+              Proponer una colaboración
+            </ButtonLink>
+          </div>
         </div>
       </div>
     </section>
