@@ -32,10 +32,10 @@ export default function PortfolioPage() {
       <title>{getPageTitle('Portfolio')}</title>
       <h1 className="visually-hidden">Portfolio</h1>
 
-      {/* Each panel sticks under the header, so the next one slides over it while scrolling */}
-      <ul className={styles.panels} role="list">
+      {/* Three full-width strips that fill the screen together */}
+      <ul className={styles.strips} role="list">
         {PORTFOLIO_CATEGORIES.map((category, index) => (
-          <li key={category.slug} className={styles.panel}>
+          <li key={category.slug} className={styles.item}>
             <Link to={getPortfolioCategoryPath(category.slug)} className={styles.link}>
               <img
                 className={styles.image}

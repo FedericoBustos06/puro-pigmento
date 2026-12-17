@@ -1,39 +1,35 @@
 /*
- * One full-screen panel per category. Every panel is `position: sticky` at the
- * header's height, so while scrolling it stays put and the next one slides over it.
- * The top padding leaves room for the fixed header.
+ * Portfolio: three full-width strips, one per category, that fill the screen together.
+ * No top padding: the first strip sits under the fixed header, like a hero;
+ * the dark overlay keeps the header readable on top of the photo.
  */
-.panels {
+.strips {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: var(--space-3xs);
+  height: 100svh;
+  min-height: 34rem;
   margin: 0;
-  padding: var(--header-height) 0 0;
+  padding: 0;
   list-style: none;
 }
 
-.panel {
-  position: sticky;
-  top: var(--header-height);
-  height: calc(100svh - var(--header-height));
-  min-height: 28rem;
+.item {
+  position: relative;
   overflow: hidden;
   background-color: var(--color-surface);
-}
-
-/* The panels that arrive on top get rounded corners and a thin line, so the edge reads as a new sheet */
-.panel + .panel {
-  border-top: 1px solid var(--color-border);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 .link {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   height: 100%;
   color: var(--color-text);
   text-decoration: none;
 }
 
-/* Inside an `overflow: hidden` panel the focus outline would be cut: draw it inside */
+/* Inside an `overflow: hidden` strip the focus outline would be cut: draw it inside */
 .link:focus-visible {
   outline-offset: calc(-1 * var(--space-2xs));
 }
@@ -44,27 +40,27 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%; /* portraits: keep faces in frame on wide screens */
+  object-position: center 30%; /* portraits: keep faces in frame on wide strips */
   transition: opacity var(--duration-hover) var(--ease-in-out);
 }
 
-/* Dark gradient at the bottom so the text reads on any photo */
+/* Flat dim so the text reads on any photo */
 .link::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--gradient-overlay);
+  background: var(--color-overlay);
 }
 
 .content {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: var(--space-2xs);
+  gap: var(--space-3xs);
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding: var(--space-xl) var(--page-gutter);
+  padding: var(--space-md) var(--page-gutter);
 }
 
 .number {
@@ -74,7 +70,7 @@
 }
 
 .name {
-  font-size: var(--font-size-display);
+  font-size: var(--font-size-4xl);
   font-style: italic;
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
@@ -86,9 +82,17 @@
   transition: color var(--duration-hover) var(--ease-in-out);
 }
 
-@media (min-width: 64rem) {
+/* The first strip shares its space with the header: push its text below it */
+.item:first-child .content {
+  padding-top: calc(var(--header-height) + var(--space-md));
+}
+
+/* Tablet and up: number, name and call to action on one line */
+@media (min-width: 48rem) {
   .content {
-    padding-block: var(--space-3xl);
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    column-gap: var(--space-lg);
   }
 }
 
