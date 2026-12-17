@@ -311,22 +311,83 @@
   }
 }
 
-/* ---------- Desktop: photo on the left, text on the right ---------- */
-
+/*
+ * ---------- Desktop: the whole section fits in one screen ----------
+ * Title and tabs share the top row, and the panels take the rest of the screen's
+ * height (100svh: the visible height, without the browser bars). The text sets the
+ * minimum height; the photo just fills whatever is left, so it never pushes the
+ * section past the screen. On a screen too short for the text the section grows
+ * instead of cutting it.
+ */
 @media (min-width: 64rem) {
-  /* Top-aligned, so the photo sits in the same place in both tabs, whatever the text's length */
+  .services {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-md) var(--space-lg);
+    min-height: 100svh;
+    /* Same content width as --container-max, centered */
+    padding: calc(var(--header-height) + var(--space-sm))
+      max(var(--page-gutter), calc((100% - var(--container-max)) / 2)) var(--space-lg);
+  }
+
+  .pageTitle {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  /* Shrinks on short screens (laptops), so everything still fits */
+  .pageTitleMain {
+    font-size: var(--font-size-display-fit);
+  }
+
+  .tabList {
+    width: 26rem;
+  }
+
+  .panels {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    max-width: none;
+  }
+
   .panel {
     grid-template-columns: repeat(2, minmax(0, 1fr)); /* the logo strip cannot widen a column */
+    align-content: stretch;
     gap: var(--space-2xl);
-    align-items: start;
+  }
+
+  /* `contain: size`: the photo adds no height of its own, it stretches to the text's row */
+  .photos {
+    contain: size;
   }
 
   .photo {
-    aspect-ratio: 1;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .content {
+    align-self: center;
+  }
+
+  .itemContent,
+  .brandsText {
+    font-size: var(--font-size-base);
+  }
+
+  .trial {
+    font-size: var(--font-size-sm);
   }
 
   .cta {
     align-self: flex-start;
+    margin-top: var(--space-lg);
+  }
+
+  .clients {
+    margin-top: var(--space-lg);
   }
 }
 

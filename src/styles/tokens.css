@@ -138,6 +138,7 @@
   --font-size-3xl: clamp(1.875rem, 1.43rem + 1.96vw, 3rem);    /* 30-48px */
   --font-size-4xl: clamp(2.25rem, 1.37rem + 3.91vw, 4.5rem);   /* 36-72px */
   --font-size-display: clamp(3rem, 1.04rem + 8.7vw, 8rem);     /* 48-128px, brand titles */
+  --font-size-display-fit: min(var(--font-size-display), 12svh); /* display title that must fit the screen height too */
 
   /* Home hero title: three lines mixing Charlotte, Quicksand and Playfair Display */
   --font-size-hero-script: clamp(3.25rem, 0.61rem + 11.74vw, 10rem);  /* 52-160px */
