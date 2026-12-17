@@ -53,16 +53,19 @@ const TABS = [
  * - "Marcas": open to any collaboration with brands, and the brands that already did.
  * Phones: photo above the text. Desktop: side by side.
  * The section keeps the same height whatever is shown, so the page below never jumps:
- * both tab panels share one grid cell (the taller one sets the height), and every
- * service reserves the space of the longest one (see useTallestHeightVariable).
+ * both tab panels share one grid cell (the taller one sets the height), the open
+ * service reserves the space of the longest one (see useTallestHeightVariable), and
+ * with both closed an empty spacer at the end takes that same space.
  * Tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move between them.
  */
 export function ServiceTabsSection() {
   const [activeTabId, setActiveTabId] = useState(TABS[0].id)
   const [openServiceId, setOpenServiceId] = useState(EVENT_SERVICES[0].id)
+  // The photo of the last opened service stays while both are closed
+  const [shownServiceId, setShownServiceId] = useState(EVENT_SERVICES[0].id)
   const tabRefs = useRef({})
-  const accordionRef = useRef(null)
-  useTallestHeightVariable(accordionRef, `.${styles.itemInner}`, '--open-content-height')
+  const eventsContentRef = useRef(null)
+  useTallestHeightVariable(eventsContentRef, `.${styles.itemInner}`, '--open-content-height')
 
   const selectTab = (index) => {
     const tab = TABS[(index + TABS.length) % TABS.length] // loops: after the last comes the first
@@ -75,6 +78,16 @@ export function ServiceTabsSection() {
     if (event.key in keys) {
       event.preventDefault()
       selectTab(keys[event.key])
+    }
+  }
+
+  // Clicking the open service closes it (both can be closed); clicking another one opens it instead
+  const toggleService = (serviceId) => {
+    if (openServiceId === serviceId) {
+      setOpenServiceId(null)
+    } else {
+      setOpenServiceId(serviceId)
+      setShownServiceId(serviceId)
     }
   }
 
@@ -132,17 +145,17 @@ export function ServiceTabsSection() {
               <img
                 key={service.id}
                 src={service.image}
-                alt={service.id === openServiceId ? service.alt : ''}
+                alt={service.id === shownServiceId ? service.alt : ''}
                 loading="lazy"
-                className={`${styles.photo} ${service.id === openServiceId ? styles.isShown : ''}`}
+                className={`${styles.photo} ${service.id === shownServiceId ? styles.isShown : ''}`}
               />
             ))}
           </div>
 
-          <div className={styles.content}>
+          <div ref={eventsContentRef} className={styles.content}>
             <p className={styles.kicker}>Por separado o juntos</p>
 
-            <div ref={accordionRef} className={styles.accordion}>
+            <div className={styles.accordion}>
               {EVENT_SERVICES.map((service) => {
                 const isOpen = service.id === openServiceId
                 const contentId = `service-${service.id}`
@@ -154,9 +167,7 @@ export function ServiceTabsSection() {
                         className={styles.itemButton}
                         aria-expanded={isOpen}
                         aria-controls={contentId}
-                        // One service is always open: the open one can't be closed (so the height never drops)
-                        aria-disabled={isOpen || undefined}
-                        onClick={() => setOpenServiceId(service.id)}
+                        onClick={() => toggleService(service.id)}
                       >
                         {service.title}
                         <span className={styles.itemIcon} aria-hidden="true" />
@@ -187,6 +198,9 @@ export function ServiceTabsSection() {
             <ButtonLink to={ROUTES.CONTACT} className={styles.cta}>
               Consultar fecha
             </ButtonLink>
+
+            {/* With both services closed, this empty block takes the room of an open one, so the page below doesn't move */}
+            <div className={`${styles.spacer} ${openServiceId ? '' : styles.isActive}`} aria-hidden="true" />
           </div>
         </div>
 

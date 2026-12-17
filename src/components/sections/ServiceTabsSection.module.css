@@ -156,11 +156,6 @@
   text-align: left;
 }
 
-/* The open service can't be closed (one is always open), so it doesn't look clickable */
-.itemButton[aria-disabled='true'] {
-  cursor: default;
-}
-
 /* Plus sign drawn with two bars; the vertical one fades out when open (minus) */
 .itemIcon {
   position: relative;
@@ -288,12 +283,27 @@
   margin-top: var(--space-xl);
 }
 
+/*
+ * Empty block at the end of the events column. With both services closed it grows to
+ * the height of an open one, while the closing one shrinks with the same timing, so
+ * the column (and the page below) keeps its height. Height can be animated here
+ * because both ends are known lengths (0 and a px value).
+ */
+.spacer {
+  height: 0;
+  transition: height var(--duration-slow) var(--ease-out);
+}
+
+.spacer.isActive {
+  height: calc(var(--open-content-height, 0px) + var(--space-md));
+}
+
 @media (hover: hover) and (pointer: fine) {
   .tab:not([aria-selected='true']):hover {
     color: var(--color-inverse-accent);
   }
 
-  .itemButton:not([aria-disabled='true']):hover {
+  .itemButton:hover {
     color: var(--color-inverse-text);
   }
 }
@@ -314,10 +324,11 @@
 /* ---------- Desktop: photo on the left, text on the right ---------- */
 
 @media (min-width: 64rem) {
+  /* Top-aligned, so the photo sits in the same place in both tabs, whatever the text's length */
   .panel {
     grid-template-columns: repeat(2, minmax(0, 1fr)); /* the logo strip cannot widen a column */
     gap: var(--space-2xl);
-    align-items: center;
+    align-items: start;
   }
 
   .photo {
@@ -331,7 +342,8 @@
 
 /* Reduced motion: rows open and close at once (the photo fade stays) */
 @media (prefers-reduced-motion: reduce) {
-  .itemBody {
+  .itemBody,
+  .spacer {
     transition: none;
   }
 }
