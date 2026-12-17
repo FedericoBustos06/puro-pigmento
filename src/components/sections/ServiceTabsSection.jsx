@@ -46,6 +46,16 @@ const TABS = [
   { id: 'brands', label: 'Marcas' },
 ]
 
+// Lashes over the makeup tab: spread across the middle, the outer ones leaning outwards
+const LASH_COUNT = 7
+const LASHES = Array.from({ length: LASH_COUNT }, (_, index) => {
+  const position = (index + 0.5) / LASH_COUNT // 0 (left) … 1 (right)
+  return { position, lean: (position - 0.5) * 50 }
+})
+
+// Corners of a camera viewfinder around the brands tab
+const VIEWFINDER_CORNERS = ['cornerTopLeft', 'cornerTopRight', 'cornerBottomLeft', 'cornerBottomRight']
+
 /*
  * Services page: the page title, then the two parts of the service in tabs.
  * - "Maquillaje y peinado": an accordion (one service open at a time) next to a photo
@@ -60,6 +70,8 @@ const TABS = [
  */
 export function ServiceTabsSection() {
   const [activeTabId, setActiveTabId] = useState(TABS[0].id)
+  // The tab effects only play after the visitor switches tabs, not when the page loads
+  const [hasSwitchedTab, setHasSwitchedTab] = useState(false)
   const [openServiceId, setOpenServiceId] = useState(EVENT_SERVICES[0].id)
   // The photo of the last opened service stays while both are closed
   const [shownServiceId, setShownServiceId] = useState(EVENT_SERVICES[0].id)
@@ -67,9 +79,15 @@ export function ServiceTabsSection() {
   const eventsContentRef = useRef(null)
   useTallestHeightVariable(eventsContentRef, `.${styles.itemInner}`, '--open-content-height')
 
+  const changeTab = (tabId) => {
+    if (tabId === activeTabId) return
+    setActiveTabId(tabId)
+    setHasSwitchedTab(true)
+  }
+
   const selectTab = (index) => {
     const tab = TABS[(index + TABS.length) % TABS.length] // loops: after the last comes the first
-    setActiveTabId(tab.id)
+    changeTab(tab.id)
     tabRefs.current[tab.id].focus()
   }
 
@@ -132,13 +150,43 @@ export function ServiceTabsSection() {
               aria-selected={isActive}
               aria-controls={`panel-${tab.id}`}
               tabIndex={isActive ? 0 : -1}
-              onClick={() => setActiveTabId(tab.id)}
+              onClick={() => changeTab(tab.id)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
             >
               {tab.label}
             </button>
           )
         })}
+
+        {/*
+          Decoration over the selected tab: lashes curling up for makeup, a camera viewfinder
+          recording for brands. `key` makes React create it again on every switch, which
+          restarts its CSS animations.
+        */}
+        {hasSwitchedTab && (
+          <span key={activeTabId} className={styles.tabEffect} aria-hidden="true">
+            {activeTabId === 'events' ? (
+              LASHES.map((lash) => (
+                <span
+                  key={lash.position}
+                  className={styles.lash}
+                  style={{
+                    '--lash-position': lash.position,
+                    '--lash-lean': `${lash.lean}deg`,
+                    '--lash-delay': Math.abs(lash.position - 0.5), // the middle ones first
+                  }}
+                />
+              ))
+            ) : (
+              <>
+                {VIEWFINDER_CORNERS.map((corner) => (
+                  <span key={corner} className={`${styles.corner} ${styles[corner]}`} />
+                ))}
+                <span className={styles.recordingDot} />
+              </>
+            )}
+          </span>
+        )}
       </div>
 
       <div className={styles.panels}>

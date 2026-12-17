@@ -81,6 +81,163 @@
   color: var(--color-on-primary);
 }
 
+/*
+ * ---------- Tab effects: lashes for makeup, a recording viewfinder for brands ----------
+ * A box the size of the pill, over the selected tab. Its pieces wait for the pill to
+ * arrive (--duration-slow), play once and fade out. Every switch creates them again
+ * (see the component), so the animations restart.
+ */
+.tabEffect {
+  position: absolute;
+  inset-block: var(--space-3xs);
+  left: var(--space-3xs);
+  width: calc((100% - 2 * var(--space-3xs)) / 2);
+  transform: translateX(calc(100% * var(--active-index, 0)));
+  pointer-events: none;
+}
+
+/* Lashes grow from the pill's top edge, curl up a little past their angle and settle */
+.lash {
+  position: absolute;
+  bottom: 100%;
+  left: calc(20% + var(--lash-position) * 60%);
+  width: calc(var(--space-3xs) / 2);
+  height: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-inverse-text);
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  animation: lash-curl var(--duration-tab-effect) var(--ease-out)
+    calc(var(--duration-slow) + var(--lash-delay) * var(--duration-base)) both;
+}
+
+@keyframes lash-curl {
+  0% {
+    transform: rotate(var(--lash-lean)) scaleY(0);
+    opacity: 1;
+  }
+
+  35% {
+    transform: rotate(calc(var(--lash-lean) * 1.4)) scaleY(1.15);
+  }
+
+  55% {
+    transform: rotate(var(--lash-lean)) scaleY(1);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(var(--lash-lean));
+    opacity: 0;
+  }
+}
+
+/* Viewfinder corners slide in from outside, then fade */
+.corner {
+  --corner-offset: calc(-1 * var(--space-2xs));
+  --corner-line: calc(var(--space-3xs) / 2) solid var(--color-primary);
+
+  position: absolute;
+  width: var(--space-xs);
+  height: var(--space-xs);
+  animation: viewfinder-corner var(--duration-tab-effect) var(--ease-out) var(--duration-slow) both;
+}
+
+.cornerTopLeft {
+  --corner-x: var(--corner-offset);
+  --corner-y: var(--corner-offset);
+
+  top: var(--corner-offset);
+  left: var(--corner-offset);
+  border-top: var(--corner-line);
+  border-left: var(--corner-line);
+}
+
+.cornerTopRight {
+  --corner-x: var(--space-2xs);
+  --corner-y: var(--corner-offset);
+
+  top: var(--corner-offset);
+  right: var(--corner-offset);
+  border-top: var(--corner-line);
+  border-right: var(--corner-line);
+}
+
+.cornerBottomLeft {
+  --corner-x: var(--corner-offset);
+  --corner-y: var(--space-2xs);
+
+  bottom: var(--corner-offset);
+  left: var(--corner-offset);
+  border-bottom: var(--corner-line);
+  border-left: var(--corner-line);
+}
+
+.cornerBottomRight {
+  --corner-x: var(--space-2xs);
+  --corner-y: var(--space-2xs);
+
+  right: var(--corner-offset);
+  bottom: var(--corner-offset);
+  border-right: var(--corner-line);
+  border-bottom: var(--corner-line);
+}
+
+@keyframes viewfinder-corner {
+  0% {
+    translate: var(--corner-x) var(--corner-y);
+    opacity: 0;
+  }
+
+  30% {
+    translate: 0 0;
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    translate: 0 0;
+    opacity: 0;
+  }
+}
+
+/* Blinking "recording" dot at the start of the pill */
+.recordingDot {
+  position: absolute;
+  top: 50%;
+  left: var(--space-sm);
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  border-radius: 50%;
+  background-color: var(--color-on-primary);
+  translate: 0 -50%;
+  animation: recording-blink var(--duration-tab-effect) linear var(--duration-slow) both;
+}
+
+@keyframes recording-blink {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  15%,
+  45%,
+  75% {
+    opacity: 1;
+  }
+
+  30%,
+  60% {
+    opacity: 0.2;
+  }
+}
+
 /* ---------- Panels: photo above the text (side by side on desktop) ---------- */
 
 /*
@@ -407,8 +564,12 @@
   }
 }
 
-/* Reduced motion: the tab pill jumps and rows open and close at once (color and photo fades stay) */
+/* Reduced motion: no tab effects, the pill jumps, rows open at once (color and photo fades stay) */
 @media (prefers-reduced-motion: reduce) {
+  .tabEffect {
+    display: none;
+  }
+
   .tabList::before,
   .itemBody,
   .spacer {
