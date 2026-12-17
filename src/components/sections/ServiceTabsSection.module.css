@@ -41,7 +41,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   width: 100%;
-  max-width: 22rem;
+  max-width: 26rem;
   padding: var(--space-3xs);
   border: 1px solid var(--color-inverse-border);
   border-radius: var(--radius-pill);
@@ -49,12 +49,12 @@
 
 .tab {
   min-height: var(--touch-target);
+  padding-inline: var(--space-sm);
   border-radius: var(--radius-pill);
   color: var(--color-inverse-text-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
+  line-height: var(--line-height-tight); /* "Maquillaje y peinado" can wrap on narrow phones */
   transition:
     color var(--duration-hover) var(--ease-in-out),
     background-color var(--duration-hover) var(--ease-in-out);
@@ -106,6 +106,12 @@
   flex-direction: column;
 }
 
+/* One line that sums up the tab, above its list */
+.intro {
+  margin-bottom: var(--space-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
 .item {
   border-bottom: 1px solid var(--color-inverse-border);
 }
@@ -126,6 +132,26 @@
   font-weight: var(--font-weight-semibold);
   color: var(--color-inverse-accent);
   text-align: left;
+}
+
+/* Title and, for optional extras, a small tag next to it */
+.itemTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-xs);
+}
+
+/* "Adicional": upright small caps-like label in a pink outline, so it reads as a note, not a title */
+.tag {
+  padding: var(--space-3xs) var(--space-2xs);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-style: normal;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
 }
 
 /* Plus sign drawn with two bars; the vertical one fades out when open (minus) */

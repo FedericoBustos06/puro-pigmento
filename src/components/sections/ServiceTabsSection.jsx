@@ -22,11 +22,17 @@ const BRANDS = [
   { name: 'Dapop', src: dapopLogo },
 ]
 
-// Each tab is a list of services; each service opens in the accordion and has its own photo
+/*
+ * The two parts of the service: makeup and/or hair for events (with an optional trial
+ * session at an extra cost) and work for brands (promotions).
+ * Each tab is a list of items; each item opens in the accordion and has its own photo.
+ */
 const TABS = [
   {
-    id: 'social',
-    label: 'Sociales',
+    id: 'events',
+    label: 'Maquillaje y peinado',
+    intro: 'Podés contratar maquillaje, peinado o los dos, y sumar una prueba.',
+    cta: 'Consultar fecha',
     items: [
       {
         id: 'makeup',
@@ -55,13 +61,14 @@ const TABS = [
       },
       {
         id: 'trial',
-        title: 'Pruebas',
+        title: 'Prueba',
+        tag: 'Adicional',
         image: trialImage,
         alt: 'Clienta con maquillaje de prueba',
         content: (
           <>
             <p>
-              La prueba de maquillaje y/o peinado es un servicio que se recomienda sumar para definir detalles y
+              <strong>Opcional, con un costo adicional.</strong> La prueba de maquillaje y/o peinado se recomienda sumar para definir detalles y
               asegurar el resultado final el día del evento.
             </p>
             <p>
@@ -74,12 +81,14 @@ const TABS = [
     ],
   },
   {
-    id: 'fashion',
-    label: 'Moda',
+    id: 'brands',
+    label: 'Marcas',
+    intro: 'Maquillaje y peinado para las promociones y producciones de tu marca.',
+    cta: 'Pedir presupuesto',
     items: [
       {
-        id: 'productions',
-        title: 'Moda, campañas y editorial',
+        id: 'promotions',
+        title: 'Promociones',
         image: fashionImage,
         alt: 'Maquillando a una modelo durante una producción',
         content: (
@@ -97,7 +106,7 @@ const TABS = [
         ),
       },
       {
-        id: 'brands',
+        id: 'clients',
         title: 'Confiaron en mí',
         image: editorialImage,
         alt: 'Modelo con maquillaje editorial',
@@ -111,7 +120,8 @@ const TABS = [
 const INITIAL_OPEN_ITEMS = Object.fromEntries(TABS.map((tab) => [tab.id, tab.items[0].id]))
 
 /*
- * Services page: the page title, then the services in two tabs (Sociales / Moda).
+ * Services page: the page title, then the two parts of the service in tabs
+ * (Maquillaje y peinado / Marcas), each with a short intro.
  * Each tab is an accordion with one service open at a time, and a photo of the open
  * service (they fade into each other). Phones: photo above the list. Desktop: side by side.
  * Tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move between them.
@@ -204,6 +214,8 @@ export function ServiceTabsSection() {
             </div>
 
             <div className={styles.accordion}>
+              <p className={styles.intro}>{tab.intro}</p>
+
               {tab.items.map((item) => {
                 const isOpen = item.id === openItemId
                 const contentId = `service-${item.id}`
@@ -217,7 +229,10 @@ export function ServiceTabsSection() {
                         aria-controls={contentId}
                         onClick={() => toggleItem(tab.id, item.id)}
                       >
-                        {item.title}
+                        <span className={styles.itemTitle}>
+                          {item.title}
+                          {item.tag && <span className={styles.tag}>{item.tag}</span>}
+                        </span>
                         <span className={styles.itemIcon} aria-hidden="true" />
                       </button>
                     </h2>
@@ -230,7 +245,7 @@ export function ServiceTabsSection() {
               })}
 
               <ButtonLink to={ROUTES.CONTACT} className={styles.cta}>
-                Consultar fecha
+                {tab.cta}
               </ButtonLink>
             </div>
           </div>
