@@ -1,21 +1,103 @@
-.categoryList {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2xs) var(--space-md);
+/*
+ * One full-screen panel per category. Every panel is `position: sticky` at the
+ * header's height, so while scrolling it stays put and the next one slides over it.
+ * The top padding leaves room for the fixed header.
+ */
+.panels {
+  margin: 0;
+  padding: var(--header-height) 0 0;
+  list-style: none;
 }
 
-.categoryLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.panel {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  min-height: 28rem;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+/* The panels that arrive on top get rounded corners and a thin line, so the edge reads as a new sheet */
+.panel + .panel {
+  border-top: 1px solid var(--color-border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Inside an `overflow: hidden` panel the focus outline would be cut: draw it inside */
+.link:focus-visible {
+  outline-offset: calc(-1 * var(--space-2xs));
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%; /* portraits: keep faces in frame on wide screens */
+  transition: opacity var(--duration-hover) var(--ease-in-out);
+}
+
+/* Dark gradient at the bottom so the text reads on any photo */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-overlay);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2xs);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--page-gutter);
+}
+
+.number {
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--letter-spacing-wider);
+  color: var(--color-accent-strong);
+}
+
+.name {
+  font-size: var(--font-size-display);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight);
+}
+
+.cta {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  transition: color var(--duration-hover) var(--ease-in-out);
+}
+
+@media (min-width: 64rem) {
+  .content {
+    padding-block: var(--space-3xl);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .categoryLink:hover {
-    color: var(--color-accent-strong);
+  .link:hover .image {
+    opacity: 0.85;
+  }
+
+  .link:hover .cta {
+    color: var(--color-accent);
   }
 }
