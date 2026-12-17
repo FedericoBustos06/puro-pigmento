@@ -1,32 +1,8 @@
-/*
- * Both ends fade out, so logos melt in and out instead of being cut. The fade is a
- * gradient in the page color painted over each end.
- */
+/* Logos that leave the strip are simply cut at its edges */
 .marquee {
-  position: relative;
   display: flex;
   width: 100%;
   overflow: hidden;
-}
-
-.marquee::before,
-.marquee::after {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  z-index: 1;
-  width: 15%;
-  background: linear-gradient(to right, var(--color-light-page), transparent);
-  pointer-events: none;
-}
-
-.marquee::before {
-  left: 0;
-}
-
-.marquee::after {
-  right: 0;
-  rotate: 180deg;
 }
 
 /*
@@ -52,16 +28,11 @@
  * turns that gray into pure white, so the box disappears into the white page.
  */
 .logo {
-  width: 6rem;
+  width: 4.5rem;
   filter: grayscale(1) brightness(1.15);
 }
 
 /* Reduced motion: every logo still and visible, wrapping onto more lines if needed */
-.isStatic::before,
-.isStatic::after {
-  display: none;
-}
-
 .isStatic .list {
   flex-wrap: wrap;
   flex-shrink: 1;
@@ -73,7 +44,7 @@
 
 @media (min-width: 48rem) {
   .logo {
-    width: 8rem;
+    width: 6rem;
   }
 
   .list {

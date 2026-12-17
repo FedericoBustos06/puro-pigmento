@@ -193,7 +193,7 @@
   --duration-hover: 200ms; /* gentle hover fades */
   --duration-twinkle: 2.4s; /* slow loop for decorative sparkles */
   --duration-ring: 900ms;   /* one-off ring spreading out of a highlighted button */
-  --duration-marquee: 25s;  /* one full lap of a scrolling logo strip */
+  --duration-marquee: 14s;  /* one full lap of a scrolling logo strip */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
 
