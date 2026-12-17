@@ -184,43 +184,33 @@
 }
 
 /*
- * Collapsing to zero height: the row goes from 0fr to 1fr, which (unlike height: auto)
- * can be animated. The inner block needs overflow hidden and min-height 0 to shrink.
+ * Every open service is exactly as tall as the longest one: the component measures
+ * .itemInner and writes it to --open-content-height. Because that height is a known
+ * length, it can be animated directly (0 <-> that height). Opening one service, closing
+ * the other and the spacer below all move by the same amount with the same timing, so
+ * their sum (and the section's height) stays fixed during the whole animation.
  */
 .itemBody {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--duration-slow) var(--ease-out);
+  --open-body-height: calc(var(--open-content-height, 0px) + var(--space-md));
+
+  height: 0;
+  overflow: hidden;
+  transition: height var(--duration-slow) var(--ease-out);
 }
 
 .isOpen .itemBody {
-  grid-template-rows: 1fr;
+  height: var(--open-body-height);
 }
 
 .itemContent {
-  display: grid;
-  gap: var(--space-xs);
-  min-height: 0;
-  overflow: hidden;
+  padding-bottom: var(--space-md); /* room under the text, inside the measured height */
   color: var(--color-inverse-text-muted);
   font-weight: var(--font-weight-light);
 }
 
-/*
- * Room under the text only while open, so closed rows stay tight. The open service is
- * at least as tall as the longest one (measured from .itemInner by the component),
- * so switching between them keeps the accordion's height.
- */
-.isOpen .itemContent {
-  min-height: calc(var(--open-content-height, 0px) + var(--space-md));
-  padding-bottom: var(--space-md);
-}
-
-/* Natural height of the content, the one that gets measured: `align-self: start` stops it
- * from stretching to the min-height above, which would feed back into the measurement */
+/* Natural height of the content, the one that gets measured */
 .itemInner {
   display: grid;
-  align-self: start;
   gap: var(--space-xs);
 }
 
@@ -295,7 +285,7 @@
 }
 
 .spacer.isActive {
-  height: calc(var(--open-content-height, 0px) + var(--space-md));
+  height: calc(var(--open-content-height, 0px) + var(--space-md)); /* same as an open service */
 }
 
 @media (hover: hover) and (pointer: fine) {
