@@ -35,9 +35,15 @@
   color: var(--color-inverse-highlight);
 }
 
-/* ---------- Tabs: a pill with the selected tab filled in pink ---------- */
-
+/*
+ * ---------- Tabs: a pink pill slides under the selected tab ----------
+ * The pill is one shape (::before) that moves between the tabs instead of each tab
+ * painting its own background. The component passes --active-index (0, 1…), and the
+ * pill moves by its own width that many times. The spring easing makes it overshoot a
+ * touch and settle, while the labels fade their colors at the same time.
+ */
 .tabList {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   width: 100%;
@@ -47,7 +53,20 @@
   border-radius: var(--radius-pill);
 }
 
+.tabList::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--space-3xs);
+  left: var(--space-3xs);
+  width: calc((100% - 2 * var(--space-3xs)) / 2); /* one tab wide */
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  transform: translateX(calc(100% * var(--active-index, 0)));
+  transition: transform var(--duration-slow) var(--ease-spring);
+}
+
 .tab {
+  position: relative; /* above the pill */
   min-height: var(--touch-target);
   padding-inline: var(--space-sm);
   border-radius: var(--radius-pill);
@@ -55,13 +74,10 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight); /* "Maquillaje y peinado" can wrap on narrow phones */
-  transition:
-    color var(--duration-hover) var(--ease-in-out),
-    background-color var(--duration-hover) var(--ease-in-out);
+  transition: color var(--duration-slow) var(--ease-in-out);
 }
 
 .tab[aria-selected='true'] {
-  background-color: var(--color-primary);
   color: var(--color-on-primary);
 }
 
@@ -391,8 +407,9 @@
   }
 }
 
-/* Reduced motion: rows open and close at once (the photo fade stays) */
+/* Reduced motion: the tab pill jumps and rows open and close at once (color and photo fades stay) */
 @media (prefers-reduced-motion: reduce) {
+  .tabList::before,
   .itemBody,
   .spacer {
     transition: none;

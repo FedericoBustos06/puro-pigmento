@@ -111,7 +111,12 @@ export function ServiceTabsSection() {
         <span className="visually-hidden">servicios</span>
       </h1>
 
-      <div className={styles.tabList} role="tablist" aria-label="Tipo de servicio">
+      <div
+        className={styles.tabList}
+        role="tablist"
+        aria-label="Tipo de servicio"
+        style={{ '--active-index': TABS.findIndex((tab) => tab.id === activeTabId) }}
+      >
         {TABS.map((tab, index) => {
           const isActive = tab.id === activeTabId
           return (

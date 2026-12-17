@@ -197,6 +197,7 @@
   --duration-marquee: 14s;  /* one full lap of a scrolling logo strip */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* overshoots a little, then settles */
 
   /* ---------- Stacking ---------- */
   --z-header: 100;
