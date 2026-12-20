@@ -59,7 +59,13 @@
   /* Over photos and videos */
   --color-overlay: rgb(3 3 3 / 0.55);                /* flat dim so text reads on any image */
   --color-backdrop: rgb(3 3 3 / 0.88);               /* behind modals, e.g. the video player */
-  --color-overlay-soft: rgb(3 3 3 / 0.25);           /* light tint behind blurred elements, e.g. floating logo */  --color-overlay-brand: rgb(51 15 27 / 0.85);       /* pink-950, e.g. header on scroll */
+  --color-overlay-soft: rgb(3 3 3 / 0.25);           /* light tint behind blurred elements, e.g. floating logo */
+  --color-overlay-brand: rgb(51 15 27 / 0.85);       /* pink-950, e.g. header on scroll */
+  --color-backdrop-brand: var(--color-pink-950);     /* opaque, behind the photo viewer: on white pages any see-through lets the page show */
+
+  /* Ambient light: a photo blown up and blurred behind itself (photo viewer) */
+  --blur-ambient: 60px;
+  --ambient-opacity: 0.45;
   --gradient-overlay: linear-gradient(
     to top,
     rgb(3 3 3 / 0.85) 0%,

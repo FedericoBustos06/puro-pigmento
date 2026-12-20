@@ -1,21 +1,150 @@
-.categoryList {
+/*
+ * Portfolio: white page (like services) that fills at least the whole screen.
+ * Clean photos with no dark overlay; the text sits below each photo, in the dark
+ * pink of the light pages, so the cards blend with the white instead of
+ * looking like dark blocks pasted on it.
+ * Phones: cards stacked. Tablet and up: three columns whose photos stretch to fill
+ * the height left under the title.
+ */
+.portfolio {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2xs) var(--space-md);
+  min-height: 100vh;
+  min-height: 100svh; /* phones: ignore the browser bars that appear and hide */
+  background-color: var(--color-light-page);
+  color: var(--color-inverse-text);
 }
 
-.categoryLink {
-  display: inline-flex;
+/* The fixed header sits on top of the page, so the top padding leaves its space */
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: calc(var(--header-height) + var(--space-xl)) var(--page-gutter) var(--space-xl);
+}
+
+/* ---------- Page title: "mis trabajos" over a big pink "portfolio" (as on services) ---------- */
+
+.pageTitle {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  min-height: var(--touch-target);
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-align: center;
+  line-height: 1;
+}
+
+.pageKicker {
+  font-size: var(--font-size-3xl);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-text);
+}
+
+/* Pulled up so both lines read as one block. Capped by the screen height so the cards still fit */
+.pageTitleMain {
+  margin-top: -0.15em;
+  font-size: var(--font-size-display-fit);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-highlight); /* 4.1: fine for large titles only */
+}
+
+/* ---------- Category cards ---------- */
+
+.cards {
+  display: grid;
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The photo is absolute so its own size never stretches the card: the box decides */
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-inverse-border); /* shows while the photo loads */
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%; /* portraits: keep faces in frame on wide cards */
+  transition: opacity var(--duration-hover) var(--ease-in-out);
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-3xs);
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--color-inverse-border);
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  font-size: var(--font-size-2xl);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight);
+}
+
+.number {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-style: normal;
+  letter-spacing: var(--letter-spacing-wider);
+  color: var(--color-inverse-accent);
+}
+
+.cta {
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-inverse-accent);
+  transition: color var(--duration-hover) var(--ease-in-out);
+}
+
+/* Tablet and up: three columns; the photos take all the height left under the title */
+@media (min-width: 48rem) {
+  .cards {
+    flex: 1;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  .media {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 18rem;
+  }
+
+  .image {
+    object-position: center;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .categoryLink:hover {
-    color: var(--color-accent-strong);
+  .link:hover .image {
+    opacity: 0.85;
+  }
+
+  .link:hover .cta {
+    color: var(--color-inverse-text);
   }
 }
