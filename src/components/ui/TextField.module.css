@@ -1,0 +1,49 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text-muted);
+}
+
+.control {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: border-color var(--duration-hover) var(--ease-in-out);
+}
+
+.control::placeholder {
+  color: var(--color-text-subtle);
+  opacity: 1;
+}
+
+/* The global focus outline also applies; the border just joins in */
+.control:focus-visible {
+  border-color: var(--color-focus);
+}
+
+.textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .control:hover {
+    border-color: var(--color-accent);
+  }
+}

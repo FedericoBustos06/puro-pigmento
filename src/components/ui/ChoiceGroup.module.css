@@ -1,0 +1,67 @@
+.group {
+  border: none;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text-muted);
+}
+
+.hint {
+  font-weight: var(--font-weight-regular);
+  letter-spacing: normal;
+  color: var(--color-text-subtle);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+/* relative: keeps the hidden input (position: absolute) inside its pill */
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding-inline: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--duration-hover) var(--ease-in-out),
+    border-color var(--duration-hover) var(--ease-in-out),
+    color var(--duration-hover) var(--ease-in-out);
+}
+
+/* Selected: filled with the brand pink */
+.input:checked + .pill {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* The input is hidden, so its keyboard focus is drawn on the pill */
+.input:focus-visible + .pill {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover .input:not(:checked) + .pill {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+}

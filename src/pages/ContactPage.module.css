@@ -1,0 +1,106 @@
+/*
+ * Contact page: dark page with an intro and the form.
+ * Phones: the intro is a band over the collage photo, the form card below.
+ * Desktop: intro on the left (photo fills the column), form on the right.
+ */
+.contact {
+  background-color: var(--color-background);
+}
+
+/* The fixed header sits on top of the page, so the top padding leaves its space */
+.inner {
+  display: grid;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: calc(var(--header-height) + var(--space-md)) var(--page-gutter) var(--section-spacing);
+}
+
+/* ---------- Intro ---------- */
+
+/* The collage goes behind a dark overlay so the text always reads (layered backgrounds: first is on top) */
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  min-height: 16rem;
+  padding: var(--space-lg) var(--space-md);
+  border-radius: var(--radius-md);
+  background-image: var(--gradient-overlay), linear-gradient(var(--color-overlay), var(--color-overlay)),
+    var(--collage-image);
+  background-size: cover;
+  background-position: center 15%;
+  text-align: center;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.script {
+  font-family: var(--font-brand);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  color: var(--color-accent-strong);
+}
+
+.lead {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+}
+
+/* ---------- Form card ---------- */
+
+.card {
+  padding: var(--space-lg) var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 48rem) {
+  .intro {
+    min-height: 20rem;
+    padding: var(--space-xl);
+  }
+
+  .card {
+    padding: var(--space-xl);
+  }
+}
+
+/* ---------- Desktop: intro left, form right ---------- */
+
+@media (min-width: 64rem) {
+  .inner {
+    grid-template-columns: 2fr 3fr;
+    align-items: stretch;
+    gap: var(--space-xl);
+    padding-top: calc(var(--header-height) + var(--space-xl));
+  }
+
+  /* The form is longer than the screen: the photo column stays in view (sticky) while scrolling it */
+  .intro {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-xl));
+    align-self: start;
+    justify-content: center;
+    height: calc(100svh - var(--header-height) - var(--space-xl) * 2);
+    text-align: left;
+  }
+}
