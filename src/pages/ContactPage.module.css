@@ -9,8 +9,11 @@
 }
 
 /* The fixed header sits on top of the page, so the top padding leaves its space */
+/* minmax(0, 1fr): a grid column never shrinks below its content's minimum width by default,
+   so a long row inside the form would push the whole page sideways on phones */
 .inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-lg);
   width: 100%;
   max-width: var(--container-max);
