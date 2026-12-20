@@ -1,0 +1,145 @@
+/*
+ * Gallery of one portfolio category: white page like /portfolio, the same two-line
+ * title, chips to change category and a masonry of photos (each with its own shape).
+ * The fixed header sits on top of the page, so the top padding leaves its space.
+ */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  min-height: 100vh;
+  min-height: 100svh; /* phones: ignore the browser bars that appear and hide */
+  padding: calc(var(--header-height) + var(--space-xl)) var(--page-gutter) var(--section-spacing);
+  background-color: var(--color-light-page);
+  color: var(--color-inverse-text);
+}
+
+/* ---------- Page title: "portfolio" over the big pink category name ---------- */
+
+.pageTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1;
+}
+
+.pageKicker {
+  font-size: var(--font-size-3xl);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-text);
+}
+
+.pageTitleMain {
+  margin-top: -0.15em;
+  font-size: var(--font-size-display-fit);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-highlight); /* 4.1: fine for large titles only */
+}
+
+/* ---------- Chips: one pill per category, the current one filled ---------- */
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding-inline: var(--space-sm); /* tight on phones, so the three chips fit on one line */
+  border: 1px solid var(--color-inverse-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  color: var(--color-inverse-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-hover) var(--ease-in-out),
+    color var(--duration-hover) var(--ease-in-out);
+}
+
+.chip.isActive {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ---------- Masonry: 2 columns on phones, 3 on tablet, 4 on desktop ---------- */
+
+.photos {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: var(--space-2xs);
+}
+
+/* break-inside: a photo never gets split between two columns */
+.photoItem {
+  break-inside: avoid;
+  margin-bottom: var(--space-2xs);
+}
+
+.photoButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-inverse-border); /* shows while the photo loads */
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+/* Inside an `overflow: hidden` button the focus outline would be cut: draw it inside */
+.photoButton:focus-visible {
+  outline-offset: calc(-1 * var(--space-3xs));
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  transition: opacity var(--duration-hover) var(--ease-in-out);
+}
+
+@media (min-width: 48rem) {
+  .chip {
+    padding-inline: var(--space-md);
+  }
+
+  .photos {
+    columns: 3;
+    column-gap: var(--space-sm);
+  }
+
+  .photoItem {
+    margin-bottom: var(--space-sm);
+  }
+}
+
+@media (min-width: 64rem) {
+  .photos {
+    columns: 4;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:not(.isActive):hover {
+    background-color: var(--color-inverse-border);
+  }
+
+  .photoButton:hover .photo {
+    opacity: 0.85;
+  }
+}

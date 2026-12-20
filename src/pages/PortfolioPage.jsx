@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { PORTFOLIO_CATEGORIES } from '../constants/portfolio.js'
+import { PORTFOLIO_CATEGORIES, getPortfolioPhotos } from '../constants/portfolio.js'
 import { getPortfolioCategoryPath } from '../constants/routes.js'
 import { getPageTitle } from '../constants/site.js'
 import editorialsCover from '../assets/img/portfolio/editorials/editorial.webp'
@@ -13,49 +13,46 @@ const COVERS = {
   'social-glam': socialGlamCover,
 }
 
-// Lists the gallery files without loading them (lazy glob), only to count them.
-// Gallery photos end in a number (editorial-01.webp); the cover (editorial.webp) doesn't.
-const galleryFiles = Object.keys(import.meta.glob('../assets/img/portfolio/*/*.webp'))
-  .filter((path) => /-\d+\.webp$/.test(path))
-
-function countPhotos(slug) {
-  return galleryFiles.filter((path) => path.includes(`/portfolio/${slug}/`)).length
-}
-
 const formatNumber = (number) => String(number).padStart(2, '0')
 
 export default function PortfolioPage() {
-  const total = PORTFOLIO_CATEGORIES.length
-
   return (
-    <section>
+    <section className={styles.portfolio} aria-labelledby="portfolio-title">
       <title>{getPageTitle('Portfolio')}</title>
-      <h1 className="visually-hidden">Portfolio</h1>
+      <div className={styles.inner}>
+        {/* Same two-line title as the services page: small italic line over a big pink word */}
+        <h1 id="portfolio-title" className={styles.pageTitle}>
+          <span className={styles.pageKicker}>mis trabajos</span>
+          <span className={styles.pageTitleMain}>portfolio</span>
+        </h1>
 
-      {/* Three full-width strips that fill the screen together */}
-      <ul className={styles.strips} role="list">
-        {PORTFOLIO_CATEGORIES.map((category, index) => (
-          <li key={category.slug} className={styles.item}>
-            <Link to={getPortfolioCategoryPath(category.slug)} className={styles.link}>
-              <img
-                className={styles.image}
-                src={COVERS[category.slug]}
-                alt=""
-                loading={index === 0 ? 'eager' : 'lazy'}
-              />
-              <div className={styles.content}>
-                <span className={styles.number}>
-                  {formatNumber(index + 1)} / {formatNumber(total)}
-                </span>
-                <h2 className={styles.name}>{category.label}</h2>
-                <span className={styles.cta}>
-                  Ver {countPhotos(category.slug)} fotos <span aria-hidden="true">→</span>
-                </span>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+        {/* One card per category: stacked on phones, three columns from tablet up */}
+        <ul className={styles.cards} role="list">
+          {PORTFOLIO_CATEGORIES.map((category, index) => (
+            <li key={category.slug} className={styles.item}>
+              <Link to={getPortfolioCategoryPath(category.slug)} className={styles.link}>
+                <div className={styles.media}>
+                  <img
+                    className={styles.image}
+                    src={COVERS[category.slug]}
+                    alt=""
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                  />
+                </div>
+                <div className={styles.caption}>
+                  <h2 className={styles.name}>
+                    <span className={styles.number}>{formatNumber(index + 1)}</span>
+                    {category.label}
+                  </h2>
+                  <span className={styles.cta}>
+                    Ver {getPortfolioPhotos(category.slug).length} fotos <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }
