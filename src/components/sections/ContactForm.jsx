@@ -60,8 +60,6 @@ export function ContactForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <p className={styles.required}>Los campos con * son obligatorios.</p>
-
       <div className={styles.grid}>
         <TextField
           label="Nombre"

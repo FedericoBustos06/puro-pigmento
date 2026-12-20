@@ -4,11 +4,6 @@
   gap: var(--space-lg);
 }
 
-.required {
-  font-size: var(--font-size-sm);
-  color: var(--color-inverse-text-muted);
-}
-
 /* Name, last name, email and phone: one column on phones, two from tablet up */
 .grid {
   display: grid;
