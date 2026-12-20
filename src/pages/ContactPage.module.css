@@ -1,10 +1,11 @@
 /*
- * Contact page: dark page with an intro and the form.
+ * Contact page: white page like about, services and portfolio, with an intro and the form.
  * Phones: the intro is a band over the collage photo, the form card below.
  * Desktop: intro on the left (photo fills the column), form on the right.
  */
 .contact {
-  background-color: var(--color-background);
+  background-color: var(--color-light-page);
+  color: var(--color-inverse-text);
 }
 
 /* The fixed header sits on top of the page, so the top padding leaves its space */
@@ -65,10 +66,11 @@
 
 /* ---------- Form card ---------- */
 
+/* Very light pink card, so the white inputs stand out from it */
 .card {
   padding: var(--space-lg) var(--space-md);
   border-radius: var(--radius-md);
-  background-color: var(--color-surface);
+  background-color: var(--color-inverse-background);
 }
 
 /* ---------- Tablet ---------- */

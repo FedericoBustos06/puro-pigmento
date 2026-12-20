@@ -1,3 +1,4 @@
+/* Light theme: the contact form sits on a white page */
 .group {
   border: none;
 }
@@ -10,13 +11,13 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
-  color: var(--color-text-muted);
+  color: var(--color-inverse-text);
 }
 
 .hint {
   font-weight: var(--font-weight-regular);
   letter-spacing: normal;
-  color: var(--color-text-subtle);
+  color: var(--color-inverse-text-muted);
 }
 
 .options {
@@ -36,10 +37,11 @@
   align-items: center;
   min-height: var(--touch-target);
   padding-inline: var(--space-md);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-inverse-control-border);
   border-radius: var(--radius-pill);
+  background-color: var(--color-light-page);
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-inverse-text);
   transition:
     background-color var(--duration-hover) var(--ease-in-out),
     border-color var(--duration-hover) var(--ease-in-out),
@@ -55,13 +57,13 @@
 
 /* The input is hidden, so its keyboard focus is drawn on the pill */
 .input:focus-visible + .pill {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-inverse-focus);
   outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .option:hover .input:not(:checked) + .pill {
-    border-color: var(--color-accent);
-    color: var(--color-text);
+    border-color: var(--color-inverse-accent);
+    color: var(--color-inverse-accent);
   }
 }

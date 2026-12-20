@@ -114,6 +114,8 @@
   --color-inverse-text-muted: var(--color-pink-900); /* 9.2, body text on light blocks */
   --color-inverse-border: var(--color-pink-200);    /* lines and inactive dots on light blocks (decorative, not text) */
   --color-inverse-highlight: var(--color-pink-500);  /* 4.1: large titles only (24px+), e.g. services page title */
+  --color-inverse-control-border: var(--color-pink-500); /* 3.5: outline of inputs and pills on light pages (needs 3:1) */
+  --color-inverse-focus: var(--color-pink-700);          /* 6.1: focus outline on light pages (pink-300 is too faint on white) */
 
   /* Details */
   --color-border: rgb(251 244 248 / 0.15);
