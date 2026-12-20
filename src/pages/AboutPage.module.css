@@ -1,0 +1,124 @@
+/*
+ * About page: simple and warm. White page like services and portfolio.
+ * Phones: one column (photo, then the text), centered title.
+ * Desktop: photo on the left, text on the right, both centered in the screen height.
+ */
+.about {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh; /* phones: ignore the browser bars that appear and hide */
+  background-color: var(--color-light-page);
+  color: var(--color-inverse-text);
+}
+
+/* The fixed header sits on top of the page, so the top padding leaves its space */
+.inner {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-xl);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: calc(var(--header-height) + var(--space-lg)) var(--page-gutter) var(--section-spacing);
+}
+
+/* The picture already has its round crop and the small inset photo, on a transparent background */
+.photo {
+  width: min(100%, 20rem);
+  height: auto;
+}
+
+/* ---------- Text ---------- */
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  max-width: var(--container-narrow);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1;
+}
+
+.greeting {
+  font-size: var(--font-size-xl);
+  font-style: italic;
+  font-weight: var(--font-weight-medium);
+}
+
+.name {
+  font-family: var(--font-brand);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-regular);
+  white-space: nowrap; /* name always on one line */
+  color: var(--color-inverse-highlight); /* 4.1: fine for large titles only */
+}
+
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  color: var(--color-inverse-text-muted);
+  line-height: var(--line-height-normal);
+}
+
+.bio strong {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-inverse-text);
+}
+
+/* Her motto, set apart with a thin pink line on the left */
+.quote {
+  align-self: stretch;
+  margin: 0;
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--color-inverse-highlight);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-style: italic;
+  line-height: var(--line-height-snug);
+  color: var(--color-inverse-accent);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 48rem) {
+  .photo {
+    width: 24rem;
+  }
+}
+
+/* ---------- Desktop: photo left, text right ---------- */
+
+@media (min-width: 64rem) {
+  .inner {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-3xl);
+  }
+
+  .photo {
+    width: min(28rem, 70svh);
+  }
+
+  .text {
+    align-items: flex-start;
+  }
+
+  .title {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* Next to the photo the full display size crowds the column: 72px is enough */
+  .name {
+    font-size: var(--font-size-4xl);
+  }
+}
