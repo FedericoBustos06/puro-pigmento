@@ -1,0 +1,51 @@
+/* Light theme: the contact form sits on a white page */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-inverse-text);
+}
+
+.control {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-inverse-control-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-light-page);
+  color: var(--color-inverse-text);
+  transition: border-color var(--duration-hover) var(--ease-in-out);
+}
+
+.control::placeholder {
+  color: var(--color-inverse-text-muted);
+  opacity: 1;
+}
+
+/* The base focus color is for dark pages: on white it needs the darker pink */
+.control:focus-visible {
+  outline-color: var(--color-inverse-focus);
+  border-color: var(--color-inverse-focus);
+}
+
+.textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-inverse-text-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .control:hover {
+    border-color: var(--color-inverse-accent);
+  }
+}
