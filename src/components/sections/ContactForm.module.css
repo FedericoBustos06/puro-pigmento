@@ -1,109 +1,7 @@
-/* Light theme: the form sits on a light pink card in a white page */
 .form {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
-}
-
-/* ---------- Progress ---------- */
-
-/* Three numbered dots joined by a line; on phones only the current label shows */
-.progress {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  list-style: none;
-}
-
-.progressItem {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2xs);
-  text-align: center;
-}
-
-/* Line to the previous dot, drawn behind the dots */
-.progressItem + .progressItem::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--space-lg) / 2);
-  right: 50%;
-  width: 100%;
-  height: 2px;
-  background-color: var(--color-inverse-border);
-  transition: background-color var(--duration-slow) var(--ease-in-out);
-}
-
-.progressItem.done + .progressItem::before {
-  background-color: var(--color-primary);
-}
-
-.progressDot {
-  position: relative; /* above the line */
-  display: grid;
-  place-items: center;
-  width: var(--space-lg);
-  height: var(--space-lg);
-  border: 2px solid var(--color-inverse-control-border);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-light-page);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-inverse-text-muted);
-  transition:
-    background-color var(--duration-slow) var(--ease-in-out),
-    border-color var(--duration-slow) var(--ease-in-out),
-    color var(--duration-slow) var(--ease-in-out);
-}
-
-.current .progressDot {
-  border-color: var(--color-primary);
-  color: var(--color-inverse-accent);
-}
-
-.done .progressDot {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-/* The step title below already names the current step, so labels are a tablet+ extra */
-.progressLabel {
-  display: none;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-  color: var(--color-inverse-text-muted);
-}
-
-.current .progressLabel {
-  color: var(--color-inverse-accent);
-}
-
-/* ---------- Step ---------- */
-
-.stepTitle {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-  font-size: var(--font-size-2xl);
-  color: var(--color-inverse-text);
-}
-
-/* It only receives focus from code (when the step changes), so no outline */
-.stepTitle:focus {
-  outline: none;
-}
-
-.stepCount {
-  font-family: var(--font-body);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wider);
-  text-transform: uppercase;
-  color: var(--color-inverse-accent);
 }
 
 .required {
@@ -117,63 +15,45 @@
   gap: var(--space-md);
 }
 
-/* ---------- Buttons ---------- */
-
-/* Phones: full-width buttons, the main one on top (column-reverse, since "Volver" comes first in the HTML).
-   Tablet up: one row, "Volver" on the left and "Siguiente" / "Enviar" on the right */
-.actions {
+.footer {
   display: flex;
-  flex-direction: column-reverse;
-  gap: var(--space-xs);
+  flex-direction: column;
+  gap: var(--space-sm);
 }
 
-.submit,
-.back {
+/* Same look as ButtonLink, but a real <button> because it submits the form */
+.submit {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: calc(var(--touch-target) + var(--space-2xs));
   padding-inline: var(--space-lg);
   border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: nowrap; /* next to the status message it must not wrap */
+  flex-shrink: 0;
   transition:
     background-color var(--duration-hover) var(--ease-in-out),
-    color var(--duration-hover) var(--ease-in-out),
     opacity var(--duration-hover) var(--ease-in-out);
 }
 
-.submit:focus-visible,
-.back:focus-visible {
+.submit:focus-visible {
   outline-color: var(--color-inverse-focus);
-}
-
-/* Same look as ButtonLink, but a real <button> because it submits the form */
-.submit {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
 }
 
 .submit:active {
   background-color: var(--color-primary-active);
 }
 
-/* Secondary: outlined, so "Siguiente" stays the clear main action */
-.back {
-  border: 1px solid var(--color-primary);
-  color: var(--color-inverse-accent);
-}
-
-.submit:disabled,
-.back:disabled {
+.submit:disabled {
   cursor: progress;
   opacity: 0.7;
 }
-
-/* ---------- Status ---------- */
 
 .status:empty {
   display: none;
@@ -199,30 +79,16 @@
   .submit:not(:disabled):hover {
     background-color: var(--color-primary-hover);
   }
-
-  .back:not(:disabled):hover {
-    background-color: var(--color-light-page);
-  }
 }
-
-/* ---------- Tablet ---------- */
 
 @media (min-width: 48rem) {
   .grid {
     grid-template-columns: 1fr 1fr;
   }
 
-  .progressLabel {
-    display: block;
-  }
-
-  .actions {
+  .footer {
     flex-direction: row;
-    justify-content: flex-end;
-    gap: var(--space-sm);
-  }
-
-  .back {
-    margin-right: auto;
+    align-items: center;
+    gap: var(--space-md);
   }
 }
